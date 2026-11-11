@@ -4,13 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#9B7EDE">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%23FFD23F%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-size=%2232%22 text-anchor=%22middle%22%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="/icons/favicon-64.png">
 <title>PianoBite — O’Merlin Academy</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<script src="supabase.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka:wght@500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<meta name="description" content="PianoBite: fun, game-style piano practice for O’Merlin Academy students. Sight-reading, rhythm, chords, harmony and more, with streaks, stars and a class leaderboard.">
+<meta property="og:title" content="PianoBite — O’Merlin Academy">
+<meta property="og:description" content="Game-style piano practice: sight-reading, rhythm, chords and theory.">
+<meta property="og:image" content="/og.jpg">
+<meta property="og:type" content="website">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PianoBite">
+<script src="supabase.js" defer></script>
+<link rel="preload" href="/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--navy:#22223B;--navy2:#3A3A6A;--gold:#FFC93C;--gold-l:#FFF3C4;--blue:#2F9BD6;--blue-l:#DFF3FC;--green:#22A35A;--green-l:#DDF6E3;--red:#EF4F5A;--red-l:#FFE1E3;--ink:#22223B;--muted:#6E6A86;--bg:#F3F0FF;--card:rgba(255,255,255,.66);--line:rgba(34,34,59,.09);--coral:#FF6B6B;--orange:#FFA552;--sun:#FFD23F;--mint:#7BD389;--sky:#5BC0EB;--grape:#9B7EDE;--pink:#F78FB3;--teal:#3DC9B3;--wc:#FF6B6B;--glass:rgba(255,255,255,.55);--glass-b:rgba(255,255,255,.8);--glass-sh:0 10px 30px rgba(86,62,170,.12),inset 0 1px 0 rgba(255,255,255,.9)}
+:root{--navy:#22223B;--navy2:#3A3A6A;--gold:#FFC93C;--gold-l:#FFF3C4;--blue:#2F9BD6;--blue-l:#DFF3FC;--green:#1A7F45;--green-l:#DDF6E3;--red:#C8283E;--red-l:#FFE1E3;--ink:#22223B;--muted:#5B5774;--bg:#F3F0FF;--card:rgba(255,255,255,.66);--line:rgba(34,34,59,.09);--coral:#FF6B6B;--orange:#FFA552;--sun:#FFD23F;--mint:#7BD389;--sky:#5BC0EB;--grape:#9B7EDE;--pink:#F78FB3;--teal:#3DC9B3;--wc:#FF6B6B;--glass:rgba(255,255,255,.55);--glass-b:rgba(255,255,255,.8);--glass-sh:0 10px 30px rgba(86,62,170,.12),inset 0 1px 0 rgba(255,255,255,.9)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif}
 button{font-family:inherit;cursor:pointer}
@@ -227,6 +238,10 @@ button{font-family:inherit;cursor:pointer}
 .modal .card{max-width:420px}
 
 
+@font-face{font-family:Nunito;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/nunito-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/fredoka-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Serif Display';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/dm-serif-display-latin-400-italic.woff2) format('woff2')}
+
 /* ================= PianoBite · Candy Keys + liquid glass ================= */
 html,body{background:var(--bg)}
 body{font-weight:600;color:var(--ink);min-height:100vh;position:relative}
@@ -257,13 +272,13 @@ body.lite *{animation-duration:.01ms!important;transition-duration:.01ms!importa
 .brand h1::after{content:""}
 .brand small{color:var(--muted);font-weight:700}
 .chip{color:var(--ink);font-weight:800}
-.chip.acct{background:var(--grape);color:#fff;box-shadow:0 3px 0 #7B5FC4}
+.chip.acct{background:#6A46C8;color:#fff;box-shadow:0 3px 0 #4E31A0}
 
 /* hero */
-.hero{background:linear-gradient(135deg,rgba(91,192,235,.92),rgba(155,126,222,.92));border:1px solid rgba(255,255,255,.6);color:#fff;
+.hero{background:linear-gradient(135deg,#2A73AE,#6A46C8);border:1px solid rgba(255,255,255,.6);color:#fff;
   box-shadow:0 18px 40px rgba(110,90,200,.30),inset 0 1px 0 rgba(255,255,255,.6);overflow:hidden}
 .hero>*{position:relative;z-index:1}
-.hero .blob{position:absolute;z-index:0;border-radius:50%;filter:blur(2px);opacity:.55}
+.hero .blob{position:absolute;z-index:0;border-radius:50%;filter:blur(2px);opacity:.3}
 .hero .blob.b1{width:180px;height:180px;right:-50px;top:-60px;background:radial-gradient(circle at 35% 35%,#FFE680,#FFB84D 70%);animation:bob 7s ease-in-out infinite}
 .hero .blob.b2{width:120px;height:120px;left:-40px;bottom:-50px;background:radial-gradient(circle at 35% 35%,#FFB3C7,#F78FB3 70%);animation:bob 9s ease-in-out infinite reverse}
 @keyframes bob{50%{transform:translateY(12px) scale(1.05)}}
@@ -287,8 +302,7 @@ body.lite *{animation-duration:.01ms!important;transition-duration:.01ms!importa
 .worlds .world:nth-child(5){--wc:var(--sky)}.worlds .world:nth-child(6){--wc:var(--grape)}.worlds .world:nth-child(7){--wc:var(--pink)}.worlds .world:nth-child(8){--wc:var(--teal)}
 .world .wi{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--wc) 28%,white);flex:none}
 .world.on{background:var(--wc);border-color:rgba(255,255,255,.9);box-shadow:0 10px 24px color-mix(in srgb,var(--wc) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.6)}
-.world.on b,.world.on small{color:#fff}
-.worlds .world:nth-child(3).on b,.worlds .world:nth-child(3).on small{color:var(--ink)}
+.world.on b,.world.on small{color:var(--ink)}
 .world.on .wi{background:rgba(255,255,255,.35)}
 .app[data-w=notes]{--wc:var(--coral)}.app[data-w=rhythm]{--wc:var(--orange)}.app[data-w=chords]{--wc:var(--sun)}.app[data-w=harmony]{--wc:var(--mint)}
 .app[data-w=worship]{--wc:var(--sky)}.app[data-w=jazz]{--wc:var(--grape)}.app[data-w=create]{--wc:var(--pink)}.app[data-w=perform]{--wc:var(--teal)}
@@ -297,9 +311,9 @@ body.lite *{animation-duration:.01ms!important;transition-duration:.01ms!importa
 .lv{border-radius:20px;transition:transform .15s,box-shadow .2s}
 .lv:not(:disabled):hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 12px 26px rgba(86,62,170,.16)}
 .lv .num{border-radius:12px;background:color-mix(in srgb,var(--wc) 25%,white);color:var(--ink)}
-.lv.done .num{background:var(--wc);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--wc) 70%,black)}
+.lv.done .num{background:var(--wc);color:var(--ink);box-shadow:0 3px 0 color-mix(in srgb,var(--wc) 70%,black)}
 .lv .stars .on,.maker .stars .on{color:#FFB800;text-shadow:0 1px 0 #E09A00}
-.lv .tag{color:#fff;background:var(--coral);border-radius:99px;padding:3px 8px}
+.lv .tag{color:#fff;background:#D62F45;border-radius:99px;padding:3px 8px}
 .lv.pulse{animation:pulse 1s ease-in-out 3;box-shadow:0 0 0 3px var(--wc)}
 @keyframes pulse{50%{transform:scale(1.04)}}
 .sec h3{color:var(--ink);font-size:17px}
@@ -327,7 +341,7 @@ body.lite *{animation-duration:.01ms!important;transition-duration:.01ms!importa
 .letters button:nth-child(1){--lc:#FF6B6B}.letters button:nth-child(2){--lc:#FFA552}.letters button:nth-child(3){--lc:#FFD23F}.letters button:nth-child(4){--lc:#7BD389}
 .letters button:nth-child(5){--lc:#5BC0EB}.letters button:nth-child(6){--lc:#9B7EDE}.letters button:nth-child(7){--lc:#F78FB3}
 .letters button:active{transform:translateY(3px);border-bottom-width:2px}
-.letters button.good,.opts button.good{background:#DDF6E3;border-color:var(--green);color:#167A41;animation:pop .3s}
+.letters button.good,.opts button.good{background:#DDF6E3;border-color:var(--green);color:#14663A;animation:pop .3s}
 .letters button.bad,.opts button.bad{background:#FFE1E3;border-color:var(--red);color:#B5232E}
 .piano .wk{border:1px solid rgba(34,34,59,.25);border-radius:0 0 12px 12px;box-shadow:inset 0 -8px 0 var(--lc,#ddd)}
 .piano .wk:nth-of-type(1){--lc:#FF6B6B}.piano .wk:nth-of-type(2){--lc:#FFA552}.piano .wk:nth-of-type(3){--lc:#FFD23F}.piano .wk:nth-of-type(4){--lc:#7BD389}
@@ -365,9 +379,9 @@ body.lite *{animation-duration:.01ms!important;transition-duration:.01ms!importa
 .vig{position:absolute;inset:0;box-shadow:inset 0 0 80px 10px rgba(239,79,90,.35);animation:vig .5s forwards}
 @keyframes vig{to{opacity:0}}
 .combopop{position:fixed;top:9px;right:max(10px,calc((100vw - 760px)/2 + 10px));z-index:55;border-radius:99px;padding:8px 16px;font-family:Fredoka,sans-serif;font-size:16px;color:var(--ink);animation:cpop .35s cubic-bezier(.3,1.6,.5,1)}
-.combopop b{font-size:20px;color:#FF6B6B}
+.combopop b{font-size:20px;color:#C8283E}
 .combopop.big{animation:cpopbig .6s cubic-bezier(.3,1.6,.5,1)}
-.combopop.hot b{color:#FF4D00}
+.combopop.hot b{color:#B83A2E}
 @keyframes cpop{from{transform:scale(.6)}}
 @keyframes cpopbig{0%{transform:scale(.5)}60%{transform:scale(1.35)}}
 
@@ -413,10 +427,10 @@ body.dockopen .app{padding-bottom:170px}
 
 /* Note Rush */
 .rushcard{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border-radius:22px;padding:14px;margin:14px 0 4px;cursor:pointer;
-  background:linear-gradient(120deg,rgba(255,107,107,.9),rgba(255,165,82,.9));color:#fff;border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 26px rgba(255,107,107,.3)}
+  background:linear-gradient(120deg,#FF8A8A,#FFB36B);color:var(--ink);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 26px rgba(255,107,107,.3)}
 .rushcard .ri{font-size:30px;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.3);display:grid;place-items:center;animation:bob 2.4s ease-in-out infinite}
 .rushcard b{display:block;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600}
-.rushcard small{color:rgba(255,255,255,.92);font-size:12.5px}
+.rushcard small{color:var(--ink);font-size:12.5px}
 .rushcard .rb{margin-left:auto;text-align:center;background:rgba(255,255,255,.25);border-radius:14px;padding:6px 12px}
 .rushcard .rb b{font-size:22px}
 .rushprog i{background:linear-gradient(90deg,var(--mint),var(--sky))!important;transition:width .1s linear}
@@ -451,10 +465,36 @@ details summary{list-style:none;cursor:pointer}details summary::-webkit-details-
 .combopop{padding:7px 12px;font-size:14px}.combopop b{font-size:17px}
 .rushscore.bump b{display:inline-block;animation:cpop .3s cubic-bezier(.3,1.8,.5,1)}
 
+/* ---------- accessibility ---------- */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid #6A46C8;outline-offset:2px;border-radius:10px}
+.hero :focus-visible{outline-color:#FFD23F}
+main.app:focus{outline:none}
+.hero .syncb.offline{background:#B83A2E;color:#fff}
+/* ---------- toasts, install, onboarding, continue ---------- */
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:80;display:flex;gap:10px;align-items:center;border-radius:18px;padding:10px 12px 10px 16px;font-size:14px;max-width:calc(100vw - 24px);animation:cpop .3s cubic-bezier(.3,1.5,.5,1)}
+.toast .btn{padding:8px 12px;font-size:13px}
+body.dockopen .toast{bottom:170px}
+.contbtn{margin-top:14px;display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;border-radius:16px;padding:11px 14px;background:rgba(255,255,255,.95);color:var(--ink);box-shadow:0 4px 0 rgba(34,34,59,.18)}
+.contbtn .pl{width:34px;height:34px;flex:none;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:15px}
+.contbtn b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:15px}
+.contbtn small{color:var(--muted);font-size:12px}
+.obcard{max-width:360px;width:100%;text-align:center}
+.obcard .obi{font-size:44px;margin:4px 0}
+.obcard h2{font-family:Fredoka,sans-serif;font-weight:600;margin:6px 0;color:var(--ink)}
+.obcard p{margin:6px 0 14px;line-height:1.5}
+.obdots{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.obdots i{width:8px;height:8px;border-radius:50%;background:rgba(34,34,59,.18)}
+.obdots i.on{background:#6A46C8;width:22px;border-radius:99px}
+.weakbtn{margin-top:10px;padding:9px 12px;font-size:13px}
+.installbtn{padding:8px 12px;font-size:13px}
+
 </style>
 </head>
 <body>
-<div class="app" id="app"></div>
+<header class="sr-only"><h1>PianoBite</h1></header>
+<main class="app" id="app" tabindex="-1"></main>
+<div id="sr" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
 <script>
 // ------------------------------------------------------------------
@@ -516,7 +556,7 @@ const fresh = () => ({name:'', xp:0, levels:{}, stats:{}, streak:0, bestStreak:0
 let S = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch(e) {}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} if (typeof scheduleSync === 'function') scheduleSync(); }
-const today = () => new Date().toISOString().slice(0,10);
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 function dayDiff(a,b){ return Math.round((new Date(b) - new Date(a)) / 86400000); }
 function touchDay(){
   const t = today();
@@ -543,7 +583,7 @@ const BOTTOM = {treble: parse('E4').d, bass: parse('G2').d};
 // Audio
 // ------------------------------------------------------------------
 let AC = null;
-function ac(){ try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch(e) { AC = null; } return AC; }
+function ac(){ try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch(e) {} try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch(e) { AC = null; } return AC; }
 function tone(freq, dur=0.9, type='triangle', vol=0.25, when=0){
   if (!S.sound) return; const a = ac(); if (!a) return;
   const t = a.currentTime + when;
@@ -2276,55 +2316,90 @@ const passedCount = st => Object.values((st && st.levels) || {}).filter(v => v >
 const TOTAL_LEVELS = () => WORLDS().reduce((a, w) => a + w.ids.length, 0);
 
 // ---------- sync ----------
-let syncTimer = null, syncing = false, dirty = false;
+let syncTimer = null, syncing = false, dirty = false, LOADED = false;
 function scheduleSync(){
   if (!SB || !ME) return; dirty = true;
   clearTimeout(syncTimer); syncTimer = setTimeout(pushProgress, 1500);
 }
 async function pushProgress(){
-  if (!SB || !ME || syncing || !dirty) return;
+  if (!SB || !ME || !LOADED || syncing || !dirty) return;
   syncing = true; dirty = false;
   const row = {user_id: ME.id, state: S, xp: S.xp, streak: liveStreak(), last_day: S.lastDay, levels_passed: passedCount(S), updated_at: new Date().toISOString()};
   const {error} = await SB.from('progress').upsert(row);
   syncing = false;
   setSyncBadge(error ? 'offline' : 'ok');
   if (error) { dirty = true; setTimeout(pushProgress, 15000); }
-  else if (dirty) pushProgress();
+  else { flushRounds(); if (dirty) pushProgress(); }
 }
 function setSyncBadge(s){ const el = document.getElementById('sync'); if (el) { el.textContent = s === 'ok' ? '☁️ Saved' : '⚠️ Offline — will retry'; el.className = 'syncb ' + s; } }
-window.addEventListener('online', () => { dirty = true; pushProgress(); });
+window.addEventListener('online', () => { if (ME && !LOADED) return loadProgress(); dirty = true; pushProgress(); flushRounds(); });
+// Rounds are queued on the device first, then sent; nothing is lost on a bad connection.
+const qKey = () => 'pb-rounds-' + (ME ? ME.id : 'x');
+function readQ(){ try { return JSON.parse(localStorage.getItem(qKey()) || '[]'); } catch (e) { return []; } }
+function writeQ(q){ try { localStorage.setItem(qKey(), JSON.stringify(q.slice(-300))); } catch (e) {} }
 async function logRound(world, level, stars, xp, detail){
   if (!SB || !ME) return;
-  try { await SB.from('rounds').insert({user_id: ME.id, world, level, stars, xp, detail: String(detail || '').slice(0, 120)}); } catch (e) {}
+  const q = readQ(); q.push({user_id: ME.id, world, level, stars, xp, detail: String(detail || '').slice(0, 120), created_at: new Date().toISOString()}); writeQ(q);
+  flushRounds();
+}
+let flushing = false;
+async function flushRounds(){
+  if (!SB || !ME || flushing) return;
+  let q = readQ(); if (!q.length) return;
+  flushing = true;
+  try {
+    while (q.length) {
+      const r = q[0];
+      const {error} = await SB.from('rounds').insert(r);
+      if (error) { setSyncBadge('offline'); setTimeout(flushRounds, 20000); break; }
+      q.shift(); writeQ(q);
+    }
+  } catch (e) { setTimeout(flushRounds, 20000); }
+  flushing = false;
+  if (typeof FX !== 'undefined') FX.socialAt = 0;
 }
 function mergeState(remote, local){
   const out = Object.assign(fresh(), remote);
   if (!local || local.owner !== ME.id) return out;   // local progress belongs to someone else on this device
-  out.xp = Math.max(remote.xp || 0, local.xp || 0);
+  if (local.offlineStart) {   // this device started empty while offline: add what was earned, don't replace
+    out.xp = (remote.xp || 0) + (local.xp || 0);
+    out.totalCorrect = (remote.totalCorrect || 0) + (local.totalCorrect || 0);
+  } else out.xp = Math.max(remote.xp || 0, local.xp || 0);
   out.levels = Object.assign({}, remote.levels); Object.entries(local.levels || {}).forEach(([k, v]) => out.levels[k] = Math.max(out.levels[k] || 0, v));
   out.badges = [...new Set([...(remote.badges || []), ...(local.badges || [])])];
   out.bestStreak = Math.max(remote.bestStreak || 0, local.bestStreak || 0);
-  out.totalCorrect = Math.max(remote.totalCorrect || 0, local.totalCorrect || 0);
+  if (!local.offlineStart) out.totalCorrect = Math.max(remote.totalCorrect || 0, local.totalCorrect || 0);
   if ((local.lastDay || '') > (remote.lastDay || '')) { out.lastDay = local.lastDay; out.streak = local.streak; out.todayDay = local.todayDay; out.todayCount = local.todayCount; }
   out.stats = Object.assign({}, remote.stats, local.stats);
   out.melodies = (local.melodies && local.melodies.length >= (remote.melodies || []).length) ? local.melodies : remote.melodies;
   if (local.recital && (!remote.recital || (local.recital.done || []).length >= (remote.recital.done || []).length)) out.recital = local.recital;
   return out;
 }
+let loadRetry = null;
 async function loadProgress(){
-  const [{data: prof}, {data: prog}, {data: t}] = await Promise.all([
+  clearTimeout(loadRetry);
+  const [{data: prof, error: e1}, {data: prog, error: e2}, {data: t}] = await Promise.all([
     SB.from('profiles').select('name,email').eq('id', ME.id).maybeSingle(),
     SB.from('progress').select('state').eq('user_id', ME.id).maybeSingle(),
     SB.rpc('is_teacher')]);
   IS_TEACHER = t === true;
-  const remote = (prog && prog.state) || {};
   let local = null; try { local = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (e1 || e2) {
+    // Could not reach the cloud copy: play on with this device's progress, never overwrite the cloud, retry soon.
+    LOADED = false;
+    S = (local && local.owner === ME.id) ? Object.assign(fresh(), local) : Object.assign(fresh(), {offlineStart: true});
+    S.owner = ME.id; ME.name = ME.name || S.name || ''; save();
+    loadRetry = setTimeout(async () => { await loadProgress(); if (typeof home === 'function' && !G && !R && !T && !CQ && (typeof RUSH === 'undefined' || !RUSH)) home(); }, 15000);
+    setTimeout(() => setSyncBadge('offline'), 50);
+    return;
+  }
+  const remote = (prog && prog.state) || {};
   const hasRemote = remote && Object.keys(remote).length > 0;
   if (!hasRemote && local && (!local.owner || local.owner === ME.id)) { S = Object.assign(fresh(), local); }   // first login on this device: keep what was played before
   else S = mergeState(remote, local);
   S.owner = ME.id; S.name = (prof && prof.name) || S.name || '';
   ME.name = S.name; ME.email = (prof && prof.email) || ME.email;
-  save(); dirty = true; pushProgress();
+  delete S.offlineStart; LOADED = true; save(); dirty = true; pushProgress(); flushRounds();
 }
 
 // ---------- auth screens ----------
@@ -2372,7 +2447,7 @@ async function onSignedIn(session){
   try { await loadProgress(); } catch (e) { OFFLINE = true; }
   home();
 }
-async function logout(){ await pushProgress(); await SB.auth.signOut(); ME = null; IS_TEACHER = false; S = fresh(); authScreen('login'); }
+async function logout(){ await pushProgress(); await flushRounds(); await SB.auth.signOut(); LOADED = false; clearTimeout(loadRetry); ME = null; IS_TEACHER = false; S = fresh(); authScreen('login'); }
 function accountMenu(){
   const d = document.createElement('div'); d.className = 'modal';
   d.innerHTML = `<div class="card"><b style="color:var(--navy);font-size:16px">${esc(ME.name || '')}</b><p class="empty" style="margin:4px 0 12px">${esc(ME.email || '')}</p>
@@ -2530,7 +2605,7 @@ BADGES.push({id:'rush', ic:'⚡', name:'Rush Hour (25 in 60s)', test: s => (s.ru
 
 // ---------------- particles ----------------
 function fxLayer(){
-  if (!FX.layer || !document.body.contains(FX.layer)) { FX.layer = document.createElement('div'); FX.layer.className = 'fxl'; document.body.appendChild(FX.layer); }
+  if (!FX.layer || !document.body.contains(FX.layer)) { FX.layer = document.createElement('div'); FX.layer.className = 'fxl'; FX.layer.setAttribute('aria-hidden', 'true'); document.body.appendChild(FX.layer); }
   return FX.layer;
 }
 function burst(x, y, n = 12, spread = 1){
@@ -2626,7 +2701,7 @@ function biteyEl(){
   if (S.mascot === false || !ME && !OFFLINE) return null;
   let el = document.getElementById('bitey');
   if (!el) {
-    el = document.createElement('div'); el.id = 'bitey';
+    el = document.createElement('aside'); el.id = 'bitey'; el.setAttribute('aria-label', 'Bitey, your practice buddy');
     el.innerHTML = `<div class="bub glass hidden" id="bub"></div><button class="bbody" aria-label="Bitey, your practice buddy">${BITEY_SVG}</button>`;
     document.body.appendChild(el);
     el.querySelector('.bbody').onclick = () => { biteySay(pickOne(B_TIPS)); tone(1318.5, 0.12, 'sine', 0.06); el.classList.remove('jump'); void el.offsetWidth; el.classList.add('jump'); };
@@ -2920,6 +2995,171 @@ authScreen = function(...a){
 };
 const _resultsScreen = resultsScreen;
 resultsScreen = function(o){ FX.combo = 0; comboPop(); _resultsScreen(o); if (o.stars === 3) setTimeout(() => { confetti(); biteySay(pickOne(['Three stars! 🌟','Perfect!','You’re a star!'])); }, 500); };
+
+// ==================================================================
+// v3: accessibility, install/offline, onboarding, continue, weak notes
+// ==================================================================
+function say(t){ const el = document.getElementById('sr'); if (!el) return; el.textContent = ''; setTimeout(() => { el.textContent = t; }, 30); }
+function toast(html, ms = 5000, actions){
+  const old = document.querySelector('.toast'); if (old) old.remove();
+  const t = document.createElement('div'); t.className = 'toast glass'; t.setAttribute('role', 'status');
+  t.innerHTML = `<span>${html}</span>`;
+  (actions || []).forEach(([label, fn]) => { const b = document.createElement('button'); b.className = 'btn primary'; b.textContent = label; b.onclick = () => { t.remove(); fn(); }; t.appendChild(b); });
+  document.body.appendChild(t);
+  if (ms) setTimeout(() => t.remove(), ms);
+  return t;
+}
+const buzz = ms => { try { if (!fxLite() && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} };
+
+// announce results to screen readers + daily goal + haptics
+const _sfxGood2 = sfxGood, _sfxBad2 = sfxBad;
+sfxGood = function(){ _sfxGood2(); say('Correct' + (FX.combo >= 3 ? ', ' + FX.combo + ' in a row' : '')); goalCheck(); };
+sfxBad = function(){ _sfxBad2(); buzz(40); setTimeout(() => { const f = document.querySelector('.feedback.no, .feedback'); say(f && f.textContent.trim() ? f.textContent.trim() : 'Not quite'); }, 60); };
+function goalCheck(){
+  if (S.todayCount >= DAILY_GOAL && S.goalDay !== today()) {
+    S.goalDay = today(); save();
+    setTimeout(() => { confetti(); biteySay('Daily goal done! 🎉 See you tomorrow for your streak.', 4500); say('Daily goal complete'); }, 500);
+  }
+}
+
+// level-up dialog: proper dialog semantics and keyboard focus
+const _levelUp = levelUp;
+levelUp = function(pl){
+  const prev = document.activeElement;
+  _levelUp(pl);
+  const m = document.querySelector('.modal.lvlup:last-of-type'); if (!m) return;
+  const card = m.querySelector('.lucard'); card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-label', 'Level ' + pl + ' reached');
+  const ok = m.querySelector('#luok'); ok.focus();
+  const close = () => { m.remove(); document.removeEventListener('keydown', esc1); if (prev && prev.focus) prev.focus(); };
+  const esc1 = e => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', esc1);
+  ok.onclick = close; m.onclick = e => { if (e.target === m) close(); };
+  say('Level up! Level ' + pl + ', ' + rankName(pl));
+};
+
+// piano dock: labels for screen readers
+const _dockSync = dockSync;
+dockSync = function(){
+  _dockSync();
+  const d = document.getElementById('dock'); if (!d || d.dataset.a11y) return;
+  d.dataset.a11y = '1'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Piano keyboard');
+  d.querySelectorAll('.dk').forEach(k => k.setAttribute('aria-label', k.dataset.n[0] + ' ' + k.dataset.n.slice(1)));
+  const NAMES = {61:'C sharp 4',63:'E flat 4',66:'F sharp 4',68:'A flat 4',70:'B flat 4',73:'C sharp 5',75:'E flat 5',78:'F sharp 5',80:'A flat 5',82:'B flat 5'};
+  d.querySelectorAll('.db').forEach(k => k.setAttribute('aria-label', NAMES[k.dataset.m] || 'black key'));
+};
+const _dockBuild = dockBuild;
+dockBuild = function(){ const d = _dockBuild(); const b = d.querySelector('#dockbtn'); if (b) b.setAttribute('aria-expanded', S.dock ? 'true' : 'false'); return d; };
+
+// ---------- install + offline (PWA) ----------
+let installEvt = null;
+const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (document.getElementById('fxset')) home(); });
+window.addEventListener('appinstalled', () => { installEvt = null; toast('PianoBite is installed. Open it from your home screen.'); });
+async function doInstall(){
+  if (installEvt) { installEvt.prompt(); const r = await installEvt.userChoice; installEvt = null; if (r.outcome === 'accepted') S.installed = true; save(); home(); return; }
+  if (isIOS()) toast('On iPhone or iPad: tap the Share button <b>⬆︎</b>, then <b>Add to Home Screen</b>.', 9000);
+  else toast('Use your browser menu (⋮) and choose <b>Install app</b> or <b>Add to Home screen</b>.', 8000);
+}
+let updating = false, reloaded = false;
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').then(reg => {
+      const ask = w => toast('A new version of PianoBite is ready.', 0, [['Update', () => { updating = true; w.postMessage('SKIP_WAITING'); }]]);
+      if (reg.waiting && navigator.serviceWorker.controller) ask(reg.waiting);
+      reg.addEventListener('updatefound', () => { const w = reg.installing; if (!w) return; w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) ask(w); }); });
+      setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
+    }).catch(() => {});
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!updating || reloaded) return; reloaded = true; location.reload(); });
+  });
+}
+window.addEventListener('offline', () => toast('You’re offline. Keep playing — your progress will sync when you’re back online.', 6000));
+
+// ---------- first-run welcome ----------
+const OB = [
+  ['👋', 'Welcome to PianoBite!', 'I’m Bitey. I’ll cheer you on while you practise what you learn in class.'],
+  ['🌍', 'Eight worlds, one for each module', 'Pick a world, then a level. Earn stars to unlock the next level. Three stars means mastery!'],
+  ['🎹', 'Your keyboard, any time', 'Tap the 🎹 button to open a keyboard. Use it to hear notes, or to answer in Note Reading and Note Rush.'],
+  ['🔥', 'A little every day', 'Read 60 notes a day to hit your goal and grow your streak. Check the leaderboard and class challenge each week.']
+];
+function onboarding(i = 0){
+  const old = document.getElementById('obm'); if (old) old.remove();
+  if (i >= OB.length) { S.onboarded = true; save(); const m = document.getElementById('app'); if (m) m.focus(); return; }
+  const [ic, h, p] = OB[i];
+  const m = document.createElement('div'); m.className = 'modal'; m.id = 'obm';
+  m.innerHTML = `<div class="card glass obcard" role="dialog" aria-modal="true" aria-labelledby="obh"><div class="obi" aria-hidden="true">${ic}</div><h2 id="obh">${h}</h2><p>${p}</p>
+    <div class="obdots" aria-hidden="true">${OB.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('')}</div>
+    <div class="btns"><button class="btn ghost" id="obskip">Skip</button><button class="btn primary" id="obnext">${i === OB.length - 1 ? 'Let’s play!' : 'Next'}</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector('#obnext').focus();
+  m.querySelector('#obnext').onclick = () => { tone(mtof(72 + [0, 4, 7, 12][i]), 0.3, 'triangle', 0.08); onboarding(i + 1); };
+  m.querySelector('#obskip').onclick = () => onboarding(OB.length);
+  m.addEventListener('keydown', e => { if (e.key === 'Escape') onboarding(OB.length); });
+}
+
+// ---------- weak-note practice ----------
+function weakKeys(){
+  return Object.entries(S.stats).filter(([k, v]) => v.seen >= 3 && v.right / v.seen < 0.8)
+    .sort((x, y) => x[1].right / x[1].seen - y[1].right / y[1].seen).slice(0, 8).map(([k]) => k);
+}
+function startWeak(){
+  const keys = weakKeys(); if (!keys.length) return home();
+  ac(); rushStop(); FX.combo = 0;
+  const lv = {id: 'weak', name: 'My Tricky Notes', clef: 'mixed', notes: keys, hint: 'These are the notes you’ve missed most. Find a landmark note you know, then count up or down.'};
+  G = {lv, pool: questionsFor(lv), i: 0, right: 0, combo: 0, maxCombo: 0, xp: 0, times: [], missed: {}, q: null, t0: 0, locked: false, showHint: true, weak: true};
+  next(); dockSync();
+}
+const _finish = finish;
+finish = function(){
+  if (!G || !G.weak) return _finish();
+  const prevL = S.levels.weak;
+  _finish();
+  if (prevL == null) delete S.levels.weak; else S.levels.weak = prevL;
+  save();
+  const nb = document.getElementById('nextlv'); if (nb) nb.remove();
+  const ln = $app.querySelector('.res .lvname'); if (ln) ln.textContent = 'Practice · My Tricky Notes';
+  const again = document.getElementById('again'); if (again) again.onclick = startWeak;
+};
+const _start3 = start;
+start = function(id){ if (id === 'weak') return startWeak(); return _start3(id); };
+
+// ---------- home additions: continue, weak notes, install, welcome ----------
+const _decorateHome = decorateHome;
+decorateHome = function(){
+  _decorateHome();
+  const hero = $app.querySelector('.hero');
+  // Continue where you left off: first open level without stars in this world
+  const nextTile = $app.querySelector('.lv:not(.done):not(:disabled)');
+  if (hero && nextTile && !IS_TEACHER) {
+    const nm = nextTile.querySelector('b') ? nextTile.querySelector('b').textContent : 'next level';
+    const strip = hero.querySelector('.kstrip');
+    const b = document.createElement('button'); b.className = 'contbtn'; b.innerHTML = `<span class="pl" aria-hidden="true">▶</span><span><b>Continue: ${esc(nm)}</b><small>Your next level in this world</small></span>`;
+    b.onclick = () => nextTile.click();
+    hero.insertBefore(b, strip || null);
+  }
+  // practise weak notes
+  const weakBox = $app.querySelector('.weak');
+  if (weakBox && weakKeys().length) {
+    const b = document.createElement('button'); b.className = 'btn primary weakbtn'; b.textContent = '🎯 Practise my tricky notes'; b.onclick = startWeak;
+    weakBox.insertAdjacentElement('afterend', b);
+  }
+  // install
+  const fxset = document.getElementById('fxset');
+  if (fxset && !isStandalone() && !S.installed && (installEvt || isIOS() || /android/i.test(navigator.userAgent))) {
+    fxset.insertAdjacentHTML('afterend', `<div class="settings" style="margin-top:10px"><button class="btn ghost installbtn" id="instb">📲 Install PianoBite on this device</button></div>`);
+    document.getElementById('instb').onclick = doInstall;
+  }
+  if (!S.onboarded && ME && LOADED && !IS_TEACHER) setTimeout(() => { if (!document.getElementById('obm')) onboarding(0); }, 700);
+  if (!S.onboarded && IS_TEACHER) { S.onboarded = true; }
+};
+
+// ---------- friendly error recovery ----------
+let errShown = 0;
+window.addEventListener('error', e => {
+  if (Date.now() - errShown < 10000 || !e.message || /ResizeObserver|Script error/.test(e.message)) return;
+  errShown = Date.now();
+  toast('Oops — something went wrong.', 0, [['Back to home', () => { G = null; R = null; T = null; CQ = null; rushStop(); home(); }]]);
+});
 
 // keyboard shortcuts for laptops: press a–g
 document.addEventListener('keydown', e => {
