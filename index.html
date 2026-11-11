@@ -18,6 +18,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="PianoBite">
 <script src="supabase.js" defer></script>
+<script src="/landing.js?v=1" defer></script>
 <link rel="preload" href="/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -2648,8 +2649,8 @@ sfxBad = function(){
 };
 function comboPop(){
   let el = document.getElementById('combopop');
-  if (FX.combo < 3 || RUSH) { if (el) el.remove(); return; }
-  if (!el) { el = document.createElement('div'); el.id = 'combopop'; document.body.appendChild(el); }
+  if (FX.combo < 3 || RUSH || (!ME && !OFFLINE)) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'combopop'; el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); }
   const big = [5, 10, 15, 20, 30].includes(FX.combo);
   el.className = 'glass combopop' + (big ? ' big' : '') + (FX.combo >= 10 ? ' hot' : '');
   el.innerHTML = `🔥 <b>×${FX.combo}</b> combo`;
