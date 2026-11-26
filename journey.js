@@ -98,7 +98,7 @@
     const stars = $app.querySelectorAll('.levels .lv .stars .on').length;
     const icon = (sel.querySelector('.wi') || {}).textContent || '🎹';
     const name = (sel.querySelector('b') || {}).textContent || '';
-    const mod = (sel.dataset.world && {notes:1, rhythm:2, chords:3, harmony:4, worship:5, jazz:6, create:7, perform:8}[sel.dataset.world]) || '';
+    const mod = (sel.dataset.world && {notes:1, rhythm:2, chords:3, harmony:4, worship:5, jazz:6, create:7, perform:8, gfret:1, gchords:3, gkeys:4, gworship:5, gjazz:6, gcreate:7, gperform:8}[sel.dataset.world]) || '';
     const pct = tiles.length ? Math.round(100 * done / tiles.length) : 0;
     const msg = pct === 100 ? 'World complete. Go for three stars everywhere!' : done === 0 ? 'Start at level 1 and follow the road.' : `${tiles.length - done} level${tiles.length - done === 1 ? '' : 's'} to go. Keep following the road!`;
     const html = `<div class="wbanner glass"><div class="wbi" aria-hidden="true">${icon}</div><div style="flex:1;min-width:0"><h2>${esc(name)}</h2><p>Module ${mod} · ${msg}</p>

@@ -91,11 +91,11 @@
       <div class="lphero">
         <div class="lpbitey" aria-hidden="true">${BITEY_SVG}</div>
         <h2 class="lph" id="lph">Read music<br><span>like a game.</span></h2>
-        <p class="lpsub">Bite-sized piano practice from O’Merlin Academy. Read your first 5 notes right now — it takes 30 seconds and no account.</p>
+        <p class="lpsub">Bite-sized piano and guitar practice from O’Merlin Academy. Read your first 5 notes right now — it takes 30 seconds and no account.</p>
       </div>
       <div class="card glass lpgame" id="lpgame" aria-live="polite"></div>
       <div class="lpfeat">
-        <div class="glass"><span class="fi" aria-hidden="true">🌍</span><b>8 worlds</b>Notes, rhythm, chords, jazz and more</div>
+        <div class="glass"><span class="fi" aria-hidden="true">🌍</span><b>Piano + guitar</b>8 worlds each: notes, chords, jazz and more</div>
         <div class="glass"><span class="fi" aria-hidden="true">🔥</span><b>Daily streaks</b>A few minutes a day adds up</div>
         <div class="glass"><span class="fi" aria-hidden="true">🏆</span><b>Class league</b>Weekly leaderboard and challenges</div>
       </div>

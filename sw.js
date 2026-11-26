@@ -1,5 +1,5 @@
 // PianoBite service worker: fast loads, works offline, updates on request.
-const VERSION = 'ba08d08bdc';
+const VERSION = '8c21d88082';
 const SHELL = 'pb-shell-' + VERSION;
 const RUNTIME = 'pb-runtime';
 const ASSETS = ['/', '/index.html', '/supabase.js', '/landing.js?v=1', '/journey.js?v=1', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/fonts/nunito-latin-wght-normal.woff2', '/fonts/fredoka-latin-wght-normal.woff2', '/fonts/dm-serif-display-latin-400-italic.woff2'];
