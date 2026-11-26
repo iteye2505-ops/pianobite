@@ -18,8 +18,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="PianoBite">
 <script src="supabase.js" defer></script>
-<script src="/landing.js?v=2" defer></script>
-<script src="/journey.js?v=2" defer></script>
+<script src="/landing.js?v=3" defer></script>
+<script src="/journey.js?v=3" defer></script>
 <link rel="preload" href="/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -511,6 +511,14 @@ body.dockopen .toast{bottom:170px}
 .hero .seg.instr button.on{background:#fff;color:var(--ink)}
 .gwrap:has(.gfb.wide){justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
 
+/* ---------- bass mode ---------- */
+.app[data-w=vfret]{--wc:var(--coral)}.app[data-w=vgroove]{--wc:var(--orange)}.app[data-w=vtones]{--wc:var(--sun)}.app[data-w=vkeys]{--wc:var(--mint)}
+.app[data-w=vchurch]{--wc:var(--sky)}.app[data-w=vjazz]{--wc:var(--grape)}.app[data-w=vstyle]{--wc:var(--pink)}.app[data-w=vperform]{--wc:var(--teal)}
+.bstrip{gap:10px}
+.bstrip i{background:linear-gradient(90deg,#8C8C94,#E4E4EA 40%,#8C8C94)}
+.gwrap .bgrid{background:#fff;border-radius:12px;padding:6px 4px}
+@media (max-width:420px){.seg.instr button{padding:8px 11px;font-size:13px}}
+
 </style>
 </head>
 <body>
@@ -562,7 +570,7 @@ const BADGES = [
   {id:'cadence', ic:'🎧', name:'Cadence Catcher', test:s=>(s.levels.h6||0)>=2},
   {id:'performer', ic:'🎭', name:'The Performer', test:s=>['p1','p2','p3','p4','p5'].every(i=>(s.levels[i]||0)>=2)},
   {id:'recital', ic:'🎤', name:'Recital Ready', test:s=>s.recital && s.recital.done.length===6},
-  {id:'graduate', ic:'🎓', name:'Course Graduate', test:s=>[1,2,3,4,5,6,7,8,9,10,'r1','r2','r3','r4','r5','r6','r7','r8','t1','t2','t3'].concat(CLEVELS.filter(l=>l.sec[0]!=='g').map(l=>l.id)).every(i=>(s.levels[i]||0)>=1)},
+  {id:'graduate', ic:'🎓', name:'Course Graduate', test:s=>[1,2,3,4,5,6,7,8,9,10,'r1','r2','r3','r4','r5','r6','r7','r8','t1','t2','t3'].concat(CLEVELS.filter(l=>!'gv'.includes(l.sec[0])).map(l=>l.id)).every(i=>(s.levels[i]||0)>=1)},
   {id:'composer', ic:'✍️', name:'Composer', test:s=>(s.levels.k7||0)>=3},
   {id:'creative', ic:'🎨', name:'Creative Mind', test:s=>['k1','k2','k3','k4','k5'].every(i=>(s.levels[i]||0)>=2)},
   {id:'jazz', ic:'🎷', name:'Jazz Cat', test:s=>['j1','j2','j3','j4','j5','j6'].every(i=>(s.levels[i]||0)>=2)},
@@ -718,8 +726,8 @@ function home(){
   $app.innerHTML = topBar() + `
   <div class="card hero">
     <h2>Hello, ${ME ? esc((ME.name || '').split(' ')[0]) : `<input class="name-in" id="nm" placeholder="your name" maxlength="20" value="${esc(S.name)}">`}</h2>${ME ? `<span class="syncb ok" id="sync">☁️ Saved</span>` : OFFLINE ? '<span class="syncb offline">Offline — saved on this device</span>' : ''}
-    <div class="seg instr" role="tablist" aria-label="Instrument"><button data-inst="piano" class="${!isGuitar() ? 'on' : ''}">🎹 Piano</button><button data-inst="guitar" class="${isGuitar() ? 'on' : ''}">🎸 Guitar</button></div>
-    <p>${isGuitar() ? 'Learn the fretboard, chords and keys to earn stars, XP and badges.' : 'Read notes quickly and correctly to earn stars, XP and badges.'}</p>
+    <div class="seg instr" role="tablist" aria-label="Instrument"><button data-inst="piano" class="${!isStr() ? 'on' : ''}">🎹 Piano</button><button data-inst="guitar" class="${isGuitar() ? 'on' : ''}">🎸 Guitar</button><button data-inst="bass" class="${isBass() ? 'on' : ''}">🎸 Bass</button></div>
+    <p>${isBass() ? 'Learn the fretboard, grooves and chord tones to earn stars, XP and badges.' : isGuitar() ? 'Learn the fretboard, chords and keys to earn stars, XP and badges.' : 'Read notes quickly and correctly to earn stars, XP and badges.'}</p>
     <div class="row">
       <div class="ring" style="--p:${goal}"><span>${Math.min(S.todayCount, DAILY_GOAL)}/${DAILY_GOAL}</span></div>
       <div class="lvlbar"><div class="lab"><span>Player level ${pl}</span><span>${S.xp - a} / ${b - a} XP</span></div><div class="bar"><i style="width:${pct}%"></i></div>
@@ -727,7 +735,7 @@ function home(){
     </div>
   </div>
   <div class="worlds">
-  ${isGuitar() ? guitarWorldsHTML() : `
+  ${isBass() ? bassWorldsHTML() : isGuitar() ? guitarWorldsHTML() : `
     <button class="world ${S.world !== 'rhythm' ? 'on' : ''}" data-world="notes"><span class="wi">🎼</span><span><b>Note Reading</b><small>Module 1 · ${LEVELS.filter(l => S.levels[l.id]).length}/${LEVELS.length} levels</small></span></button>
     <button class="world ${S.world === 'rhythm' ? 'on' : ''}" data-world="rhythm"><span class="wi">🥁</span><span><b>Rhythm</b><small>Module 2 · ${RLEVELS.concat(TLEVELS).filter(l => S.levels[l.id]).length}/${RLEVELS.length + TLEVELS.length} levels</small></span></button>
     <button class="world ${S.world === 'chords' ? 'on' : ''}" data-world="chords"><span class="wi">🎹</span><span><b>Chords</b><small>Module 3 · ${CLEVELS.filter(l => 'be'.includes(l.sec) && S.levels[l.id]).length}/${CLEVELS.filter(l => 'be'.includes(l.sec)).length} levels</small></span></button>
@@ -738,7 +746,7 @@ function home(){
     <button class="world ${S.world === 'perform' ? 'on' : ''}" data-world="perform"><span class="wi">🎭</span><span><b>Perform</b><small>Module 8 · ${CLEVELS.filter(l => l.sec[0] === 'p' && S.levels[l.id]).length}/${CLEVELS.filter(l => l.sec[0] === 'p').length} levels</small></span></button>
   `}
   </div>
-  ${S.world === 'rhythm' ? rhythmWorldHTML() : isGuitar() ? guitarWorldHTML() : S.world === 'chords' ? chordWorldHTML() : S.world === 'harmony' ? harmonyWorldHTML() : S.world === 'worship' ? worshipWorldHTML() : S.world === 'jazz' ? jazzWorldHTML() : S.world === 'create' ? createWorldHTML() : S.world === 'perform' ? performWorldHTML() : `<div class="sec"><h3>🎼 Note Reading</h3><span>Score 80% or more to unlock the next level</span></div>
+  ${isBass() ? bassWorldHTML() : S.world === 'rhythm' ? rhythmWorldHTML() : isGuitar() ? guitarWorldHTML() : S.world === 'chords' ? chordWorldHTML() : S.world === 'harmony' ? harmonyWorldHTML() : S.world === 'worship' ? worshipWorldHTML() : S.world === 'jazz' ? jazzWorldHTML() : S.world === 'create' ? createWorldHTML() : S.world === 'perform' ? performWorldHTML() : `<div class="sec"><h3>🎼 Note Reading</h3><span>Score 80% or more to unlock the next level</span></div>
   <div class="levels">${LEVELS.map(l => {
      const st = S.levels[l.id] || 0, open = unlocked(l.id);
      return `<button class="lv ${st ? 'done' : ''}" data-l="${l.id}" ${open ? '' : 'disabled'}>
@@ -748,23 +756,23 @@ function home(){
   <div class="two" style="margin-top:20px">
     <div class="card"><div class="sec" style="margin-top:0"><h3>Badges</h3><span>${S.badges.length} / ${BADGES.length}</span></div>
       <div class="badges">${BADGES.map(b => `<div class="bd ${S.badges.includes(b.id) ? 'got' : ''}"><div class="ic">${b.ic}</div>${b.name}</div>`).join('')}</div></div>
-    <div class="card"><div class="sec" style="margin-top:0"><h3>${isGuitar() ? 'Fretboard spots to practise' : 'Notes to practise'}</h3><span>from your mistakes</span></div>
-      ${isGuitar() ? gWeakHTML() : weak.length ? `<div class="weak">${weak.map(([k,v]) => { const [n,c] = k.split('@'); return `<div class="w">${n[0]} <small style="font-weight:500">(${c}, ${Math.round(100*v.right/v.seen)}%)</small></div>`; }).join('')}</div><p class="empty" style="margin-top:10px">These notes will come up more often until you know them well.</p>` : '<p class="empty">No problem notes yet. Play a few rounds and your trickiest notes will show here.</p>'}
+    <div class="card"><div class="sec" style="margin-top:0"><h3>${isStr() ? 'Fretboard spots to practise' : 'Notes to practise'}</h3><span>from your mistakes</span></div>
+      ${isBass() ? bWeakHTML() : isGuitar() ? gWeakHTML() : weak.length ? `<div class="weak">${weak.map(([k,v]) => { const [n,c] = k.split('@'); return `<div class="w">${n[0]} <small style="font-weight:500">(${c}, ${Math.round(100*v.right/v.seen)}%)</small></div>`; }).join('')}</div><p class="empty" style="margin-top:10px">These notes will come up more often until you know them well.</p>` : '<p class="empty">No problem notes yet. Play a few rounds and your trickiest notes will show here.</p>'}
       <div class="sec"><h3>Settings</h3></div>
-      <div class="settings">${isGuitar() ? 'Sound' : `Answer with
+      <div class="settings">${isStr() ? 'Sound' : `Answer with
         <div class="seg"><button data-ans="letters" class="${S.answer === 'letters' ? 'on' : ''}">Letters</button><button data-ans="piano" class="${S.answer === 'piano' ? 'on' : ''}">Piano</button></div>`}
         <div class="seg"><button data-snd="1" class="${S.sound ? 'on' : ''}">Sound on</button><button data-snd="0" class="${!S.sound ? 'on' : ''}">Off</button></div>
       </div>
     </div>
   </div>
-  <p class="foot">Progress is saved on this device only. · O’Merlin Academy ${isGuitar() ? 'Guitar' : 'Piano'} Course · “Ignite Expression, Shape Your World”</p>`;
+  <p class="foot">Progress is saved on this device only. · O’Merlin Academy ${instName()} Course · “Ignite Expression, Shape Your World”</p>`;
   const nm = document.getElementById('nm'); if (nm) nm.oninput = e => { S.name = e.target.value; save(); };
   const acct = document.getElementById('acct'); if (acct) acct.onclick = accountMenu;
   if (IS_TEACHER) { const tb = document.createElement('button'); tb.className = 'btn primary tdbtn'; tb.textContent = '📊 Teacher dashboard'; tb.onclick = teacherDash; $app.querySelector('.hero').appendChild(tb); }
   $app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => start(+b.dataset.l));
   $app.querySelectorAll('[data-world]').forEach(b => b.onclick = () => { S.world = b.dataset.world; save(); home(); });
   if (S.world === 'rhythm') bindRhythmWorld();
-  if (['chords','harmony','worship','jazz'].includes(S.world) || S.world[0] === 'g') bindChordWorld();
+  if (['chords','harmony','worship','jazz'].includes(S.world) || 'gv'.includes(S.world[0])) bindChordWorld();
   $app.querySelectorAll('[data-inst]').forEach(b => b.onclick = () => { setInstrument(b.dataset.inst); home(); });
   if (S.world === 'create') bindCreateWorld();
   if (S.world === 'perform') bindPerformWorld();
@@ -1481,6 +1489,7 @@ function cMakeQ1(lv){
   if (lv.kind[0] === 'k') return kMakeQ(lv);
   if (lv.kind[0] === 'p') return pMakeQ(lv);
   if (lv.kind[0] === 'g') return gMakeQ(lv);
+  if (lv.kind[0] === 'v') return bMakeQ(lv);
   if (lv.kind === 'steps') {
     const lo = 60 + Math.floor(Math.random() * 12), d = 1 + Math.floor(Math.random() * 7), hi = lo + d;
     const opts = shuffle([...new Set([d, ...shuffle([1,2,3,4,5,6,7,8].filter(x => x !== d)).slice(0, 3)])]);
@@ -1548,7 +1557,7 @@ function cNext(){
   CQ.q = fixOpts(cMakeQ(CQ.lv, CQ.q));
   CQ.state = null; CQ.sel = new Set(); CQ.chosen = null; CQ.echoIn = [];
   cDraw();
-  if (CQ.q.play && 'pg'.includes(CQ.lv.kind[0])) { const f = CQ.q.play; setTimeout(f, 300); }
+  if (CQ.q.play && 'pgv'.includes(CQ.lv.kind[0])) { const f = CQ.q.play; setTimeout(f, 300); }
   if (CQ.lv.kind === 'kmotif' || CQ.lv.kind === 'kqa') { const q = CQ.q; setTimeout(() => playMelody(q.bars, q.chords), 250); }
   if (CQ.lv.kind === 'kecho') { const sq = CQ.q.echo; setTimeout(() => playEcho(sq), 300); }
   if (['ear','wear','jear'].includes(CQ.lv.kind)) { const ms = CQ.q.ms; setTimeout(() => playChordMidis(ms), 250); }
@@ -1569,7 +1578,7 @@ function cDraw(){
       ${CQ.state ? '' : `<div class="btns"><button class="btn ghost" id="hear">🔊 Hear</button><button class="btn ghost" id="clr">Clear</button><button class="btn primary" id="chk" ${CQ.sel.size === q.notes.length ? '' : 'disabled'}>Check</button></div>`}`;
   } else if (lv.kind === 'name' || lv.kind === 'inv') {
     body = `<div class="chordwrap">${chordSVG(q.notes)}</div>`;
-  } else if ('pg'.includes(lv.kind[0])) {
+  } else if ('pgv'.includes(lv.kind[0])) {
     body = `${q.html || ''}${q.play ? '<div class="earbtn" style="margin:8px 0"><button class="btn ghost" id="replay">🔊 Play</button></div>' : ''}`;
   } else if (lv.kind === 'kmotif' || lv.kind === 'kqa') {
     body = `<div class="rhythmwrap">${melodySVG(q.bars, {chords: q.chords, scale: 1.3})}</div><div class="earbtn" style="margin:6px 0"><button class="btn ghost" id="replay">🔊 Play</button></div>`;
@@ -1615,6 +1624,7 @@ function cDraw(){
   const cl = document.getElementById('clr'); if (cl) cl.onclick = () => { CQ.sel = new Set(); cDraw(); };
   const ck = document.getElementById('chk'); if (ck) ck.onclick = cCheckBuild;
   if (lv.kind[0] === 'g' && typeof gAfterDraw === 'function') gAfterDraw();
+  if (lv.kind[0] === 'v' && typeof bAfterDraw === 'function') bAfterDraw();
 }
 function cScore(ok){
   touchDay(); S.todayCount++;
@@ -1654,7 +1664,7 @@ function cFinish(){
     again: () => startChords(lv.id), next: stars >= 1 && nextLv ? () => startChords(nextLv.id) : null});
 }
 
-function secLabel(lv){ if (lv.sec[0] === 'g') return GSEC_LABEL[lv.sec] || 'Guitar'; return {e:'Ear', h:'Harmony', hc:'Cadence', w:'Worship', we:'Colour', j:'Jazz', je:'Jazz Ear', k:'Create', ke:'Echo', p:'Perform', pe:'Listen'}[lv.sec] || 'Chords'; }
+function secLabel(lv){ if (lv.sec[0] === 'g') return GSEC_LABEL[lv.sec] || 'Guitar'; if (lv.sec[0] === 'v') return BSEC_LABEL[lv.sec] || 'Bass'; return {e:'Ear', h:'Harmony', hc:'Cadence', w:'Worship', we:'Colour', j:'Jazz', je:'Jazz Ear', k:'Create', ke:'Echo', p:'Perform', pe:'Listen'}[lv.sec] || 'Chords'; }
 // ---------- world home ----------
 function chordWorldHTML(){
   const card = lv => { const st = S.levels[lv.id] || 0, open = cUnlocked(lv); return `<button class="lv ${st ? 'done' : ''}" data-c="${lv.id}" ${open ? '' : 'disabled'}>
@@ -2841,12 +2851,19 @@ function gWeakHTML(){
     : '<p class="empty">No problem spots yet. Play the Fretboard levels and your trickiest notes will show here.</p>';
 }
 function isGuitar(){ return S.instrument === 'guitar'; }
+const INST_KEY = {piano:'pworld', guitar:'gworld', bass:'vworld'}, INST_HOME = {piano:'notes', guitar:'gfret', bass:'vfret'};
+const instOfWorld = w => w[0] === 'g' ? 'guitar' : w[0] === 'v' ? 'bass' : 'piano';
 function setInstrument(inst){
-  if ((S.instrument || 'piano') === inst) return;
-  if (inst === 'guitar') { S.pworld = S.world; S.world = S.gworld || 'gfret'; } else { S.gworld = S.world; S.world = S.pworld && S.pworld[0] !== 'g' ? S.pworld : 'notes'; }
+  const cur = S.instrument || 'piano'; if (cur === inst) return;
+  S[INST_KEY[cur]] = S.world;
+  const back = S[INST_KEY[inst]];
+  S.world = back && (instOfWorld(back) === inst || (inst === 'piano' && back === 'rhythm')) ? back : INST_HOME[inst];
   S.instrument = inst; save();
 }
-function setInstrumentFor(world){ const g = world[0] === 'g'; if (g && !isGuitar()) { S.pworld = S.world; S.instrument = 'guitar'; } else if (!g && world !== 'rhythm' && isGuitar()) { S.gworld = S.world; S.instrument = 'piano'; } }
+function setInstrumentFor(world){
+  const want = world === 'rhythm' ? (isGuitar() ? 'guitar' : 'piano') : instOfWorld(world), cur = S.instrument || 'piano';
+  if (want !== cur) { S[INST_KEY[cur]] = S.world; S.instrument = want; }
+}
 function gStripHTML(){ return `<div class="gstrip" aria-hidden="true">${[6,5,4,3,2,1].map(s => `<i data-gs="${s}" style="--w:${1 + (6 - (7 - s)) * 0.5}px"></i>`).join('')}</div>`; }
 function bindGStrip(root){
   root.querySelectorAll('[data-gs]').forEach(el => {
@@ -2868,6 +2885,527 @@ BADGES.push(
 );
 
 // =====================================================================
+// BASS — the third instrument (follows the O’Merlin Academy Bass Course)
+// Levels live in CLEVELS with sec 'v…' and kind 'v…', reusing the chord-round engine.
+// =====================================================================
+const B_OPEN = [28, 33, 38, 43];                   // index 0 = string 4 (E) … index 3 = string 1 (G)
+const bOpen = s => B_OPEN[4 - s];                    // s = string number 1..4
+const bMidi = (s, f) => bOpen(s) + f;
+const bNote = (s, f) => PCN[bMidi(s, f) % 12];
+const BSTR_L = {1:'G', 2:'D', 3:'A', 4:'E'};
+const bPluck = (midi, when = 0, vol = 0.42) => gPluck(midi, when, vol);
+function bStepPath(s, f){ const out = []; for (let k = 0; k <= f; k++) out.push(SHN[bMidi(s, k) % 12]); return out.join(' → '); }
+
+// ---------------------------------------------------------------- drawing
+function bFret(o = {}){
+  const lo = o.lo ?? 0, hi = o.hi ?? 4, open = lo === 0, first = open ? 1 : lo, nf = hi - first + 1;
+  const L = 34 + (open ? 30 : 8), fw0 = nf <= 5 ? 70 : nf <= 7 ? 54 : 38, W = o.W || L + 14 + nf * fw0, fw = (W - L - 14) / nf, top = 22, sp = 28, H = top + sp * 3 + 44;
+  const fx = f => f === 0 ? L - 17 : L + (f - first + 0.5) * fw, sy = s => top + (s - 1) * sp;
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="gfb bfb${nf > 8 ? ' wide' : ''}" style="width:100%;max-width:${W}px;${nf > 8 ? `min-width:${Math.round(W * 0.82)}px` : ''}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bass fretboard">`;
+  s += `<rect x="${L}" y="${top - 12}" width="${W - L - 14}" height="${sp * 3 + 24}" rx="4" fill="#EBD9BF"/>`;
+  [3, 5, 7, 9, 15, 17].forEach(f => { if (f >= first && f <= hi) s += `<circle cx="${fx(f)}" cy="${top + 1.5 * sp}" r="5.5" fill="#D2B994"/>`; });
+  if (12 >= first && 12 <= hi) [0.5, 2.5].forEach(k => s += `<circle cx="${fx(12)}" cy="${top + k * sp}" r="5.5" fill="#D2B994"/>`);
+  for (let k = 0; k <= nf; k++) { const x = L + k * fw, nut = k === 0 && open;
+    s += `<line x1="${x}" x2="${x}" y1="${top - 12}" y2="${top + 3 * sp + 12}" stroke="${nut ? '#2B2B2B' : '#9A9A9A'}" stroke-width="${nut ? 7 : 2}"/>`;
+    if (k < nf) s += `<text x="${L + (k + 0.5) * fw}" y="${top + 3 * sp + 32}" font-size="12" text-anchor="middle" fill="#8A8FA3">${first + k}</text>`; }
+  for (let st = 1; st <= 4; st++) {
+    const hiS = o.hiStr === st;
+    s += `<line x1="${L - (open ? 32 : 4)}" x2="${W - 12}" y1="${sy(st)}" y2="${sy(st)}" stroke="${hiS ? GC.acc : '#7A6A55'}" stroke-width="${(hiS ? 2.2 : 0) + 1.4 + st * 0.7}"/>`;
+    if (o.labels !== false) s += `<text x="14" y="${sy(st) + 4}" font-size="12" font-weight="700" text-anchor="middle" fill="${GC.ink}">${BSTR_L[st]}</text>`;
+    else s += `<text x="14" y="${sy(st) + 4}" font-size="11" text-anchor="middle" fill="#8A8FA3">${st}</text>`;
+  }
+  if (o.tap) for (let st = 1; st <= 4; st++) for (let f = open ? 0 : first; f <= hi; f++) {
+    const x0 = f === 0 ? L - 32 : L + (f - first) * fw, w = f === 0 ? 30 : fw;
+    s += `<rect data-bf="${st}-${f}" x="${x0}" y="${sy(st) - sp / 2}" width="${w}" height="${sp}" fill="transparent" style="cursor:pointer"/>`;
+  }
+  (o.marks || []).forEach(m => {
+    const x = fx(m.f), y = sy(m.s), c = m.c || GC.ink, hol = m.f === 0 && !m.fill;
+    s += `<circle cx="${x}" cy="${y}" r="11.5" fill="${hol ? '#fff' : c}" stroke="${hol ? c : '#fff'}" stroke-width="${hol ? 2.4 : 1.2}" pointer-events="none"/>`;
+    if (m.t) s += `<text x="${x}" y="${y + 4}" font-size="${String(m.t).length > 1 ? 9.5 : 11}" font-weight="700" text-anchor="middle" fill="${hol ? c : '#fff'}" pointer-events="none">${m.t}</text>`;
+  });
+  return s + '</svg>';
+}
+function bTab(cols, o = {}){
+  const cw = o.cw || 54, W = 60 + cols.length * cw + 20, top = 18, sp = 18, H = top + sp * 3 + 18;
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="gtab" style="width:${Math.min(W * 1.5, 520)}px;max-width:100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bass TAB">`;
+  for (let k = 0; k < 4; k++) s += `<line x1="10" x2="${W - 8}" y1="${top + k * sp}" y2="${top + k * sp}" stroke="#555" stroke-width="1"/>`;
+  s += `<line x1="10" x2="10" y1="${top}" y2="${top + 3 * sp}" stroke="#555" stroke-width="1.5"/><line x1="${W - 8}" x2="${W - 8}" y1="${top}" y2="${top + 3 * sp}" stroke="#555" stroke-width="1.5"/>`;
+  ['T', 'A', 'B'].forEach((c, k) => s += `<text x="26" y="${top + 12 + k * 18}" font-size="13" font-weight="800" font-family="Georgia,serif" text-anchor="middle" fill="#333">${c}</text>`);
+  cols.forEach((col, k) => col.forEach(n => {
+    const x = 60 + (k + 0.5) * cw, y = top + (n.s - 1) * sp, t = String(n.t ?? n.f), w = t.length * 8 + 6;
+    s += `<rect x="${x - w / 2}" y="${y - 8}" width="${w}" height="16" fill="#fff"/><text x="${x}" y="${y + 5}" font-size="14" font-weight="800" text-anchor="middle" fill="${n.c || '#111'}">${t}</text>`;
+  }));
+  return s + '</svg>';
+}
+const C8 = ['1','&','2','&','3','&','4','&'], C16 = ['1','e','&','a','2','e','&','a','3','e','&','a','4','e','&','a'];
+function bGrid(rows, o = {}){
+  const counts = o.counts || C8, n = counts.length, lw = 70, cw = n > 8 ? 26 : 44, W = lw + n * cw + 10, rh = 26, H = 26 + rows.length * rh + 8;
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="bgrid" style="width:100%;max-width:${W * 1.25}px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Groove grid">`;
+  counts.forEach((c, k) => s += `<text x="${lw + (k + 0.5) * cw}" y="16" font-size="${/\d/.test(c) ? 13 : 11}" font-weight="${/\d/.test(c) ? 800 : 500}" text-anchor="middle" fill="${/\d/.test(c) ? GC.ink : '#8A8FA3'}">${c}</text>`);
+  rows.forEach(([lab, pat, col], r) => {
+    const y = 26 + r * rh;
+    s += `<text x="${lw - 8}" y="${y + rh / 2 + 4}" font-size="12" font-weight="700" text-anchor="end" fill="${col}">${lab}</text>`;
+    for (let k = 0; k < n; k++) {
+      const x = lw + k * cw, on = pat[k] && pat[k] !== '.';
+      s += `<rect x="${x + 2}" y="${y + 3}" width="${cw - 4}" height="${rh - 6}" rx="4" fill="${k % 2 ? '#F1F2F7' : '#E6E8F1'}"/>`;
+      if (on) s += `<rect x="${x + 4}" y="${y + 5}" width="${cw - 8}" height="${rh - 10}" rx="5" fill="${pat[k] === 'o' ? GC.acc : pat[k] === 'g' ? '#9AA0B4' : col}"/>`;
+    }
+  });
+  (o.hi || []).forEach(k => s += `<rect x="${lw + k * cw + 1}" y="24" width="${cw - 2}" height="${rows.length * rh + 4}" rx="4" fill="none" stroke="${GC.acc}" stroke-width="2" stroke-dasharray="4 3"/>`);
+  return s + '</svg>';
+}
+const cntName = (k, n = 8) => { const per = n / 4, b = Math.floor(k / per) + 1, r = k % per; return per === 2 ? (r ? `“&” of ${b}` : `beat ${b}`) : (['beat ' + b, `“e” of ${b}`, `“&” of ${b}`, `“a” of ${b}`])[r]; };
+
+// ---------------------------------------------------------------- levels
+const BWORLDS = [
+  {k:'vfret', ic:'🎸', n:'Fretboard', mod:1, secs:[['v1','🎸 Know the Bass Fretboard','Score 80% to unlock the next level']]},
+  {k:'vgroove', ic:'🥁', n:'The Pulse', mod:2, secs:[['v2','🥁 Rhythm and Locking With the Kick','Score 80% to unlock the next level']]},
+  {k:'vtones', ic:'🧱', n:'Chord Tones', mod:3, secs:[['v3','🧱 Roots, Fifths and Arpeggios','Score 80% to unlock the next level'], ['v3e','👂 Ear Training','Use headphones if you can']]},
+  {k:'vkeys', ic:'🗝️', n:'Keys & Lines', mod:4, secs:[['v4','🗝️ Scales, Keys and Moving Lines','Score 80% to unlock the next level']]},
+  {k:'vchurch', ic:'⛪', n:'Church Bass', mod:5, secs:[['v5','⛪ Worship and Gospel Bass','Score 80% to unlock the next level']]},
+  {k:'vjazz', ic:'🎷', n:'Walking Bass', mod:6, secs:[['v6','🎷 Seventh Chords and Walking','Score 80% to unlock the next level'], ['v6e','👂 Jazz Ear','Use headphones if you can']]},
+  {k:'vstyle', ic:'🌍', n:'Grooves', mod:7, secs:[['v7','🌍 Grooves, Fills and Writing','Score 80% to unlock the next level']]},
+  {k:'vperform', ic:'🎭', n:'Perform', mod:8, secs:[['v8','🎭 The Performer','Score 80% to unlock the next level']]},
+];
+const BSEC_W = {}; BWORLDS.forEach(w => w.secs.forEach(([s]) => BSEC_W[s] = w.k));
+const BSEC_LABEL = {v1:'Bass Fretboard', v2:'The Pulse', v3:'Chord Tones', v3e:'Bass Ear', v4:'Keys & Lines', v5:'Church Bass', v6:'Walking Bass', v6e:'Jazz Ear', v7:'Grooves', v8:'Bass Perform'};
+const PENT_BOX = [[4,5],[4,8],[3,5],[3,7],[2,5],[2,7],[1,5],[1,7]];
+CLEVELS.push(
+  {id:'vf1', n:1, sec:'v1', kind:'vopen', name:'Open Strings', desc:'E A D G'},
+  {id:'vf2', n:2, sec:'v1', kind:'vname', name:'E and A Strings', desc:'First position', pool:[[4,0],[4,1],[4,3],[3,0],[3,2],[3,3]], lo:0, hi:4},
+  {id:'vf3', n:3, sec:'v1', kind:'vname', name:'D and G Strings', desc:'First position', pool:[[2,0],[2,2],[2,3],[1,0],[1,2],[1,4]], lo:0, hi:4},
+  {id:'vf4', n:4, sec:'v1', kind:'vtab', name:'Read Bass TAB', desc:'Four lines, four strings'},
+  {id:'vf5', n:5, sec:'v1', kind:'vfind', name:'Find the Note', desc:'Tap it on the fretboard'},
+  {id:'vf6', n:6, sec:'v1', kind:'vname', name:'Root Finder', desc:'E and A strings, up to fret 12', pool:[[4,0],[4,1],[4,3],[4,5],[4,7],[4,8],[4,10],[4,12],[3,0],[3,2],[3,3],[3,5],[3,7],[3,8],[3,10],[3,12]], lo:0, hi:12},
+  {id:'vf7', n:7, sec:'v1', kind:'vbank', name:'Tuning & Reading', desc:'Fret 5, fret 12 and the bass clef', bank:'tune'},
+  {id:'vg1', n:1, sec:'v2', kind:'vbank', name:'Note Values', desc:'Notes, rests and beats', bank:'val'},
+  {id:'vg2', n:2, sec:'v2', kind:'vwhich', name:'Find the Count', desc:'Where in the bar?', steps:8},
+  {id:'vg3', n:3, sec:'v2', kind:'vlock', name:'Lock With the Kick', desc:'Where do bass and kick meet?'},
+  {id:'vg4', n:4, sec:'v2', kind:'vbank', name:'Subdivision', desc:'Eighths, triplets, sixteenths', bank:'sub'},
+  {id:'vg5', n:5, sec:'v2', kind:'vbank', name:'The Rhythm Section', desc:'Kick, backbeat and note length', bank:'rs'},
+  {id:'vt1', n:1, sec:'v3', kind:'vshape', name:'Root, 5th, Octave', desc:'One shape, every key'},
+  {id:'vt2', n:2, sec:'v3', kind:'v5th', name:'Find the 5th', desc:'Seven half-steps up'},
+  {id:'vt3', n:3, sec:'v3', kind:'varp', name:'Major or Minor Shape?', desc:'Only the 3rd moves'},
+  {id:'vt4', n:4, sec:'v3', kind:'vtone', name:'Name the Chord Tone', desc:'3, ♭3, 5, ♭7, 7, octave'},
+  {id:'vt5', n:5, sec:'v3', kind:'vdom', name:'Dominant 7th', desc:'Spell it and resolve it'},
+  {id:'vte1', n:1, sec:'v3e', kind:'vear', name:'Major or Minor?', desc:'Hear the arpeggio', ear:'mm'},
+  {id:'vte2', n:2, sec:'v3e', kind:'vear', name:'Major, Minor or 7th?', desc:'Add the ♭7', ear:'mm7'},
+  {id:'vk1', n:1, sec:'v4', kind:'vscale', name:'One-String Scale', desc:'W W H W W W H'},
+  {id:'vk2', n:2, sec:'v4', kind:'vnum', name:'Numbers to Roots', desc:'1, 2m, 4, 5, 6m in any key'},
+  {id:'vk3', n:3, sec:'v4', kind:'vbank', name:'Keys & the Circle', desc:'Sharps, flats, relative minors', bank:'keys'},
+  {id:'vk4', n:4, sec:'v4', kind:'vapp', name:'Approach Notes', desc:'Chromatic, scale, dominant'},
+  {id:'vk5', n:5, sec:'v4', kind:'vblues', name:'The 12-Bar Blues', desc:'I, IV and V'},
+  {id:'vw1', n:1, sec:'v5', kind:'vslash', name:'Slash Chords', desc:'Play the note after the slash'},
+  {id:'vw2', n:2, sec:'v5', kind:'vchart', name:'Number Charts', desc:'One chart, any key'},
+  {id:'vw3', n:3, sec:'v5', kind:'vwalk', name:'Walk-Ups & Walk-Downs', desc:'Step from 1 to 4 and back'},
+  {id:'vw4', n:4, sec:'v5', kind:'vbank', name:'Textures', desc:'Long notes to octaves', bank:'tex'},
+  {id:'vw5', n:5, sec:'v5', kind:'vbank', name:'Follow the Leader', desc:'Cues and the dynamics map', bank:'cue'},
+  {id:'vj1', n:1, sec:'v6', kind:'vspell7', name:'Spell the 7th', desc:'maj7, 7, m7, m7♭5'},
+  {id:'vj2', n:2, sec:'v6', kind:'vsev', name:'Seventh-Chord Shapes', desc:'Name the arpeggio'},
+  {id:'vj3', n:3, sec:'v6', kind:'vchrom', name:'Chromatic Approach', desc:'One fret from the next root'},
+  {id:'vj4', n:4, sec:'v6', kind:'vbank', name:'The Walking Recipe', desc:'Beats 1 to 4, swing and the form', bank:'walk'},
+  {id:'vj5', n:5, sec:'v6', kind:'vmode', name:'Modes for ii and V', desc:'Dorian and Mixolydian'},
+  {id:'vje', n:1, sec:'v6e', kind:'vear', name:'maj7, 7 or m7?', desc:'Hear the seventh', ear:'sev'},
+  {id:'vs1', n:1, sec:'v7', kind:'vbank', name:'Four Grooves', desc:'Highlife, Afrobeat, funk, reggae', bank:'style'},
+  {id:'vs2', n:2, sec:'v7', kind:'vwhich', name:'Sixteenth Counts', desc:'1 e & a', steps:16},
+  {id:'vs3', n:3, sec:'v7', kind:'vname', name:'Pentatonic Box', desc:'A minor pentatonic at fret 5', pool:PENT_BOX, lo:4, hi:9, box:true},
+  {id:'vs4', n:4, sec:'v7', kind:'vintr', name:'Spot the Intruder', desc:'Which note is not in the box?'},
+  {id:'vs5', n:5, sec:'v7', kind:'vbank', name:'Ghost Notes & Fills', desc:'Space, fills and writing', bank:'fill'},
+  {id:'vq1', n:1, sec:'v8', kind:'vsym', name:'Technique Symbols', desc:'Slap, pop, hammer, slide'},
+  {id:'vq2', n:2, sec:'v8', kind:'vbank', name:'Tone', desc:'Hands first, then the amp', bank:'tone'},
+  {id:'vq3', n:3, sec:'v8', kind:'vbank', name:'The Band', desc:'Where to stand, what to hear', bank:'band'},
+  {id:'vq4', n:4, sec:'v8', kind:'vbank', name:'Bass Care', desc:'Strings, storage, cables', bank:'care'},
+);
+
+// ---------------------------------------------------------------- question banks [prompt, answer, distractors[], explanation]
+const VBANKS = {
+  tune: [
+    ['To tune string 3 (A), play string 4 at which fret?', '5', ['4','7','3'], 'E string fret 5 = A. On the bass, fret 5 always gives the next open string.'],
+    ['To tune string 2 (D), play string 3 at which fret?', '5', ['4','7','3'], 'A string fret 5 = D, the open D string.'],
+    ['To tune string 1 (G), play string 2 at which fret?', '5', ['4','7','3'], 'D string fret 5 = G. Unlike the guitar, the bass has no fret-4 exception.'],
+    ['What does fret 12 give you?', 'The open note, one octave higher', ['A 5th above the open string','The next string’s note','A half-step above the open string'], 'Fret 12 is halfway along the string: half the length vibrates twice as fast — one octave higher.'],
+    ['What does the small 8 under the bass clef mean?', 'The bass sounds an octave lower', ['Play eight notes per bar','Use fret 8','The music is in 8/8 time'], 'The bass sounds one octave lower than written, so the music stays on the staff.'],
+    ['In bass TAB, which line is the E string?', 'The bottom line', ['The top line','The second line','The third line'], 'Four lines for four strings: G (string 1) on top, E (string 4) at the bottom.'],
+    ['Two notes “wobble” slowly when played together. What does it mean?', 'They are slightly out of tune', ['They are perfectly in tune','One string is broken','They are an octave apart'], 'The wobble (beating) disappears when the two notes agree.'],
+    ['The four bass strings are the same notes as…', 'The guitar’s four lowest strings, an octave lower', ['The guitar’s four highest strings','The piano’s black keys','A C major chord'], 'E – A – D – G, like guitar strings 6 to 3, one octave lower.'],
+  ],
+  val: [
+    ['In 4/4, how many beats does a half note last?', '2', ['1','4','½'], 'Whole 4 · half 2 · quarter 1 · eighth ½.'],
+    ['In 4/4, how many beats does a whole rest last?', '4', ['2','1','3'], 'A whole rest fills a whole bar of 4/4 with silence.'],
+    ['How many eighth notes fit in one beat?', '2', ['1','4','3'], 'Eighth notes are counted “1 &”: two per beat.'],
+    ['How many beats does a dotted half note last?', '3', ['2','4','1½'], 'A dot adds half the note’s value: 2 + 1 = 3.'],
+    ['How many sixteenth notes fit in one beat?', '4', ['2','8','3'], 'Sixteenths are counted “1 e & a”: four per beat.'],
+    ['A tie joins two notes. What do you do?', 'Hold one note for both values', ['Play both notes loudly','Rest for the second note','Slide between them'], 'A tie joins two notes of the same pitch: pluck once and hold.'],
+    ['What does a rest tell the bassist?', 'Be silent for that length', ['Play softly','Play the root','Hold the last note'], 'A rest is a measured silence — stop the string so it does not ring.'],
+  ],
+  sub: [
+    ['“1 e & a 2 e & a” counts which notes?', 'Sixteenths', ['Eighths','Triplets','Quarter notes'], 'Four syllables per beat = sixteenth notes.'],
+    ['“1 trip-let 2 trip-let” counts which notes?', 'Triplets', ['Eighths','Sixteenths','Half notes'], 'Three syllables per beat = triplets.'],
+    ['“1 & 2 & 3 & 4 &” counts which notes?', 'Eighths', ['Sixteenths','Triplets','Whole notes'], 'Two syllables per beat = eighth notes.'],
+    ['Which feel is built on triplets?', 'Shuffle and swing', ['Funk','Afrobeat','Driving rock eighths'], 'Swing and shuffle divide each beat into three, playing the first and third parts.'],
+    ['Which styles are built on sixteenths?', 'Funk and Afrobeat', ['Hymns and ballads','The two-feel','Reggae one-drop'], 'Funk and Afrobeat grooves move in sixteenth notes.'],
+    ['Why feel subdivisions while playing long notes?', 'It keeps the long notes exactly in time', ['It makes the notes louder','It changes the key','It is only for drummers'], 'Feeling the small notes between the beats keeps long notes in place.'],
+  ],
+  rs: [
+    ['Which drum is the bassist’s closest partner?', 'The kick drum', ['The snare drum','The hi-hat','The cymbal'], 'Kick and bass together: the kick gives the attack, the bass the pitch.'],
+    ['On which beats does the snare usually play the backbeat?', '2 and 4', ['1 and 3','Only 1','Every “&”'], 'The backbeat is on 2 and 4 — leave room for it.'],
+    ['What does “locking” with the drummer mean?', 'Playing exactly with the kick drum', ['Playing louder than the drums','Playing on every snare hit','Watching the hi-hat only'], 'When bass and kick start together, they sound like one big instrument.'],
+    ['How do you stop a fretted note?', 'Relax the finger but keep it on the string', ['Lift the finger off completely','Press harder','Pluck it again'], 'Relaxing the pressure stops the string at once.'],
+    ['Smooth, full-length notes are called…', 'Legato', ['Staccato','Syncopated','Muted'], 'Legato = long and joined. Staccato = short and detached.'],
+    ['You speed up without noticing. This is called…', 'Rushing', ['Dragging','Locking','Swinging'], 'Rushing = getting faster; dragging = getting slower. Practise with a metronome.'],
+  ],
+  keys: [
+    ['How many sharps are in G major?', '1 (F♯)', ['2 (F♯, C♯)','None','1 (B♭)'], 'G major: G A B C D E F♯ G — one sharp.'],
+    ['How many flats are in F major?', '1 (B♭)', ['2 (B♭, E♭)','None','1 (F♯)'], 'F major: F G A B♭ C D E F — one flat.'],
+    ['How many sharps are in D major?', '2 (F♯, C♯)', ['1 (F♯)','3','None'], 'D major: D E F♯ G A B C♯ D.'],
+    ['How many flats are in B♭ major?', '2 (B♭, E♭)', ['1 (B♭)','3','None'], 'B♭ major: B♭ C D E♭ F G A B♭.'],
+    ['What is the relative minor of C major?', 'A minor', ['E minor','D minor','C minor'], 'The relative minor starts on degree 6: in C, that is A.'],
+    ['What is the relative minor of G major?', 'E minor', ['A minor','B minor','G minor'], 'Degree 6 of G major is E.'],
+    ['Going clockwise round the circle of fifths, each key…', 'Adds one sharp', ['Adds one flat','Loses a sharp','Stays the same'], 'Clockwise: up a 5th and one more sharp. Anticlockwise: one more flat.'],
+    ['What is the relative minor of F major?', 'D minor', ['A minor','G minor','F minor'], 'Degree 6 of F major is D.'],
+  ],
+  tex: [
+    ['A quiet first verse. Which bass texture fits best?', 'Long notes on the root', ['Driving eighths','Octaves','Slap'], 'Fewer, longer notes leave space for the singer.'],
+    ['The final chorus should have the most energy. You play…', 'Driving eighths or octaves', ['Whole notes','Tacet','A pedal note only'], 'Keep the biggest texture for the end.'],
+    ['One bass note held while the chords change above it is a…', 'Pedal note', ['Walk-up','Slash chord','Ghost note'], 'A pedal builds suspense — then release it.'],
+    ['How does the bass add energy without getting louder?', 'With more and shorter notes', ['By turning up the amp','By playing higher','By playing slower'], 'Energy comes from rhythm, not volume.'],
+    ['Why not play the first chorus at full energy?', 'There is nowhere left to build', ['It is too difficult','The singer cannot hear the key','It changes the tempo'], 'Leave room to grow: keep something for the last chorus.'],
+    ['Which texture lifts a big chorus: root – octave – root – octave?', 'Octaves', ['Pedal note','Walk-down','Long notes'], 'Octaves lift the chorus; mute the strings in between.'],
+  ],
+  cue: [
+    ['The leader holds up four fingers. What does it usually mean?', 'Go to chord 4', ['Play four bars','Play louder','Stop in four beats'], 'Fingers show the next chord by number.'],
+    ['The leader’s hand circles. What does it usually mean?', 'Repeat the section', ['Speed up','End the song','Play a fill'], 'Keep going, and get ready to build.'],
+    ['The leader’s palm moves down. What should the bass do?', 'Play quieter: long notes or tacet', ['Play octaves','Speed up','Play a walk-up'], 'Palm down means bring the energy down.'],
+    ['The leader shows a fist. What should the bass do?', 'Stop exactly with the drums', ['Hold the last note forever','Play a fill','Change key'], 'A fist or a cut means stop or end — together.'],
+    ['Where should your eyes be during a service?', 'On the leader as well as the chart', ['Only on the chart','On your fingers','On the congregation'], 'Learn the chart before; watch the leader during.'],
+    ['Who shares the low register with the bass?', 'The keyboard player’s left hand', ['The singer','The hi-hat','The guitar’s top string'], 'Agree that the bass leads the low end so the sound is not muddy.'],
+  ],
+  walk: [
+    ['In a walking bar, what is usually played on beat 1?', 'The root', ['An approach note','The 7th','A rest'], 'Beat 1 tells everyone which chord it is.'],
+    ['What is usually played on beat 4?', 'An approach to the next root', ['The root again','A ghost note','The 3rd of the next chord'], 'Beat 4 leads the ear into the next bar.'],
+    ['What is a two-feel?', 'Half notes on beats 1 and 3', ['Two notes per beat','Playing with two fingers','Two bars of each chord'], 'Relaxed and spacious — often for the first melody.'],
+    ['Jazz eighth notes are played…', 'Long–short (swung)', ['Short–long','Exactly even','As triplets of three notes'], 'Each beat is felt in three; play the first and third parts.'],
+    ['“Head – solos – head” describes…', 'The form of a jazz performance', ['A walking-bass fingering','A type of amplifier','A chord voicing'], 'Melody, then solos over the same chords, then melody again.'],
+    ['The hi-hat in swing closes on…', 'Beats 2 and 4', ['Beats 1 and 3','Every beat','Only beat 1'], 'Practise with the metronome clicking on 2 and 4.'],
+    ['How many bars is one chorus of the blues?', '12', ['8','16','32'], 'The 12-bar blues repeats for every chorus.'],
+  ],
+  style: [
+    ['Which style is known for its bouncing, melodic bass from Ghana?', 'Highlife', ['Reggae','Funk','Afrobeat'], 'Highlife began in Ghana: root, 5th and octave with a bounce.'],
+    ['Long repeating riffs that lock with horns and drums are typical of…', 'Afrobeat', ['Highlife','Reggae','Jazz'], 'Afrobeat, from Nigeria, is built on repetition.'],
+    ['Sixteenth notes, a strong “one” and ghost notes are typical of…', 'Funk', ['Reggae','Highlife','Worship ballads'], 'Funk: short notes, sixteenths and space.'],
+    ['In the reggae one-drop, which beat do the drums leave empty?', 'Beat 1', ['Beat 3','Beat 2','Beat 4'], 'The drums “drop” on beat 3; the bass often leaves beat 1 empty too.'],
+    ['Reggae bass is usually…', 'Deep, round and melodic', ['Bright and slapped','Fast sixteenths','High and quiet'], 'Pluck near the neck with soft fingers; let the notes sustain.'],
+    ['Where does reggae come from?', 'Jamaica', ['Ghana','Nigeria','The United States'], 'Reggae is a Jamaican style.'],
+  ],
+  fill: [
+    ['Where should a fill usually go?', 'At the end of a phrase', ['At the start of every bar','In the middle of the verse','On beat 1 of the chorus'], 'Fill in bar 4 or 8, then land on the root of the next bar.'],
+    ['A ghost note is…', 'A muted pluck with no pitch', ['A very loud note','A note played on the open string','A harmonic'], 'Fretting fingers touch the string without pressing: a click.'],
+    ['How is a ghost note shown in TAB?', 'x', ['0','h','<12>'], 'An x on the line shows a muted (ghost) note.'],
+    ['Which notes are in A minor pentatonic?', 'A C D E G', ['A B C D E','A C♯ E G','A C E G B'], '1, ♭3, 4, 5, ♭7 of A.'],
+    ['A fill must arrive…', 'On the root on beat 1 of the next bar', ['Half a beat late','On the snare','Anywhere it likes'], 'Like an approach note, a fill leads somewhere.'],
+    ['When writing a bass line, what comes first?', 'Roots on beat 1', ['Fills','Slap technique','Ghost notes'], 'Start simple, then add rhythm, chord tones, approaches and fills.'],
+    ['Your new bass part sounds cluttered. What do you do?', 'Remove the last thing you added', ['Add more fills','Play louder','Change the key'], 'Simplify: a groove must repeat and leave space.'],
+  ],
+  tone: [
+    ['For a deep, round, soft sound, pluck…', 'Near the neck', ['Near the bridge','With a pick near the bridge','With slap'], 'Near the neck is warm; near the bridge is punchy.'],
+    ['For a tight, punchy sound, pluck…', 'Near the bridge', ['Near the neck','Over the nut','With the thumb only'], 'Near the bridge gives more attack and growl.'],
+    ['The bass sounds boomy in the room. Try first…', 'Less bass on the EQ', ['More bass','More volume','Thicker strings'], 'Small changes, one knob at a time.'],
+    ['The bass is lost in the band. Try…', 'A little more hi-mid', ['Less volume','Less treble and mid','A pedal note'], 'Mids help the bass be heard; ask the sound engineer.'],
+    ['Where do you start setting the EQ?', 'Flat (all knobs at 5)', ['All on 10','All on 0','Bass on 10, treble on 0'], 'Start flat, then change one knob at a time.'],
+    ['An active bass needs…', 'A battery', ['No electricity','A pick','A capo'], 'Unplug the cable after playing to save the battery.'],
+    ['A DI box…', 'Sends the bass to the mixing desk', ['Tunes the bass','Adds distortion','Holds spare strings'], 'Common in churches: the bass goes straight to the desk.'],
+  ],
+  band: [
+    ['Where should the bassist stand?', 'Near the drummer', ['At the front edge','Behind the choir','As far from the drums as possible'], 'See and hear the kick and hi-hat; eye contact for endings.'],
+    ['Listen first to…', 'The drums (time)', ['Yourself','The audience','The guitar’s top string'], 'Drums → leader → the rest of the band.'],
+    ['You make a mistake on stage. What do you do?', 'Keep the beat and find the next root', ['Stop and start again','Play louder','Look at the audience'], 'A wrong note passes; a lost beat is heard by everyone.'],
+    ['Before rehearsal, the band should agree…', 'Keys, form, cues and endings', ['Only the first chord','Who plays loudest','Nothing — just play'], 'Most mistakes happen at changes and endings.'],
+    ['Slap bass is best used…', 'As a colour at the right moment', ['In every song','For quiet worship','Only for tuning'], 'Slap is loud and bright: use it on purpose.'],
+    ['In your monitor, ask mostly for…', 'Kick drum and the leader’s voice', ['Only the bass','The choir','Nothing'], 'Hear your partner (kick) and your guide (leader).'],
+  ],
+  care: [
+    ['Why change strings one at a time?', 'The neck keeps its tension', ['It is faster','The strings are cheaper','So the bass stays louder'], 'And the other strings show which string goes where.'],
+    ['After playing, you should…', 'Wipe the strings and neck', ['Loosen all the strings','Leave it in the sun','Spray it with water'], 'Sweat and dirt kill strings.'],
+    ['Where should the bass be kept?', 'In a case or on a stand', ['Against a wall in the sun','In a hot car boot','On the floor'], 'Avoid heat, damp and direct sun.'],
+    ['Strings buzz or feel very high. What should you do?', 'Ask a technician to adjust it', ['Force the neck straight','Press harder forever','Cut the frets'], 'Do not adjust the neck yourself without help.'],
+    ['How often should roundwound bass strings be changed?', 'Every few months, or when dull', ['Every day','Never','Every ten years'], 'Change them every 3–6 months, or when they sound dull.'],
+    ['How should you coil a cable?', 'Loosely, in loops', ['Tightly round your elbow','Knotted','Not at all'], 'Loose loops stop the wires from breaking.'],
+  ],
+};
+
+// ---------------------------------------------------------------- question maker
+const NAT4 = ['C','D','E','F','G','A','B'];
+const vOpts = (ans, pool, n = 4) => gOpts(ans, pool.filter(x => x !== ans), n);
+function bArpMidis(root, ivs){ return [root, ...ivs.map(i => root + i)]; }
+const IVS = {'3':[2,4], '♭3':[2,3], '5':[4,7], '♭5':[4,6], '♭7':[6,10], '7':[6,11], '8':[7,12], '5th':[4,7], 'Octave':[7,12], '3rd':[2,4], '5th below the root':[4,7]};
+const bSpell = (root, lab) => spellIv(root.replace('♭', 'b').replace('♯', '#'), [IVS[lab]])[1].name;
+const NROOT = {4:[[1,'F'],[3,'G'],[5,'A'],[7,'B'],[8,'C']], 3:[[2,'B'],[3,'C'],[5,'D'],[7,'E']]};
+function bPlayArp(ms, when = 0){ ms.forEach((m, k) => bPluck(m, when + k * 0.32, 0.4)); }
+
+function bMakeQ(lv){
+  const K = lv.kind, sv = () => solved();
+  // ---------- Module 1 ----------
+  if (K === 'vopen') {
+    const s = 1 + Math.floor(Math.random() * 4), L = BSTR_L[s];
+    return {key: 'o' + s, gpos: `${s}-0`, get html(){ return gWrap(bFret({lo:0, hi:4, labels:false, hiStr:s, marks:[{s, f:0, c: sv() ? GC.good : GC.acc, t: sv() ? L : '?'}]})); },
+      prompt: `String <b>${s}</b> is glowing. What is its open note?`, opts: ['E','A','D','G'], ans: L,
+      explain: `String ${s} is ${L}. From the thickest string (4) to the thinnest (1): E – A – D – G (“Every Apple Does Good”).`, after: () => bPluck(bOpen(s))};
+  }
+  if (K === 'vname') {
+    const [s, f] = pick1(lv.pool), n = bNote(s, f), box = lv.box ? PENT_BOX : [];
+    return {key: s + '-' + f, gpos: `${s}-${f}`, prompt: lv.box ? 'Name this note in the A minor pentatonic box.' : `Name this note: string <b>${s}</b> (${BSTR_L[s]}), fret <b>${f}</b>.`,
+      get html(){ return gWrap(bFret({lo: lv.lo, hi: lv.hi, marks: [...box.filter(([a, b]) => !(a === s && b === f)).map(([a, b]) => ({s:a, f:b, c:'#C9CDD8'})), {s, f, c: sv() ? (CQ.state === 'good' ? GC.good : GC.bad) : GC.acc, t: sv() ? n : '?'}]})); },
+      opts: gOpts(n, lv.box ? ['A','C','D','E','G'] : NATS), ans: n,
+      explain: lv.box ? `String ${s} fret ${f} is ${n}. The box holds A C D E G — two notes on every string.` : f <= 4 ? `String ${s} is ${BSTR_L[s]}. Count one fret per half-step: ${bStepPath(s, f)}.` : `${s === 4 ? 'E string: E 0 · F 1 · G 3 · A 5 · B 7 · C 8 · D 10 · E 12.' : 'A string: A 0 · B 2 · C 3 · D 5 · E 7 · F 8 · G 10 · A 12.'}`,
+      after: () => bPluck(bMidi(s, f))};
+  }
+  if (K === 'vtab') {
+    const pool = []; for (let s = 1; s <= 4; s++) for (let f = 0; f <= 4; f++) if (NAT(bNote(s, f))) pool.push([s, f]);
+    const [s, f] = pick1(pool), n = bNote(s, f);
+    return {key: 't' + s + f, gpos: `${s}-${f}`, prompt: 'Read the bass TAB. Which note is it?', get html(){ return gWrap(bTab([[{s, f, c: sv() ? GC.good : '#111'}]], {cw: 80})) + (sv() ? gWrap(bFret({lo:0, hi:4, marks:[{s, f, c: GC.good, t: n}]})) : ''); },
+      opts: gOpts(n, NATS), ans: n, explain: `The number sits on line ${s} — string ${s}, the ${BSTR_L[s]} string${s === 1 ? ' (top line)' : s === 4 ? ' (bottom line)' : ''}. Fret ${f}: ${bStepPath(s, f)}.`,
+      after: () => bPluck(bMidi(s, f))};
+  }
+  if (K === 'vfind') {
+    const n = pick1(NATS), anyStr = Math.random() < 0.4;
+    const all = []; for (let s = 1; s <= 4; s++) for (let f = 0; f <= 4; f++) if (bNote(s, f) === n) all.push(`${s}-${f}`);
+    let s0 = null, targets = all;
+    if (!anyStr) { s0 = pick1(all.map(x => +x.split('-')[0])); targets = all.filter(x => +x.split('-')[0] === s0); }
+    return {key: n + s0, find: true, targets, prompt: anyStr ? `Tap any <b>${n}</b> between the nut and fret 4.` : `Tap <b>${n}</b> on the <b>${BSTR_L[s0]}</b> string.`,
+      get html(){
+        const marks = [];
+        if (CQ.gtap) { const [a, b] = CQ.gtap.split('-').map(Number); marks.push({s:a, f:b, c: CQ.state === 'good' ? GC.good : GC.bad, t: bNote(a, b), fill:true}); }
+        if (CQ.state === 'bad') targets.forEach(t => { const [a, b] = t.split('-').map(Number); marks.push({s:a, f:b, c:GC.good, t:n, fill:true}); });
+        return gWrap(bFret({lo:0, hi:4, tap: !CQ.state, marks})) + (CQ.state ? '' : '<p class="empty" style="text-align:center;margin:4px 0 0">Tap a string at a fret — or left of the nut for an open string.</p>');
+      },
+      explain: `${n} in first position: ${all.map(x => { const [a, b] = x.split('-'); return `${BSTR_L[a]} string ${b === '0' ? 'open' : 'fret ' + b}`; }).join(' · ')}.`};
+  }
+  // ---------- Module 2 ----------
+  if (K === 'vwhich') {
+    const n = lv.steps, k = Math.floor(Math.random() * n), pat = [...Array(n)].map((_, i) => i === k ? 'o' : (Math.random() < 0.3 ? 'x' : '.')).join('');
+    const ans = cntName(k, n), pool = [...Array(n)].map((_, i) => cntName(i, n));
+    return {key: n + '-' + k, prompt: `Which count is the <b>gold</b> bass note on?`, get html(){ return gWrap(bGrid([['Bass', pat, GC.good]], {counts: n > 8 ? C16 : C8, hi: sv() ? [k] : []})); },
+      opts: vOpts(ans, pool), ans, wide: true, explain: `Count along: ${(n > 8 ? C16 : C8).join(' ')}. Step ${k + 1} is the ${ans}.`};
+  }
+  if (K === 'vlock') {
+    const KP = ['x...x...', 'x..x..x.', 'x..xx...', 'x...x.x.', 'x.x...x.', 'x..x.x..'], BP = ['x.xxx.xx', 'x..xx.xx', 'xx.xx.xx', 'x.x.x.x.', 'x..x..x.', 'xxxxxxxx', 'x..xxx.x'];
+    let kp, bp, meet;
+    do { kp = pick1(KP); bp = pick1(BP); meet = [...kp].map((c, i) => c === 'x' && bp[i] === 'x' ? i : -1).filter(i => i >= 0); } while (meet.length < 2);
+    const lab = a => a.map(i => i % 2 ? `& of ${i / 2 + 0.5}` : String(i / 2 + 1)).join(', ');
+    const ans = lab(meet), kOnly = [...kp].map((c, i) => c === 'x' ? i : -1).filter(i => i >= 0), bOnly = [...bp].map((c, i) => c === 'x' ? i : -1).filter(i => i >= 0);
+    const pool = [lab(kOnly), lab(bOnly), lab(meet.map(i => (i + 2) % 8).sort((a, b) => a - b)), lab([0, 4]), lab([0, 2, 4, 6]), lab([2, 6])];
+    return {key: kp + bp, prompt: 'On which counts do the bass and the kick drum play <b>together</b>?', get html(){ return gWrap(bGrid([['Kick', kp, GC.root], ['Snare', '..x...x.', GC.blue], ['Bass', bp, GC.good]], {hi: sv() ? meet : []})); },
+      opts: vOpts(ans, [...new Set(pool)]), ans, wide: true, explain: `Kick: ${lab(kOnly)}. Bass: ${lab(bOnly)}. They meet on ${ans} — play those notes strongest.`};
+  }
+  // ---------- Module 3 ----------
+  if (K === 'vshape') {
+    const s = pick1([4, 3]), [r, rn] = pick1(NROOT[s]), T = [['5th', s - 1, r + 2], ['Octave', s - 2, r + 2]].concat(s === 3 ? [['5th below the root', 4, r]] : []).concat(r >= 2 ? [['3rd', s - 1, r - 1]] : []);
+    const [nm, ts, tf] = pick1(T), root = rn, tn = bSpell(rn, nm);
+    return {key: s + '-' + r + nm, gpos: `${ts}-${tf}`, prompt: `The root is <b>${root}</b>. What is the gold note?`,
+      get html(){ return gWrap(bFret({lo:0, hi: Math.max(9, r + 3), marks:[{s, f:r, c:GC.root, t:'R'}, {s:ts, f:tf, c: sv() ? GC.good : GC.acc, t: sv() ? tn : '?'}]})); },
+      opts: ['5th','Octave','3rd','5th below the root'], ans: nm,
+      explain: {'5th':'One string up, two frets up: the 5th', 'Octave':'Two strings up, two frets up: the octave (same letter)', '3rd':'One string up, one fret back: the major 3rd', '5th below the root':'Same fret, one string down: the 5th below'}[nm] + ` — ${root} → ${tn}.`,
+      after: () => { bPluck(bMidi(s, r)); bPluck(bMidi(ts, tf), 0.45); }};
+  }
+  if (K === 'v5th') {
+    const r = pick1(['C','D','E','F','G','A','Bb','Eb']), fifth = spellIv(r, [[4, 7]])[1].name, pool = ['C','D','E','F','G','A','B','B♭','E♭','F♯'];
+    return {key: r, prompt: `What is the 5th of <b>${pretty(r)}</b>?`, opts: vOpts(fifth, pool), ans: fifth,
+      explain: `Count five letters (${pretty(r)} = 1) or seven half-steps: ${pretty(r)} → ${fifth}. On the bass: one string up, two frets up.`};
+  }
+  if (K === 'varp') {
+    const s = pick1([4, 3]), [r, root] = pick1(NROOT[s].filter(x => x[0] >= 2)), minor = Math.random() < 0.5;
+    const marks = [{s, f:r, c:GC.root, t:'R'}, minor ? {s, f:r + 3, c:GC.good, t: '♭3'} : {s:s - 1, f:r - 1, c:GC.blue, t:'3'}, {s:s - 1, f:r + 2, c:GC.blue, t:'5'}, {s:s - 2, f:r + 2, c:GC.good, t:'8'}];
+    const ans = minor ? 'Minor' : 'Major';
+    return {key: s + '-' + r + ans, prompt: 'Is this a major or a minor arpeggio shape?',
+      get html(){ return gWrap(bFret({lo:0, hi: r + 4, marks: marks.map(m => ({...m, t: sv() ? m.t : (m.t === 'R' ? 'R' : '•')}))})); },
+      opts: ['Major','Minor'], ans, explain: `${root}${minor ? 'm' : ''}: the 3rd is ${minor ? 'three frets above the root (♭3)' : 'four half-steps above the root — one string up, one fret back'}. Only the 3rd moves between major and minor.`,
+      after: () => bPlayArp(bArpMidis(bMidi(s, r), minor ? [3, 7, 12] : [4, 7, 12]))};
+  }
+  if (K === 'vtone') {
+    const s = pick1([4, 3]), [r, rn] = pick1(NROOT[s].filter(x => x[0] >= 2));
+    const T = [['3', s - 1, r - 1], ['♭3', s, r + 3], ['5', s - 1, r + 2], ['♭7', s - 2, r], ['7', s - 2, r + 1], ['8', s - 2, r + 2]];
+    const [nm, ts, tf] = pick1(T), root = rn, tn = bSpell(rn, nm);
+    return {key: s + '-' + r + nm, gpos: `${ts}-${tf}`, prompt: `The root is <b>${root}</b>. Which chord tone is the gold note?`,
+      get html(){ return gWrap(bFret({lo:0, hi: r + 4, marks:[{s, f:r, c:GC.root, t:'R'}, {s:ts, f:tf, c: sv() ? GC.good : GC.acc, t: sv() ? tn : '?'}]})); },
+      opts: gOpts(nm, ['3','♭3','5','♭7','7','8']), ans: nm,
+      explain: `${tn} is ${{'3':'4', '♭3':'3', '5':'7', '♭7':'10', '7':'11', '8':'12'}[nm]} half-steps above ${root}: the ${nm === '8' ? 'octave' : nm}.`,
+      after: () => { bPluck(bMidi(s, r)); bPluck(bMidi(ts, tf), 0.45); }};
+  }
+  if (K === 'vdom') {
+    const r = pick1(['C','D','E','F','G','A','Bb']), D7 = [[2,4],[4,7],[6,10]];
+    if (Math.random() < 0.5) {
+      const ns = x => spellIv(r, x).map(n => n.name).join(' – '), ans = ns(D7);
+      return {key: 's' + r, prompt: `Spell the <b>${pretty(r)}7</b> arpeggio (R – 3 – 5 – ♭7).`, opts: gOpts(ans, [ns([[2,4],[4,7],[6,11]]), ns([[2,3],[4,7],[6,10]]), ns([[2,4],[4,7],[7,12]])]), ans, wide: true,
+        explain: `${pretty(r)}7 = major triad + ♭7 (two frets below the octave): ${ans}.`};
+    }
+    const res = spellIv(r, [[3, 5]])[1].name;
+    return {key: 'r' + r, prompt: `<b>${pretty(r)}7</b> pulls strongly to which chord?`, opts: vOpts(res, ['C','D','E','F','G','A','B♭','E♭','B']), ans: res,
+      explain: `A dominant 7th resolves to the chord a 4th higher (anticlockwise on the circle): ${pretty(r)}7 → ${res}.`};
+  }
+  if (K === 'vear') {
+    const roots = [28, 29, 31, 33, 35, 36, 38], root = pick1(roots);
+    const sets = {mm:[['Major',[4,7,12]],['Minor',[3,7,12]]], mm7:[['Major',[4,7,12]],['Minor',[3,7,12]],['Dominant 7th',[4,7,10]]], sev:[['maj7',[4,7,11]],['7',[4,7,10]],['m7',[3,7,10]]]};
+    const L = sets[lv.ear], [a, iv] = pick1(L), ms = bArpMidis(root, iv), play = () => bPlayArp(ms);
+    return {key: a + root, play, prompt: 'Listen to the arpeggio. What kind of chord is it?', get html(){ return ''; }, opts: L.map(x => x[0]), ans: a,
+      explain: {Major:'Major sounds bright: the 3rd is 4 half-steps up.', Minor:'Minor sounds darker: the 3rd is 3 half-steps up.', 'Dominant 7th':'The ♭7 at the top pulls the line onwards — bluesy.', maj7:'maj7: the top note is just below the octave — dreamy.', 7:'7: major triad with a ♭7 — bluesy and restless.', m7:'m7: minor triad with a ♭7 — soft and mellow.'}[a] + ` Root: ${PCN[root % 12]}.`};
+  }
+  // ---------- Module 4 ----------
+  if (K === 'vscale') {
+    const keys = [['G', 4, 3], ['A', 4, 5], ['F', 4, 1], ['C', 3, 3], ['D', 3, 5], ['E', 3, 7]];
+    const [k, s, r] = pick1(keys), step = 2 + Math.floor(Math.random() * 6), fret = r + MAJ[step - 1], notes = keyNotes(k);
+    return {key: k + step, prompt: `Build <b>${pretty(k)} major</b> on the ${BSTR_L[s]} string from fret ${r}. Which fret is scale step <b>${step}</b> (${notes[step - 1]})?`,
+      get html(){ return gWrap(bFret({lo:0, hi: r + 12, marks: sv() ? MAJ.map((iv, i) => ({s, f: r + iv, c: i === step - 1 ? GC.good : i === 0 || i === 7 ? GC.root : '#C9CDD8', t: (notes[i] || notes[0])})) : [{s, f: r, c: GC.root, t: '1'}]})); },
+      opts: gOpts(String(fret), [fret - 1, fret + 1, fret - 2, fret + 2].map(String)), ans: String(fret),
+      explain: `W W H W W W H from fret ${r}: frets ${MAJ.map(i => r + i).join(' – ')}. Step ${step} (${notes[step - 1]}) is fret ${fret}.`,
+      after: () => MAJ.slice(0, step).forEach((iv, i) => bPluck(bMidi(s, r + iv), i * 0.2, 0.36))};
+  }
+  if (K === 'vnum') {
+    const key = pick1(['G','C','D','F','Bb','Eb','A']), D = diatonic(key), N = [[0,'1'],[1,'2m'],[3,'4'],[4,'5'],[5,'6m']], [i, lab] = pick1(N);
+    const ans = pretty(D[i].root), pool = D.slice(0, 7).map(d => pretty(d.root));
+    return {key: key + lab, prompt: `Key of <b>${pretty(key)}</b>. The chart says <b>${lab}</b>. Which root does the bass play?`, opts: vOpts(ans, pool), ans,
+      explain: `${pretty(key)} major: ${D.slice(0, 6).map((d, k) => `${k + 1} ${d.sym}`).join(' · ')}. So ${lab} → ${ans}.`};
+  }
+  if (K === 'vapp') {
+    const t = pick1(['C','D','E','F','G','A']), ti = PCN.indexOf(t), below = SHN[(ti + 11) % 12], above = KEYN[(ti + 1) % 12], dom = spellIv(t, [[4, 7]])[1].name;
+    const Q = [['chromatic approach from below', below], ['chromatic approach from above', above], ['dominant approach (the 5th of the target)', dom]];
+    if (Math.random() < 0.6) { const [d, a] = pick1(Q);
+      return {key: t + d, prompt: `The next root is <b>${t}</b>. Which note is a <b>${d}</b>?`, opts: vOpts(a, [below, above, dom, SHN[(ti + 2) % 12], SHN[(ti + 10) % 12]]), ans: a,
+        explain: `Into ${t}: one fret below = ${below}, one fret above = ${above}, its 5th = ${dom}. Play the approach on beat 4.`}; }
+    const [d, a] = pick1(Q), typ = d.startsWith('chromatic') ? 'Chromatic' : 'Dominant';
+    return {key: 'n' + t + a, prompt: `<b>${a}</b> on beat 4, then <b>${t}</b> on beat 1. What kind of approach is it?`, opts: ['Chromatic','Dominant','Scale'], ans: typ,
+      explain: typ === 'Chromatic' ? `${a} is one fret from ${t}: a chromatic approach.` : `${a} is the 5th of ${t}: a dominant approach.`};
+  }
+  if (K === 'vblues') {
+    const key = pick1(['A','E','G','C','F']), sc = scaleRoots(key).map(pretty), P = [0,0,0,0,3,3,0,0,4,3,0,4], bar = Math.floor(Math.random() * 12), ans = sc[P[bar]] + '7';
+    return {key: key + bar, prompt: `12-bar blues in <b>${pretty(key)}</b>. What is the chord in bar <b>${bar + 1}</b>?`, opts: [sc[0] + '7', sc[3] + '7', sc[4] + '7', sc[1] + 'm7'], ans,
+      explain: `I7 ×4 · IV7 ×2 · I7 ×2 · V7 · IV7 · I7 · V7. In ${pretty(key)}: I = ${sc[0]}7, IV = ${sc[3]}7, V = ${sc[4]}7.`};
+  }
+  // ---------- Module 5 ----------
+  if (K === 'vslash') {
+    const L = [['G/B','B'],['D/F♯','F♯'],['C/E','E'],['Em/D','D'],['G/D','D'],['F/A','A'],['B♭/D','D'],['A/C♯','C♯'],['Am/G','G'],['C/G','G']], [c, b] = pick1(L);
+    return {key: c, prompt: `The chart shows <b>${c}</b>. Which note does the bass play?`, opts: vOpts(b, L.map(x => x[1]).concat([c.split('/')[0].replace('m', '')])), ans: b,
+      explain: `Left of the slash is the chord (${c.split('/')[0]}); right of the slash is the bass note: ${b}.`};
+  }
+  if (K === 'vchart') {
+    const key = pick1(['G','D','Bb','Eb','F','C','A']), sc = scaleRoots(key).map(pretty);
+    const N = [['1', 0], ['4', 3], ['5', 4], ['6m', 5], ['2m', 1], ['5/7', 6], ['1/3', 2], ['6m/5', 4]], [lab, di] = pick1(N), ans = sc[di];
+    return {key: key + lab, prompt: `Key of <b>${pretty(key)}</b>. The chart says <b>${lab}</b>. Which note does the bass play?`, opts: vOpts(ans, sc), ans,
+      explain: `${pretty(key)}: ${sc.map((n, k) => `${k + 1} ${n}`).join(' · ')}. ${lab.includes('/') ? `After the slash is scale note ${lab.split('/')[1]}: the bass plays ${ans}.` : `Chord ${lab} has its root on ${ans}.`}`};
+  }
+  if (K === 'vwalk') {
+    const key = pick1(['G','C','D','F','A','Bb']), sc = scaleRoots(key).map(pretty), up = Math.random() < 0.5;
+    const ans = up ? `${sc[1]} – ${sc[2]}` : `${sc[2]} – ${sc[1]}`, pool = [`${sc[1]} – ${sc[2]}`, `${sc[2]} – ${sc[1]}`, `${sc[4]} – ${sc[5]}`, `${sc[1]} – ${sc[3]}`, `${sc[2]} – ${sc[4]}`];
+    return {key: key + up, prompt: up ? `Walk up from 1 to 4 in <b>${pretty(key)}</b>: <b>${sc[0]} – ? – ? – ${sc[3]}</b>` : `Walk down from 4 to 1 in <b>${pretty(key)}</b>: <b>${sc[3]} – ? – ? – ${sc[0]}</b>`, opts: vOpts(ans, pool), ans,
+      explain: `Step along the ${pretty(key)} major scale: ${up ? `${sc[0]} – ${sc[1]} – ${sc[2]} – ${sc[3]}` : `${sc[3]} – ${sc[2]} – ${sc[1]} – ${sc[0]}`}.`};
+  }
+  // ---------- Module 6 ----------
+  const SEV7 = {maj7:[[2,4],[4,7],[6,11]], 7:[[2,4],[4,7],[6,10]], m7:[[2,3],[4,7],[6,10]], 'm7♭5':[[2,3],[4,6],[6,10]]};
+  if (K === 'vspell7') {
+    const r = pick1(['C','D','E','F','G','A','B']), t = pick1(Object.keys(SEV7)), ns = x => spellIv(r, SEV7[x]).map(n => n.name).join(' – '), ans = ns(t);
+    return {key: r + t, prompt: `Spell <b>${pretty(r)}${t}</b>.`, opts: gOpts(ans, Object.keys(SEV7).map(ns)), ans, wide: true,
+      explain: `${t === 'maj7' ? 'maj7 = R 3 5 7' : t === '7' ? '7 = R 3 5 ♭7' : t === 'm7' ? 'm7 = R ♭3 5 ♭7' : 'm7♭5 = R ♭3 ♭5 ♭7'}: ${ans}.`};
+  }
+  if (K === 'vsev') {
+    const [r, root] = pick1(NROOT[4].filter(x => x[0] >= 2)), t = pick1(Object.keys(SEV7));
+    const M = {maj7:[[3,r-1,'3'],[3,r+2,'5'],[2,r+1,'7']], 7:[[3,r-1,'3'],[3,r+2,'5'],[2,r,'♭7']], m7:[[4,r+3,'♭3'],[3,r+2,'5'],[2,r,'♭7']], 'm7♭5':[[4,r+3,'♭3'],[3,r+1,'♭5'],[2,r,'♭7']]}[t];
+    const iv = {maj7:[4,7,11], 7:[4,7,10], m7:[3,7,10], 'm7♭5':[3,6,10]}[t];
+    return {key: r + t, prompt: 'Which seventh-chord arpeggio is this?',
+      get html(){ return gWrap(bFret({lo:0, hi: r + 5, marks: [{s:4, f:r, c:GC.root, t: sv() ? root : 'R'}, ...M.map(([s, f, l]) => ({s, f, c: GC.blue, t: sv() ? l : '•'}))]})); },
+      opts: Object.keys(SEV7).map(x => root + x), ans: root + t,
+      explain: `Root ${root} on the E string. ${M.map(x => x[2]).join(', ')}: ${root}${t}.`, after: () => bPlayArp(bArpMidis(bMidi(4, r), iv))};
+  }
+  if (K === 'vchrom') {
+    const P = [['Dm7','G7','G'], ['G7','Cmaj7','C'], ['Cmaj7','A7','A'], ['A7','Dm7','D'], ['Gm7','C7','C'], ['C7','Fmaj7','F'], ['Am7','D7','D'], ['D7','Gmaj7','G']], [a, b, t] = pick1(P), ti = PCN.indexOf(t);
+    const below = SHN[(ti + 11) % 12], above = KEYN[(ti + 1) % 12], dir = Math.random() < 0.5, ans = dir ? below : above;
+    return {key: a + b + dir, prompt: `Walking from <b>${a}</b> to <b>${b}</b>. Which note is a chromatic approach from <b>${dir ? 'below' : 'above'}</b>?`, opts: vOpts(ans, [below, above, SHN[(ti + 2) % 12], SHN[(ti + 10) % 12], t]), ans,
+      explain: `The next root is ${t}. One fret below = ${below}; one fret above = ${above}. Play it on beat 4.`};
+  }
+  if (K === 'vmode') {
+    const keys = [['C','Dm7','G7','D','G'], ['F','Gm7','C7','G','C'], ['G','Am7','D7','A','D'], ['B♭','Cm7','F7','C','F'], ['D','Em7','A7','E','A']], [k, ii, V, r2, r5] = pick1(keys), useII = Math.random() < 0.5;
+    const ans = useII ? `${r2} Dorian` : `${r5} Mixolydian`, pool = [`${r2} Dorian`, `${r5} Mixolydian`, `${r2} Mixolydian`, `${r5} Dorian`, `${k} Ionian`];
+    return {key: k + useII, prompt: `ii – V – I in <b>${k}</b>. Which mode fits over <b>${useII ? ii : V}</b>?`, opts: vOpts(ans, pool), ans, wide: true,
+      explain: `${ii} is ii: use ${r2} Dorian (raised 6th). ${V} is V: use ${r5} Mixolydian (♭7). Both use the notes of ${k} major.`};
+  }
+  // ---------- Module 7 ----------
+  if (K === 'vintr') {
+    const out = []; for (let s = 1; s <= 4; s++) for (let f = 5; f <= 8; f++) if (!PENT_BOX.some(([a, b]) => a === s && b === f)) out.push([s, f]);
+    const ins = shuffle([...PENT_BOX]).slice(0, 3), bad = pick1(out), dots = shuffle([...ins, bad]), k = dots.indexOf(bad);
+    return {key: bad.join('-'), prompt: 'Three dots are in A minor pentatonic (A C D E G). Which one is the intruder?',
+      get html(){ return gWrap(bFret({lo:4, hi:9, marks: dots.map(([s, f], i) => ({s, f, c: sv() ? (i === k ? GC.bad : GC.good) : GC.acc, t: sv() ? bNote(s, f) : String(i + 1)}))})); },
+      opts: ['1','2','3','4'], ans: String(k + 1), explain: `Dot ${k + 1} is ${bNote(...bad)} — not one of A C D E G.`};
+  }
+  // ---------- Module 8 ----------
+  if (K === 'vsym') {
+    const B = [['T', 'Slap with the thumb'], ['P', 'Pop the string'], ['x', 'Ghost (muted) note'], ['5 h 7', 'Hammer-on'], ['7 p 5', 'Pull-off'], ['3 / 7', 'Slide up'], ['⟨12⟩', 'Natural harmonic']];
+    const [sy, m] = pick1(B);
+    return {key: sy, prompt: 'What does this symbol tell the bassist to do?', get html(){ return gWrap(`<div class="gsym">${esc(sy)}</div>`); }, opts: gOpts(m, B.map(x => x[1])), ans: m, wide: true,
+      explain: {'Slap with the thumb':'Bounce the side of the thumb off the string, like a drumstick.', 'Pop the string':'Hook a finger under the string and pull so it snaps on the frets.', 'Ghost (muted) note':'Touch the string without pressing: a click with no pitch.', 'Hammer-on':'Pluck fret 5, then bring a finger down hard on fret 7.', 'Pull-off':'Pluck fret 7, then flick the finger off to sound fret 5.', 'Slide up':'Pluck once and glide from fret 3 to 7, keeping pressure.', 'Natural harmonic':'Touch the string lightly right over fret 12, pluck, then lift.'}[m]};
+  }
+  if (K === 'vbank') {
+    const B = VBANKS[lv.bank], [p, a, d, e] = pick1(B);
+    return {key: p, prompt: p, opts: shuffle([a, ...d]), ans: a, explain: e, wide: a.length > 3 || d.some(x => x.length > 3)};
+  }
+  return {key: 'x', prompt: '?', opts: ['OK'], ans: 'OK', explain: ''};
+}
+
+// ---------------------------------------------------------------- engine hooks
+function bAfterDraw(){
+  if (!CQ || !CQ.q || !CQ.q.find || CQ.state) return;
+  $app.querySelectorAll('[data-bf]').forEach(r => r.addEventListener('pointerdown', e => {
+    e.preventDefault(); if (CQ.state) return;
+    const t = r.dataset.bf, [s, f] = t.split('-').map(Number);
+    CQ.gtap = t; bPluck(bMidi(s, f));
+    CQ.q.gpos = t; cScore(CQ.q.targets.includes(t)); cDraw();
+  }));
+}
+const _cScoreB = cScore;
+cScore = function(ok){
+  _cScoreB(ok);
+  if (CQ && CQ.q && CQ.q.gpos && CQ.lv.sec[0] === 'v' && CQ.lv.sec[1] === '1') {
+    S.bstats = S.bstats || {}; const k = CQ.q.find && !ok ? CQ.q.targets[0] : CQ.q.gpos;
+    const v = S.bstats[k] || {seen: 0, right: 0}; v.seen++; if (ok) v.right++; S.bstats[k] = v; save();
+  }
+};
+
+// ---------------------------------------------------------------- home
+function bassWorldsHTML(){
+  return BWORLDS.map(w => { const ids = CLEVELS.filter(l => w.secs.some(([s]) => s === l.sec));
+    return `<button class="world ${S.world === w.k ? 'on' : ''}" data-world="${w.k}"><span class="wi">${w.ic}</span><span><b>${w.n}</b><small>Module ${w.mod} · ${ids.filter(l => S.levels[l.id]).length}/${ids.length} levels</small></span></button>`; }).join('');
+}
+function bassWorldHTML(){
+  const w = BWORLDS.find(x => x.k === S.world) || BWORLDS[0];
+  const card = lv => { const st = S.levels[lv.id] || 0, open = cUnlocked(lv); return `<button class="lv ${st ? 'done' : ''}" data-c="${lv.id}" ${open ? '' : 'disabled'}>
+     <div class="num">${lv.n}</div>${open ? (st ? '' : '<span class="tag">NEW</span>') : '<span class="lock">🔒</span>'}
+     <b>${lv.name}</b><small>${lv.desc}</small><div class="stars">${starsHTML(st)}</div></button>`; };
+  return w.secs.map(([sec, t, sub]) => `<div class="sec"><h3>${t}</h3><span>${sub}</span></div><div class="levels">${CLEVELS.filter(l => l.sec === sec).map(card).join('')}</div>`).join('');
+}
+function bWeakHTML(){
+  const weak = Object.entries(S.bstats || {}).filter(([, v]) => v.seen >= 2 && v.right / v.seen < 0.8).sort((x, y) => x[1].right / x[1].seen - y[1].right / y[1].seen).slice(0, 6);
+  return weak.length ? `<div class="weak">${weak.map(([k, v]) => { const [s, f] = k.split('-').map(Number); return `<div class="w">${bNote(s, f)} <small style="font-weight:500">(${BSTR_L[s]} string, ${f ? 'fret ' + f : 'open'} · ${Math.round(100 * v.right / v.seen)}%)</small></div>`; }).join('')}</div><p class="empty" style="margin-top:10px">These spots will come up more often until you know them well.</p>`
+    : '<p class="empty">No problem spots yet. Play the Fretboard levels and your trickiest notes will show here.</p>';
+}
+function isBass(){ return S.instrument === 'bass'; }
+function isStr(){ return isGuitar() || isBass(); }
+function instName(){ return isBass() ? 'Bass' : isGuitar() ? 'Guitar' : 'Piano'; }
+function bStripHTML(){ return `<div class="gstrip bstrip" aria-hidden="true">${[4,3,2,1].map(s => `<i data-bs="${s}" style="--w:${2 + s * 0.9}px"></i>`).join('')}</div>`; }
+function bindBStrip(root){
+  root.querySelectorAll('[data-bs]').forEach(el => {
+    const fire = () => { const s = +el.dataset.bs; ac(); bPluck(bOpen(s), 0, 0.34); el.classList.remove('pl'); void el.offsetWidth; el.classList.add('pl'); };
+    el.addEventListener('pointerenter', e => { if (e.buttons) fire(); }); el.addEventListener('pointerdown', fire);
+  });
+}
+
+BADGES.push(
+  {id:'vfirst', ic:'🎸', name:'First Groove', test:s => !!s.levels.vf1},
+  {id:'vfret', ic:'🗺️', name:'Bass Fretboard Master', test:s => CLEVELS.filter(l => l.sec === 'v1').every(l => (s.levels[l.id] || 0) >= 2)},
+  {id:'vlock', ic:'🥁', name:'In the Pocket', test:s => (s.levels.vg3 || 0) >= 2},
+  {id:'vtones', ic:'🧱', name:'Chord-Tone Builder', test:s => ['vt1','vt3','vt4'].every(i => (s.levels[i] || 0) >= 2)},
+  {id:'vchurch', ic:'⛪', name:'Church Bassist', test:s => ['vw1','vw2','vw3'].every(i => (s.levels[i] || 0) >= 2)},
+  {id:'vwalk', ic:'🚶', name:'Walking Bass', test:s => ['vj3','vj4'].every(i => (s.levels[i] || 0) >= 2)},
+  {id:'vbassist', ic:'🏅', name:'Bass Graduate', test:s => CLEVELS.filter(l => l.sec[0] === 'v').every(l => (s.levels[l.id] || 0) >= 1)},
+);
+
+// =====================================================================
 // ACCOUNTS, CLOUD SYNC AND TEACHER DASHBOARD
 // =====================================================================
 const SB_URL = 'https://wgnlmmmeiiumrajdbtup.supabase.co';
@@ -2875,6 +3413,7 @@ const SB_KEY = 'sb_publishable_lwsWR2ZrPmIZ2-39nSGyaQ_wQ4j9pVr';
 let SB = null, ME = null, IS_TEACHER = false, OFFLINE = false;
 
 const hasGuitar = st => !!st && Object.keys(st.levels || {}).some(k => k[0] === 'g');
+const hasBass = st => !!st && Object.keys(st.levels || {}).some(k => k[0] === 'v');
 const WORLDS = (st) => [
   {k:'notes', ic:'🎼', n:'Note Reading', ids: LEVELS.map(l => l.id)},
   {k:'rhythm', ic:'🥁', n:'Rhythm', ids: RLEVELS.concat(TLEVELS).map(l => l.id)},
@@ -2884,7 +3423,8 @@ const WORLDS = (st) => [
   {k:'jazz', ic:'🎷', n:'Jazz', ids: CLEVELS.filter(l => l.sec[0] === 'j').map(l => l.id)},
   {k:'create', ic:'🎨', n:'Create', ids: CLEVELS.filter(l => l.sec[0] === 'k').map(l => l.id).concat(['k7'])},
   {k:'perform', ic:'🎭', n:'Perform', ids: CLEVELS.filter(l => l.sec[0] === 'p').map(l => l.id)},
-].concat(hasGuitar(st) ? [{k:'guitar', ic:'🎸', n:'Guitar', ids: CLEVELS.filter(l => l.sec[0] === 'g').map(l => l.id)}] : []);
+].concat(hasGuitar(st) ? [{k:'guitar', ic:'🎸', n:'Guitar', ids: CLEVELS.filter(l => l.sec[0] === 'g').map(l => l.id)}] : [])
+ .concat(hasBass(st) ? [{k:'bass', ic:'🎸', n:'Bass', ids: CLEVELS.filter(l => l.sec[0] === 'v').map(l => l.id)}] : []);
 const levelName = id => { const l = LEVELS.find(x => x.id === id) || RLEVELS.find(x => x.id === id) || TLEVELS.find(x => x.id === id) || CLEVELS.find(x => x.id === id); return id === 'k7' ? 'Melody Maker' : (l ? l.name : String(id)); };
 const passedCount = st => Object.values((st && st.levels) || {}).filter(v => v >= 1).length;
 const TOTAL_LEVELS = (st) => WORLDS(st).reduce((a, w) => a + w.ids.length, 0);
@@ -3084,15 +3624,15 @@ function tdRender(){
     <tbody>${list.map(s => `<tr data-id="${s.id}"><td><b>${esc(s.name)}</b><small>${esc(s.email)}</small></td><td>${s.lvl}</td><td>${s.xp}</td><td>${s.streak ? '🔥 ' + s.streak : '—'}</td><td class="${s.last && (Date.now() - new Date(s.last)) > 7 * 86400000 ? 'warn' : ''}">${ago(s.last)}</td><td>${s.week}</td><td>${s.passed}/${TOTAL_LEVELS(s.st)}</td><td><span class="wbars">${worldBars(s.st)}</span></td></tr>`).join('')}</tbody></table></div>`
     : '<p class="empty" style="padding:20px;text-align:center">No students yet. Share the app link — students create their own accounts with “New student”.</p>'}
   </div>
-  <p class="foot">Tap a student to see their details. Bars show the share of levels passed in each world: Note Reading, Rhythm, Chords, Harmony, Worship, Jazz, Create, Perform — plus a ninth Guitar bar for students who play guitar.</p>`;
+  <p class="foot">Tap a student to see their details. Bars show the share of levels passed in each world: Note Reading, Rhythm, Chords, Harmony, Worship, Jazz, Create, Perform — plus Guitar and Bass bars for students who play those instruments.</p>`;
   document.getElementById('tback').onclick = home;
   document.getElementById('trel').onclick = teacherDash;
   const q = document.getElementById('tq'); q.oninput = () => { T.q = q.value; const pos = q.selectionStart; tdRender(); const q2 = document.getElementById('tq'); q2.focus(); q2.setSelectionRange(pos, pos); };
   $app.querySelectorAll('[data-sort]').forEach(h => h.onclick = () => { const k = h.dataset.sort; T.dir = T.sort === k ? -T.dir : (k === 'name' ? 1 : -1); T.sort = k; tdRender(); });
   $app.querySelectorAll('tr[data-id]').forEach(r => r.onclick = () => { T.sel = r.dataset.id; tdRender(); });
   document.getElementById('csv').onclick = () => {
-    const rows = [['Name','Email','Player level','XP','Streak','Last active','Rounds (7 days)','Levels passed'].concat(WORLDS({levels:{gf1:1}}).map(w => w.n))];
-    T.students.forEach(s => rows.push([s.name, s.email, s.lvl, s.xp, s.streak, s.last ? s.last.slice(0, 10) : '', s.week, s.passed].concat(WORLDS({levels:{gf1:1}}).map(w => w.ids.filter(id => ((s.st.levels || {})[id] || 0) >= 1).length + '/' + w.ids.length))));
+    const rows = [['Name','Email','Player level','XP','Streak','Last active','Rounds (7 days)','Levels passed'].concat(WORLDS({levels:{gf1:1, vf1:1}}).map(w => w.n))];
+    T.students.forEach(s => rows.push([s.name, s.email, s.lvl, s.xp, s.streak, s.last ? s.last.slice(0, 10) : '', s.week, s.passed].concat(WORLDS({levels:{gf1:1, vf1:1}}).map(w => w.ids.filter(id => ((s.st.levels || {})[id] || 0) >= 1).length + '/' + w.ids.length))));
     const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = 'note-quest-students-' + today() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
   };
@@ -3321,7 +3861,7 @@ function dockBuild(){
   return d;
 }
 function dockSync(){
-  const d = dockBuild(); const show = !!(ME || OFFLINE) && !isGuitar();
+  const d = dockBuild(); const show = !!(ME || OFFLINE) && !isStr();
   d.classList.toggle('hidden', !show);
   d.classList.toggle('open', !!S.dock);
   document.body.classList.toggle('dockopen', show && !!S.dock);
@@ -3340,6 +3880,7 @@ function playWelcome(withSound){
     const k = document.querySelector(`.kstrip [data-k="${MIDI_TO_STRIP(m)}"]`);
     if (k) { k.classList.add('lit'); setTimeout(() => k.classList.remove('lit'), 300); }
   }, t * 1000));
+  if (withSound && isBass()) { [28, 35, 40, 43].forEach((m, k) => bPluck(m, k * 0.28, 0.36)); return; }
   if (withSound && isGuitar()) { gStrum(FR('320003'), 0, 0.05, 0.2); return; }
   if (withSound) WELCOME.forEach(([m, t]) => tone(mtof(m), 0.5, 'triangle', 0.09, t));
 }
@@ -3355,11 +3896,15 @@ function decorateHome(){
   $app.dataset.w = S.world;
   if (S.shownLevel == null) { S.shownLevel = playerLevel(S.xp); }
   const hero = $app.querySelector('.hero');
+  if (hero && isBass() && !hero.querySelector('.gstrip')) {
+    hero.insertAdjacentHTML('afterbegin', '<div class="blob b1"></div><div class="blob b2"></div>');
+    hero.insertAdjacentHTML('beforeend', bStripHTML()); bindBStrip(hero);
+  }
   if (hero && isGuitar() && !hero.querySelector('.gstrip')) {
     hero.insertAdjacentHTML('afterbegin', '<div class="blob b1"></div><div class="blob b2"></div>');
     hero.insertAdjacentHTML('beforeend', gStripHTML()); bindGStrip(hero);
   }
-  if (hero && !isGuitar() && !hero.querySelector('.kstrip')) {
+  if (hero && !isStr() && !hero.querySelector('.kstrip')) {
     hero.insertAdjacentHTML('afterbegin', '<div class="blob b1"></div><div class="blob b2"></div>');
     hero.insertAdjacentHTML('beforeend', stripHTML());
     hero.querySelectorAll('.kstrip i').forEach((k, i) => k.onclick = () => { const W = [60,62,64,65,67,69,71,72,74,76,77,79,81,83,84]; ac(); tone(mtof(W[i]), 0.6, 'triangle', 0.1); k.classList.add('lit'); setTimeout(() => k.classList.remove('lit'), 280); });
@@ -3393,7 +3938,7 @@ function decorateHome(){
     $app.querySelectorAll('[data-lite]').forEach(b => b.onclick = () => { S.lite = b.dataset.lite === '1'; save(); home(); });
     $app.querySelectorAll('[data-bt]').forEach(b => b.onclick = () => { S.mascot = b.dataset.bt === '1'; save(); const el = document.getElementById('bitey'); if (el && !S.mascot) el.remove(); home(); });
   }
-  const foot = $app.querySelector('.foot'); if (foot && ME) foot.innerHTML = 'Progress syncs to your account. · O’Merlin Academy ' + (isGuitar() ? 'Guitar' : 'Piano') + ' Course · “Ignite Expression, Shape Your World”';
+  const foot = $app.querySelector('.foot'); if (foot && ME) foot.innerHTML = 'Progress syncs to your account. · O’Merlin Academy ' + instName() + ' Course · “Ignite Expression, Shape Your World”';
 }
 function resetIn(){
   const now = new Date(), d = now.getUTCDay(), days = (8 - d) % 7 || 7;
@@ -3437,7 +3982,7 @@ function allLevelChoices(){
   out.push({world:'Note Rush', level:'60 seconds', w:'notes'});
   RLEVELS.forEach(l => out.push({world:'Rhythm', level:l.name, w:'rhythm'}));
   TLEVELS.forEach(l => out.push({world:'Theory', level:l.name, w:'rhythm'}));
-  const wOf = s => s[0] === 'g' ? GSEC_W[s] : ({b:'chords', e:'chords', h:'harmony', w:'worship', j:'jazz', k:'create', p:'perform'})[s[0]] || 'chords';
+  const wOf = s => s[0] === 'g' ? GSEC_W[s] : s[0] === 'v' ? BSEC_W[s] : ({b:'chords', e:'chords', h:'harmony', w:'worship', j:'jazz', k:'create', p:'perform'})[s[0]] || 'chords';
   CLEVELS.forEach(l => out.push({world:secLabel(l), level:l.name, w:wOf(l.sec)}));
   out.push({world:'Create', level:'Melody Maker', w:'create'});
   return out;
@@ -3718,7 +4263,7 @@ decorateHome = function(){
   }
   // practise weak notes
   const weakBox = $app.querySelector('.weak');
-  if (weakBox && weakKeys().length && !isGuitar()) {
+  if (weakBox && weakKeys().length && !isStr()) {
     const b = document.createElement('button'); b.className = 'btn primary weakbtn'; b.textContent = '🎯 Practise my tricky notes'; b.onclick = startWeak;
     weakBox.insertAdjacentElement('afterend', b);
   }
