@@ -1,7 +1,7 @@
 {
-  "name": "PianoBite — O’Merlin Academy",
-  "short_name": "PianoBite",
-  "description": "Game-style piano practice: sight-reading, rhythm, chords, harmony and more.",
+  "name": "MusicBite by O’Merlin",
+  "short_name": "MusicBite",
+  "description": "Game-style practice for keyboard, guitar, bass and drums, from O’Merlin.",
   "id": "/",
   "start_url": "/",
   "scope": "/",

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#9B7EDE">
 <link rel="icon" type="image/png" href="/icons/favicon-64.png">
-<title>PianoBite — O’Merlin Academy</title>
-<meta name="description" content="PianoBite: fun, game-style piano practice for O’Merlin Academy students. Sight-reading, rhythm, chords, harmony and more, with streaks, stars and a class leaderboard.">
-<meta property="og:title" content="PianoBite — O’Merlin Academy">
-<meta property="og:description" content="Game-style piano practice: sight-reading, rhythm, chords and theory.">
+<title>MusicBite by O’Merlin</title>
+<meta name="description" content="MusicBite by O’Merlin: fun, game-style practice for keyboard, guitar, bass and drum students. Note reading, rhythm, chords, grooves and ear training, with streaks, stars and a class leaderboard.">
+<meta property="og:title" content="MusicBite by O’Merlin">
+<meta property="og:description" content="Game-style music practice for keyboard, guitar, bass and drums.">
 <meta property="og:image" content="/og.jpg">
 <meta property="og:type" content="website">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -16,10 +16,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="PianoBite">
+<meta name="apple-mobile-web-app-title" content="MusicBite">
 <script src="supabase.js" defer></script>
-<script src="/landing.js?v=3" defer></script>
-<script src="/journey.js?v=3" defer></script>
+<script src="/landing.js?v=5" defer></script>
+<script src="/journey.js?v=5" defer></script>
 <link rel="preload" href="/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -244,7 +244,7 @@ button{font-family:inherit;cursor:pointer}
 @font-face{font-family:Fredoka;font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/fredoka-latin-wght-normal.woff2) format('woff2')}
 @font-face{font-family:'DM Serif Display';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/dm-serif-display-latin-400-italic.woff2) format('woff2')}
 
-/* ================= PianoBite · Candy Keys + liquid glass ================= */
+/* ================= MusicBite · Candy Keys + liquid glass ================= */
 html,body{background:var(--bg)}
 body{font-weight:600;color:var(--ink);min-height:100vh;position:relative}
 body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;
@@ -519,10 +519,21 @@ body.dockopen .toast{bottom:170px}
 .gwrap .bgrid{background:#fff;border-radius:12px;padding:6px 4px}
 @media (max-width:420px){.seg.instr button{padding:8px 11px;font-size:13px}}
 
+/* ---------- drums mode ---------- */
+.app[data-w=dkit]{--wc:var(--coral)}.app[data-w=dpulse]{--wc:var(--orange)}.app[data-w=dcoord]{--wc:var(--sun)}.app[data-w=dfills]{--wc:var(--mint)}
+.app[data-w=dchurch]{--wc:var(--sky)}.app[data-w=djazz]{--wc:var(--grape)}.app[data-w=dstyle]{--wc:var(--pink)}.app[data-w=dperf]{--wc:var(--teal)}
+.dpads{position:relative;z-index:1;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}
+.dpad{border:0;border-radius:14px;padding:14px 0;font:700 12px/1 inherit;color:#fff;background:rgba(255,255,255,.18);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15);cursor:pointer;touch-action:manipulation}
+.dpad.pl{animation:dpl .25s ease-out}
+@keyframes dpl{0%{transform:scale(.92);background:rgba(255,255,255,.5)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.dpad.pl{animation:none}}
+.gwrap .dkit,.gwrap .dstaff{background:#fff;border-radius:12px}
+@media (max-width:420px){.seg.instr button{padding:8px 8px;font-size:12px}.dpad{font-size:11px;padding:12px 0}}
+
 </style>
 </head>
 <body>
-<header class="sr-only"><h1>PianoBite</h1></header>
+<header class="sr-only"><h1>MusicBite</h1></header>
 <main class="app" id="app" tabindex="-1"></main>
 <div id="sr" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
@@ -570,7 +581,7 @@ const BADGES = [
   {id:'cadence', ic:'🎧', name:'Cadence Catcher', test:s=>(s.levels.h6||0)>=2},
   {id:'performer', ic:'🎭', name:'The Performer', test:s=>['p1','p2','p3','p4','p5'].every(i=>(s.levels[i]||0)>=2)},
   {id:'recital', ic:'🎤', name:'Recital Ready', test:s=>s.recital && s.recital.done.length===6},
-  {id:'graduate', ic:'🎓', name:'Course Graduate', test:s=>[1,2,3,4,5,6,7,8,9,10,'r1','r2','r3','r4','r5','r6','r7','r8','t1','t2','t3'].concat(CLEVELS.filter(l=>!'gv'.includes(l.sec[0])).map(l=>l.id)).every(i=>(s.levels[i]||0)>=1)},
+  {id:'graduate', ic:'🎓', name:'Course Graduate', test:s=>[1,2,3,4,5,6,7,8,9,10,'r1','r2','r3','r4','r5','r6','r7','r8','t1','t2','t3'].concat(CLEVELS.filter(l=>!'gvd'.includes(l.sec[0])).map(l=>l.id)).every(i=>(s.levels[i]||0)>=1)},
   {id:'composer', ic:'✍️', name:'Composer', test:s=>(s.levels.k7||0)>=3},
   {id:'creative', ic:'🎨', name:'Creative Mind', test:s=>['k1','k2','k3','k4','k5'].every(i=>(s.levels[i]||0)>=2)},
   {id:'jazz', ic:'🎷', name:'Jazz Cat', test:s=>['j1','j2','j3','j4','j5','j6'].every(i=>(s.levels[i]||0)>=2)},
@@ -712,7 +723,7 @@ function unlocked(id){ return id === 1 || (S.levels[id-1] || 0) >= 1; }
 function starsHTML(n){ return [1,2,3].map(i => `<span class="${i <= n ? 'on' : ''}">★</span>`).join(''); }
 function topBar(){
   touchDay();
-  return `<div class="top"><div class="brand"><div class="logo">♪</div><div><h1>PianoBite</h1><small>O’Merlin Academy</small></div></div>
+  return `<div class="top"><div class="brand"><div class="logo">♪</div><div><h1>MusicBite</h1><small>by O’Merlin</small></div></div>
   <div class="chips"><div class="chip" title="Daily streak"><span class="i">🔥</span>${liveStreak()}</div><div class="chip" title="Experience points"><span class="i">⭐</span>${S.xp}</div>${ME ? `<button class="chip acct" id="acct" title="Account">${esc((ME.name || '?').trim()[0] || '?').toUpperCase()}</button>` : ''}</div></div>`;
 }
 
@@ -726,8 +737,8 @@ function home(){
   $app.innerHTML = topBar() + `
   <div class="card hero">
     <h2>Hello, ${ME ? esc((ME.name || '').split(' ')[0]) : `<input class="name-in" id="nm" placeholder="your name" maxlength="20" value="${esc(S.name)}">`}</h2>${ME ? `<span class="syncb ok" id="sync">☁️ Saved</span>` : OFFLINE ? '<span class="syncb offline">Offline — saved on this device</span>' : ''}
-    <div class="seg instr" role="tablist" aria-label="Instrument"><button data-inst="piano" class="${!isStr() ? 'on' : ''}">🎹 Piano</button><button data-inst="guitar" class="${isGuitar() ? 'on' : ''}">🎸 Guitar</button><button data-inst="bass" class="${isBass() ? 'on' : ''}">🎸 Bass</button></div>
-    <p>${isBass() ? 'Learn the fretboard, grooves and chord tones to earn stars, XP and badges.' : isGuitar() ? 'Learn the fretboard, chords and keys to earn stars, XP and badges.' : 'Read notes quickly and correctly to earn stars, XP and badges.'}</p>
+    <div class="seg instr" role="tablist" aria-label="Instrument"><button data-inst="piano" class="${!isStr() ? 'on' : ''}">🎹 Piano</button><button data-inst="guitar" class="${isGuitar() ? 'on' : ''}">🎸 Guitar</button><button data-inst="bass" class="${isBass() ? 'on' : ''}">🎸 Bass</button><button data-inst="drums" class="${isDrums() ? 'on' : ''}">🥁 Drums</button></div>
+    <p>${isDrums() ? 'Learn the kit, grooves and fills to earn stars, XP and badges.' : isBass() ? 'Learn the fretboard, grooves and chord tones to earn stars, XP and badges.' : isGuitar() ? 'Learn the fretboard, chords and keys to earn stars, XP and badges.' : 'Read notes quickly and correctly to earn stars, XP and badges.'}</p>
     <div class="row">
       <div class="ring" style="--p:${goal}"><span>${Math.min(S.todayCount, DAILY_GOAL)}/${DAILY_GOAL}</span></div>
       <div class="lvlbar"><div class="lab"><span>Player level ${pl}</span><span>${S.xp - a} / ${b - a} XP</span></div><div class="bar"><i style="width:${pct}%"></i></div>
@@ -735,7 +746,7 @@ function home(){
     </div>
   </div>
   <div class="worlds">
-  ${isBass() ? bassWorldsHTML() : isGuitar() ? guitarWorldsHTML() : `
+  ${isDrums() ? drumWorldsHTML() : isBass() ? bassWorldsHTML() : isGuitar() ? guitarWorldsHTML() : `
     <button class="world ${S.world !== 'rhythm' ? 'on' : ''}" data-world="notes"><span class="wi">🎼</span><span><b>Note Reading</b><small>Module 1 · ${LEVELS.filter(l => S.levels[l.id]).length}/${LEVELS.length} levels</small></span></button>
     <button class="world ${S.world === 'rhythm' ? 'on' : ''}" data-world="rhythm"><span class="wi">🥁</span><span><b>Rhythm</b><small>Module 2 · ${RLEVELS.concat(TLEVELS).filter(l => S.levels[l.id]).length}/${RLEVELS.length + TLEVELS.length} levels</small></span></button>
     <button class="world ${S.world === 'chords' ? 'on' : ''}" data-world="chords"><span class="wi">🎹</span><span><b>Chords</b><small>Module 3 · ${CLEVELS.filter(l => 'be'.includes(l.sec) && S.levels[l.id]).length}/${CLEVELS.filter(l => 'be'.includes(l.sec)).length} levels</small></span></button>
@@ -746,7 +757,7 @@ function home(){
     <button class="world ${S.world === 'perform' ? 'on' : ''}" data-world="perform"><span class="wi">🎭</span><span><b>Perform</b><small>Module 8 · ${CLEVELS.filter(l => l.sec[0] === 'p' && S.levels[l.id]).length}/${CLEVELS.filter(l => l.sec[0] === 'p').length} levels</small></span></button>
   `}
   </div>
-  ${isBass() ? bassWorldHTML() : S.world === 'rhythm' ? rhythmWorldHTML() : isGuitar() ? guitarWorldHTML() : S.world === 'chords' ? chordWorldHTML() : S.world === 'harmony' ? harmonyWorldHTML() : S.world === 'worship' ? worshipWorldHTML() : S.world === 'jazz' ? jazzWorldHTML() : S.world === 'create' ? createWorldHTML() : S.world === 'perform' ? performWorldHTML() : `<div class="sec"><h3>🎼 Note Reading</h3><span>Score 80% or more to unlock the next level</span></div>
+  ${isDrums() ? drumWorldHTML() : isBass() ? bassWorldHTML() : S.world === 'rhythm' ? rhythmWorldHTML() : isGuitar() ? guitarWorldHTML() : S.world === 'chords' ? chordWorldHTML() : S.world === 'harmony' ? harmonyWorldHTML() : S.world === 'worship' ? worshipWorldHTML() : S.world === 'jazz' ? jazzWorldHTML() : S.world === 'create' ? createWorldHTML() : S.world === 'perform' ? performWorldHTML() : `<div class="sec"><h3>🎼 Note Reading</h3><span>Score 80% or more to unlock the next level</span></div>
   <div class="levels">${LEVELS.map(l => {
      const st = S.levels[l.id] || 0, open = unlocked(l.id);
      return `<button class="lv ${st ? 'done' : ''}" data-l="${l.id}" ${open ? '' : 'disabled'}>
@@ -756,8 +767,8 @@ function home(){
   <div class="two" style="margin-top:20px">
     <div class="card"><div class="sec" style="margin-top:0"><h3>Badges</h3><span>${S.badges.length} / ${BADGES.length}</span></div>
       <div class="badges">${BADGES.map(b => `<div class="bd ${S.badges.includes(b.id) ? 'got' : ''}"><div class="ic">${b.ic}</div>${b.name}</div>`).join('')}</div></div>
-    <div class="card"><div class="sec" style="margin-top:0"><h3>${isStr() ? 'Fretboard spots to practise' : 'Notes to practise'}</h3><span>from your mistakes</span></div>
-      ${isBass() ? bWeakHTML() : isGuitar() ? gWeakHTML() : weak.length ? `<div class="weak">${weak.map(([k,v]) => { const [n,c] = k.split('@'); return `<div class="w">${n[0]} <small style="font-weight:500">(${c}, ${Math.round(100*v.right/v.seen)}%)</small></div>`; }).join('')}</div><p class="empty" style="margin-top:10px">These notes will come up more often until you know them well.</p>` : '<p class="empty">No problem notes yet. Play a few rounds and your trickiest notes will show here.</p>'}
+    <div class="card"><div class="sec" style="margin-top:0"><h3>${isDrums() ? 'Levels to replay' : isStr() ? 'Fretboard spots to practise' : 'Notes to practise'}</h3><span>from your mistakes</span></div>
+      ${isDrums() ? dWeakHTML() : isBass() ? bWeakHTML() : isGuitar() ? gWeakHTML() : weak.length ? `<div class="weak">${weak.map(([k,v]) => { const [n,c] = k.split('@'); return `<div class="w">${n[0]} <small style="font-weight:500">(${c}, ${Math.round(100*v.right/v.seen)}%)</small></div>`; }).join('')}</div><p class="empty" style="margin-top:10px">These notes will come up more often until you know them well.</p>` : '<p class="empty">No problem notes yet. Play a few rounds and your trickiest notes will show here.</p>'}
       <div class="sec"><h3>Settings</h3></div>
       <div class="settings">${isStr() ? 'Sound' : `Answer with
         <div class="seg"><button data-ans="letters" class="${S.answer === 'letters' ? 'on' : ''}">Letters</button><button data-ans="piano" class="${S.answer === 'piano' ? 'on' : ''}">Piano</button></div>`}
@@ -772,7 +783,7 @@ function home(){
   $app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => start(+b.dataset.l));
   $app.querySelectorAll('[data-world]').forEach(b => b.onclick = () => { S.world = b.dataset.world; save(); home(); });
   if (S.world === 'rhythm') bindRhythmWorld();
-  if (['chords','harmony','worship','jazz'].includes(S.world) || 'gv'.includes(S.world[0])) bindChordWorld();
+  if (['chords','harmony','worship','jazz'].includes(S.world) || 'gvd'.includes(S.world[0])) bindChordWorld();
   $app.querySelectorAll('[data-inst]').forEach(b => b.onclick = () => { setInstrument(b.dataset.inst); home(); });
   if (S.world === 'create') bindCreateWorld();
   if (S.world === 'perform') bindPerformWorld();
@@ -1490,6 +1501,7 @@ function cMakeQ1(lv){
   if (lv.kind[0] === 'p') return pMakeQ(lv);
   if (lv.kind[0] === 'g') return gMakeQ(lv);
   if (lv.kind[0] === 'v') return bMakeQ(lv);
+  if (lv.kind[0] === 'd') return dMakeQ(lv);
   if (lv.kind === 'steps') {
     const lo = 60 + Math.floor(Math.random() * 12), d = 1 + Math.floor(Math.random() * 7), hi = lo + d;
     const opts = shuffle([...new Set([d, ...shuffle([1,2,3,4,5,6,7,8].filter(x => x !== d)).slice(0, 3)])]);
@@ -1557,7 +1569,7 @@ function cNext(){
   CQ.q = fixOpts(cMakeQ(CQ.lv, CQ.q));
   CQ.state = null; CQ.sel = new Set(); CQ.chosen = null; CQ.echoIn = [];
   cDraw();
-  if (CQ.q.play && 'pgv'.includes(CQ.lv.kind[0])) { const f = CQ.q.play; setTimeout(f, 300); }
+  if (CQ.q.play && 'pgvd'.includes(CQ.lv.kind[0])) { const f = CQ.q.play; setTimeout(f, 300); }
   if (CQ.lv.kind === 'kmotif' || CQ.lv.kind === 'kqa') { const q = CQ.q; setTimeout(() => playMelody(q.bars, q.chords), 250); }
   if (CQ.lv.kind === 'kecho') { const sq = CQ.q.echo; setTimeout(() => playEcho(sq), 300); }
   if (['ear','wear','jear'].includes(CQ.lv.kind)) { const ms = CQ.q.ms; setTimeout(() => playChordMidis(ms), 250); }
@@ -1578,7 +1590,7 @@ function cDraw(){
       ${CQ.state ? '' : `<div class="btns"><button class="btn ghost" id="hear">🔊 Hear</button><button class="btn ghost" id="clr">Clear</button><button class="btn primary" id="chk" ${CQ.sel.size === q.notes.length ? '' : 'disabled'}>Check</button></div>`}`;
   } else if (lv.kind === 'name' || lv.kind === 'inv') {
     body = `<div class="chordwrap">${chordSVG(q.notes)}</div>`;
-  } else if ('pgv'.includes(lv.kind[0])) {
+  } else if ('pgvd'.includes(lv.kind[0])) {
     body = `${q.html || ''}${q.play ? '<div class="earbtn" style="margin:8px 0"><button class="btn ghost" id="replay">🔊 Play</button></div>' : ''}`;
   } else if (lv.kind === 'kmotif' || lv.kind === 'kqa') {
     body = `<div class="rhythmwrap">${melodySVG(q.bars, {chords: q.chords, scale: 1.3})}</div><div class="earbtn" style="margin:6px 0"><button class="btn ghost" id="replay">🔊 Play</button></div>`;
@@ -1664,7 +1676,7 @@ function cFinish(){
     again: () => startChords(lv.id), next: stars >= 1 && nextLv ? () => startChords(nextLv.id) : null});
 }
 
-function secLabel(lv){ if (lv.sec[0] === 'g') return GSEC_LABEL[lv.sec] || 'Guitar'; if (lv.sec[0] === 'v') return BSEC_LABEL[lv.sec] || 'Bass'; return {e:'Ear', h:'Harmony', hc:'Cadence', w:'Worship', we:'Colour', j:'Jazz', je:'Jazz Ear', k:'Create', ke:'Echo', p:'Perform', pe:'Listen'}[lv.sec] || 'Chords'; }
+function secLabel(lv){ if (lv.sec[0] === 'g') return GSEC_LABEL[lv.sec] || 'Guitar'; if (lv.sec[0] === 'v') return BSEC_LABEL[lv.sec] || 'Bass'; if (lv.sec[0] === 'd') return DSEC_LABEL[lv.sec] || 'Drums'; return {e:'Ear', h:'Harmony', hc:'Cadence', w:'Worship', we:'Colour', j:'Jazz', je:'Jazz Ear', k:'Create', ke:'Echo', p:'Perform', pe:'Listen'}[lv.sec] || 'Chords'; }
 // ---------- world home ----------
 function chordWorldHTML(){
   const card = lv => { const st = S.levels[lv.id] || 0, open = cUnlocked(lv); return `<button class="lv ${st ? 'done' : ''}" data-c="${lv.id}" ${open ? '' : 'disabled'}>
@@ -2851,8 +2863,8 @@ function gWeakHTML(){
     : '<p class="empty">No problem spots yet. Play the Fretboard levels and your trickiest notes will show here.</p>';
 }
 function isGuitar(){ return S.instrument === 'guitar'; }
-const INST_KEY = {piano:'pworld', guitar:'gworld', bass:'vworld'}, INST_HOME = {piano:'notes', guitar:'gfret', bass:'vfret'};
-const instOfWorld = w => w[0] === 'g' ? 'guitar' : w[0] === 'v' ? 'bass' : 'piano';
+const INST_KEY = {piano:'pworld', guitar:'gworld', bass:'vworld', drums:'dworld'}, INST_HOME = {piano:'notes', guitar:'gfret', bass:'vfret', drums:'dkit'};
+const instOfWorld = w => w[0] === 'g' ? 'guitar' : w[0] === 'v' ? 'bass' : w[0] === 'd' ? 'drums' : 'piano';
 function setInstrument(inst){
   const cur = S.instrument || 'piano'; if (cur === inst) return;
   S[INST_KEY[cur]] = S.world;
@@ -3385,8 +3397,8 @@ function bWeakHTML(){
     : '<p class="empty">No problem spots yet. Play the Fretboard levels and your trickiest notes will show here.</p>';
 }
 function isBass(){ return S.instrument === 'bass'; }
-function isStr(){ return isGuitar() || isBass(); }
-function instName(){ return isBass() ? 'Bass' : isGuitar() ? 'Guitar' : 'Piano'; }
+function isStr(){ return isGuitar() || isBass() || S.instrument === 'drums'; }
+function instName(){ return S.instrument === 'drums' ? 'Drum Kit' : isBass() ? 'Bass' : isGuitar() ? 'Guitar' : 'Piano'; }
 function bStripHTML(){ return `<div class="gstrip bstrip" aria-hidden="true">${[4,3,2,1].map(s => `<i data-bs="${s}" style="--w:${2 + s * 0.9}px"></i>`).join('')}</div>`; }
 function bindBStrip(root){
   root.querySelectorAll('[data-bs]').forEach(el => {
@@ -3406,6 +3418,400 @@ BADGES.push(
 );
 
 // =====================================================================
+// DRUMS — the fourth instrument (follows the O’Merlin Academy Drum Kit Course)
+// Levels live in CLEVELS with sec 'd…' and kind 'd…', reusing the chord-round engine.
+// Grid helpers (bGrid, cntName, C8, C16) come from bass.js.
+// =====================================================================
+const C12 = ['1','trip','let','2','trip','let','3','trip','let','4','trip','let'];
+let D_NOISE = null;
+function dNoise(a){ if (D_NOISE) return D_NOISE; const len = a.sampleRate * 1.6, b = a.createBuffer(1, len, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; return (D_NOISE = b); }
+function dEnv(a, node, t, peak, dec){ const g = a.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + dec); node.connect(g); g.connect(a.destination); return g; }
+function dNoiseHit(a, t, type, freq, q, peak, dec){ const s = a.createBufferSource(); s.buffer = dNoise(a); const f = a.createBiquadFilter(); f.type = type; f.frequency.value = freq; if (q) f.Q.value = q; s.connect(f); dEnv(a, f, t, peak, dec); s.start(t); s.stop(t + dec + 0.05); }
+function dTone(a, t, type, f0, f1, peak, dec){ const o = a.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t + dec * 0.6); dEnv(a, o, t, peak, dec); o.start(t); o.stop(t + dec + 0.05); }
+function dHit(k, when = 0, vol = 1){
+  if (!S.sound) return; const a = ac(); if (!a) return; const t = a.currentTime + when + 0.01, v = vol;
+  try {
+    if (k === 'kick') { dTone(a, t, 'sine', 140, 42, 0.9 * v, 0.45); dNoiseHit(a, t, 'lowpass', 900, 0, 0.12 * v, 0.03); }
+    else if (k === 'snare') { dNoiseHit(a, t, 'highpass', 1200, 0, 0.45 * v, 0.2); dTone(a, t, 'triangle', 200, 160, 0.3 * v, 0.1); }
+    else if (k === 'ghost') { dNoiseHit(a, t, 'highpass', 1400, 0, 0.08 * v, 0.08); }
+    else if (k === 'xstick') { dNoiseHit(a, t, 'bandpass', 2200, 4, 0.5 * v, 0.04); dTone(a, t, 'square', 800, 0, 0.06 * v, 0.03); }
+    else if (k === 'hh') { dNoiseHit(a, t, 'highpass', 7500, 0, 0.22 * v, 0.05); }
+    else if (k === 'hho') { dNoiseHit(a, t, 'highpass', 6500, 0, 0.22 * v, 0.4); }
+    else if (k === 'hhp') { dNoiseHit(a, t, 'highpass', 6000, 0, 0.12 * v, 0.04); }
+    else if (k === 'ride') { dNoiseHit(a, t, 'bandpass', 6000, 1.5, 0.16 * v, 0.9); [520, 780, 1170].forEach(f => dTone(a, t, 'square', f, 0, 0.012 * v, 0.6)); }
+    else if (k === 'crash') { dNoiseHit(a, t, 'highpass', 3500, 0, 0.35 * v, 1.5); }
+    else if (k === 'tom1') dTone(a, t, 'sine', 260, 180, 0.6 * v, 0.35);
+    else if (k === 'tom2') dTone(a, t, 'sine', 200, 140, 0.6 * v, 0.4);
+    else if (k === 'floor') dTone(a, t, 'sine', 130, 85, 0.75 * v, 0.5);
+    else if (k === 'bell') { [560, 840].forEach(f => dTone(a, t, 'square', f, 0, 0.06 * v, 0.22)); }
+  } catch (e) {}
+}
+// play a groove: rows [{k, pat}], steps per bar, bpm, bars, swing (0..1)
+function dPlay(rows, steps = 8, bpm = 96, bars = 2, swing = 0){
+  const beat = 60 / bpm, st = beat * 4 / steps;
+  for (let b = 0; b < bars; b++) rows.forEach(({k, pat, vol}) => [...pat].forEach((c, i) => {
+    if (c === '.' || c === ' ') return;
+    let t = (b * steps + i) * st; if (swing && steps === 8 && i % 2) t += st * swing * 0.33;
+    dHit(c === 'o' ? 'hho' : c === 'g' ? 'ghost' : k, t + 0.05, vol || 1);
+  }));
+}
+
+// ---------------------------------------------------------------- drawing
+const DKIT = {kick:[300,210,92,'#2E5FA3','Kick'], snare:[178,150,52,'#2E5FA3','Snare'], tom1:[250,92,40,'#2E5FA3','Tom 1'], tom2:[350,92,44,'#2E5FA3','Tom 2'],
+  floor:[440,170,58,'#2E5FA3','Floor tom'], hh:[90,120,46,'#D9B44A','Hi-hat'], crash:[130,40,52,'#D9B44A','Crash'], ride:[470,58,62,'#D9B44A','Ride']};
+function dKitSVG(hi, show){
+  let s = `<svg viewBox="0 -18 560 318" class="dkit" style="width:100%;max-width:520px" role="img" aria-label="Drum kit from above">`;
+  const order = ['kick','floor','snare','tom1','tom2','hh','crash','ride'];
+  order.forEach(k => { const [x, y, r, c, n] = DKIT[k], on = k === hi, cym = c === '#D9B44A';
+    if (k === 'kick') s += `<rect x="${x - 70}" y="${y - 55}" width="140" height="${r + 20}" rx="16" fill="${on ? GC.acc : c}" opacity="${on ? 1 : 0.85}"/>`;
+    else { s += `<circle cx="${x}" cy="${y}" r="${r}" fill="${on ? GC.acc : c}" opacity="${cym ? 0.9 : 1}"/>`; if (!cym) s += `<circle cx="${x}" cy="${y}" r="${r * 0.84}" fill="${on ? '#FFE3B3' : '#F2EEE6'}"/>`; else s += `<circle cx="${x}" cy="${y}" r="${r * 0.12}" fill="#A8862A"/>`; }
+    if (show) s += `<text x="${x}" y="${k === 'kick' ? y + 8 : y + 4}" font-size="13" font-weight="800" text-anchor="middle" fill="${k === 'kick' && !on ? '#fff' : '#22223B'}">${n}</text>`;
+    if (on && !show) s += `<text x="${x}" y="${k === 'kick' ? y + 10 : y + 6}" font-size="22" font-weight="900" text-anchor="middle" fill="#22223B">?</text>`;
+  });
+  s += `<circle cx="300" cy="285" r="0" /></svg>`;
+  return s;
+}
+const DPOS = {crash:6, hh:5, ride:4, tom1:3, tom2:2, snare:1, floor:-1, kick:-3, hhp:-5};
+const DNAME = {crash:'Crash cymbal', hh:'Hi-hat', ride:'Ride cymbal', tom1:'Tom 1', tom2:'Tom 2', snare:'Snare drum', floor:'Floor tom', kick:'Bass drum (kick)', hhp:'Hi-hat foot'};
+function dStaffSVG(k, col){
+  const W = 260, top = 40, sp = 14, cx = 150, y = p => top + (4 - p) * sp / 2 + 0;
+  let s = `<svg viewBox="0 0 ${W} 160" class="dstaff" style="width:100%;max-width:320px" role="img" aria-label="Drum staff">`;
+  for (let i = 0; i < 5; i++) s += `<line x1="20" x2="${W - 16}" y1="${top + i * sp}" y2="${top + i * sp}" stroke="#333" stroke-width="1.3"/>`;
+  s += `<rect x="30" y="${top + sp}" width="5" height="${sp * 2}" fill="#222"/><rect x="40" y="${top + sp}" width="5" height="${sp * 2}" fill="#222"/>`;
+  const p = DPOS[k], ny = y(p), cym = ['crash','hh','ride','hhp'].includes(k), down = ['kick','hhp'].includes(k), c = col || '#111';
+  if (p >= 6) s += `<line x1="${cx - 16}" x2="${cx + 16}" y1="${y(6)}" y2="${y(6)}" stroke="#333" stroke-width="1.3"/>`;
+  if (p <= -6) s += `<line x1="${cx - 16}" x2="${cx + 16}" y1="${y(-6)}" y2="${y(-6)}" stroke="#333" stroke-width="1.3"/>`;
+  if (cym) s += `<path d="M${cx - 7} ${ny - 6} L${cx + 7} ${ny + 6} M${cx - 7} ${ny + 6} L${cx + 7} ${ny - 6}" stroke="${c}" stroke-width="2.6"/>`;
+  else s += `<ellipse cx="${cx}" cy="${ny}" rx="8.5" ry="6" fill="${c}" transform="rotate(-20 ${cx} ${ny})"/>`;
+  s += down ? `<line x1="${cx - 7.5}" x2="${cx - 7.5}" y1="${ny}" y2="${ny + 40}" stroke="${c}" stroke-width="1.8"/>` : `<line x1="${cx + 7.5}" x2="${cx + 7.5}" y1="${ny}" y2="${ny - 40}" stroke="${c}" stroke-width="1.8"/>`;
+  return s + '</svg>';
+}
+
+// ---------------------------------------------------------------- levels
+const DWORLDS = [
+  {k:'dkit', ic:'🥁', n:'The Kit', mod:1, secs:[['d1','🥁 Know the Kit','Score 80% to unlock the next level'], ['d1e','👂 Hear the Kit','Use headphones if you can']]},
+  {k:'dpulse', ic:'⏱️', n:'The Pulse', mod:2, secs:[['d2','⏱️ Counting, Grooves and Fills','Score 80% to unlock the next level'], ['d2e','👂 Groove Ear','Use headphones if you can']]},
+  {k:'dcoord', ic:'🧩', n:'Coordination', mod:3, secs:[['d3','🧩 Sixteenths, Accents and Independence','Score 80% to unlock the next level']]},
+  {k:'dfills', ic:'🌀', n:'Fills & Form', mod:4, secs:[['d4','🌀 Fills, Rudiments and Song Form','Score 80% to unlock the next level']]},
+  {k:'dchurch', ic:'⛪', n:'Church Drums', mod:5, secs:[['d5','⛪ Worship and Gospel Drumming','Score 80% to unlock the next level']]},
+  {k:'djazz', ic:'🎷', n:'Jazz Drums', mod:6, secs:[['d6','🎷 Swing, Comping and Brushes','Score 80% to unlock the next level'], ['d6e','👂 Swing Ear','Use headphones if you can']]},
+  {k:'dstyle', ic:'🌍', n:'World Grooves', mod:7, secs:[['d7','🌍 Highlife, Afrobeat, Funk and Reggae','Score 80% to unlock the next level'], ['d7e','👂 Name That Groove','Use headphones if you can']]},
+  {k:'dperf', ic:'🎭', n:'Perform', mod:8, secs:[['d8','🎭 The Performer','Score 80% to unlock the next level']]},
+];
+const DSEC_W = {}; DWORLDS.forEach(w => w.secs.forEach(([s]) => DSEC_W[s] = w.k));
+const DSEC_LABEL = {d1:'The Kit', d1e:'Kit Ear', d2:'The Pulse', d2e:'Groove Ear', d3:'Coordination', d4:'Fills & Form', d5:'Church Drums', d6:'Jazz Drums', d6e:'Swing Ear', d7:'World Grooves', d7e:'Groove Ear', d8:'Drum Perform'};
+CLEVELS.push(
+  {id:'dk1', n:1, sec:'d1', kind:'dname', name:'Name the Drum', desc:'Kick, snare, toms', set:['kick','snare','tom1','tom2','floor']},
+  {id:'dk2', n:2, sec:'d1', kind:'dname', name:'Name the Cymbal', desc:'All eight parts', set:['kick','snare','tom1','tom2','floor','hh','crash','ride']},
+  {id:'dk3', n:3, sec:'d1', kind:'dstaff', name:'Read the Staff', desc:'Snare, kick, hi-hat', set:['snare','kick','hh','ride']},
+  {id:'dk4', n:4, sec:'d1', kind:'dstaff', name:'The Whole Staff', desc:'Every line and space', set:Object.keys(DPOS)},
+  {id:'dk5', n:5, sec:'d1', kind:'dstick', name:'Sticking', desc:'Singles, doubles, paradiddles'},
+  {id:'dk6', n:6, sec:'d1', kind:'dbank', name:'Grip & Strokes', desc:'Rebound and the four strokes', bank:'grip'},
+  {id:'dk7', n:7, sec:'d1', kind:'dbank', name:'Set-Up & Safety', desc:'Throne first, earplugs always', bank:'setup'},
+  {id:'dke1', n:1, sec:'d1e', kind:'dear', name:'Hear the Drum', desc:'Kick, snare or hi-hat?', set:['kick','snare','hh']},
+  {id:'dke2', n:2, sec:'d1e', kind:'dear', name:'Hear the Whole Kit', desc:'Toms and cymbals too', set:['kick','snare','hh','floor','tom1','crash','ride']},
+  {id:'dp1', n:1, sec:'d2', kind:'dbank', name:'Note Values', desc:'Beats and rests', bank:'val'},
+  {id:'dp2', n:2, sec:'d2', kind:'dwhich', name:'Find the Count', desc:'Eighth-note grid', steps:8},
+  {id:'dp3', n:3, sec:'d2', kind:'dkick', name:'Read the Kick', desc:'Four kick variations'},
+  {id:'dp4', n:4, sec:'d2', kind:'dbank', name:'Hi-Hat & Fills', desc:'+ and o; land on 1', bank:'fill1'},
+  {id:'dp5', n:5, sec:'d2', kind:'dlock', name:'Lock With the Bass', desc:'Where do kick and bass meet?'},
+  {id:'dpe1', n:1, sec:'d2e', kind:'dhear', name:'Hear the Kick', desc:'Listen: which kick pattern?'},
+  {id:'dc1', n:1, sec:'d3', kind:'dbank', name:'Accents & Ghosts', desc:'Height decides volume', bank:'dyn'},
+  {id:'dc2', n:2, sec:'d3', kind:'dwhich', name:'Sixteenth Counts', desc:'1 e & a', steps:16},
+  {id:'dc3', n:3, sec:'d3', kind:'dkick16', name:'Read the Sixteenth Kick', desc:'Kick in a 16th groove'},
+  {id:'dc4', n:4, sec:'d3', kind:'dghost', name:'Find the Ghosts', desc:'Quiet snare notes'},
+  {id:'dc5', n:5, sec:'d3', kind:'dbank', name:'Independence', desc:'Ladder, heel up, moving the time', bank:'coord'},
+  {id:'df1', n:1, sec:'d4', kind:'dbank', name:'Fill Sizes', desc:'1 beat, 2 beats, 1 bar', bank:'fills'},
+  {id:'df2', n:2, sec:'d4', kind:'dstick2', name:'More Rudiments', desc:'Flam, drag, 5-stroke roll'},
+  {id:'df3', n:3, sec:'d4', kind:'dform', name:'Count the Form', desc:'Which bar gets the fill?'},
+  {id:'df4', n:4, sec:'d4', kind:'dbank', name:'Read the Chart', desc:'Slashes, repeats, hits', bank:'chart'},
+  {id:'dw1', n:1, sec:'d5', kind:'dbank', name:'Worship Drumming', desc:'Cross-stick and volume', bank:'worship'},
+  {id:'dw2', n:2, sec:'d5', kind:'dbank', name:'Build the Song', desc:'The dynamics map', bank:'build'},
+  {id:'dw3', n:3, sec:'d5', kind:'dwhich', name:'12/8 Feel', desc:'Count the triplets', steps:12},
+  {id:'dw4', n:4, sec:'d5', kind:'dbank', name:'Follow the Leader', desc:'Cues, hits and stops', bank:'cue'},
+  {id:'dj1', n:1, sec:'d6', kind:'dbank', name:'Swing', desc:'The ride pattern', bank:'swing'},
+  {id:'dj2', n:2, sec:'d6', kind:'dbank', name:'Jazz Words', desc:'Comping, feathering, fours', bank:'jazz'},
+  {id:'dj3', n:3, sec:'d6', kind:'dfours', name:'Trading Fours', desc:'Who plays in bar…?'},
+  {id:'dje1', n:1, sec:'d6e', kind:'dswing', name:'Swing or Straight?', desc:'Listen to the hi-hat'},
+  {id:'ds1', n:1, sec:'d7', kind:'dstyle', name:'Name the Style', desc:'From the groove grid'},
+  {id:'ds2', n:2, sec:'d7', kind:'dbellq', name:'The Highlife Bell', desc:'Where does the bell play?'},
+  {id:'ds3', n:3, sec:'d7', kind:'dbank', name:'Solos & Writing', desc:'Motifs and drum parts', bank:'solo'},
+  {id:'dse1', n:1, sec:'d7e', kind:'dstyleear', name:'Hear the Style', desc:'Rock, praise, highlife, reggae…'},
+  {id:'dq1', n:1, sec:'d8', kind:'dbank', name:'Dynamics', desc:'pp to ff', bank:'dyn2'},
+  {id:'dq2', n:2, sec:'d8', kind:'dtune', name:'Tuning', desc:'The star pattern'},
+  {id:'dq3', n:3, sec:'d8', kind:'dbank', name:'The Band', desc:'Count-ins, endings, volume', bank:'band'},
+  {id:'dq4', n:4, sec:'d8', kind:'dbank', name:'Kit Care', desc:'Heads, cymbals, ears', bank:'care'},
+);
+
+const DBANKS = {
+  grip: [['What is the fulcrum?', 'The balance point between thumb and finger', ['The tip of the stick','The butt end','The middle of the drum'], 'About one-third up the stick, between the thumb and the first finger.'],
+    ['What is rebound?', 'The stick bouncing back up from the head', ['Squeezing the stick','Hitting twice','A loud crash'], 'Let the drum do half the work: the head throws the stick back up.'],
+    ['A full stroke starts ___ and ends ___.', 'High, high', ['High, low','Low, low','Low, high'], 'Full stroke: high to high — loud notes in a row.'],
+    ['A down stroke starts ___ and ends ___.', 'High, low', ['High, high','Low, low','Low, high'], 'Down stroke: an accent, then stop low ready for quiet notes.'],
+    ['A tap starts ___ and ends ___.', 'Low, low', ['High, high','High, low','Low, high'], 'Tap: low to low — quiet notes.'],
+    ['What mainly decides how loud a drum note is?', 'How high the stick starts', ['How hard you squeeze','Which hand you use','The colour of the drum'], 'Height decides volume: 30 cm loud, 2 cm soft.'],
+    ['In matched grip, the two hands…', 'Hold the sticks the same way', ['Hold them differently','Use only fingers','Hold the stick at the tip'], 'Matched grip: both hands the same, palms angled down.']],
+  setup: [['What do you set first?', 'The throne', ['The crash','The ride','The toms'], 'Every other height depends on the throne.'],
+    ['How should your thighs be?', 'Level or sloping slightly down', ['Pointing steeply up','Touching your chest','Stretched straight'], 'Knees at about 90–110 degrees, feet flat on the pedals.'],
+    ['Where does the snare go?', 'Between the knees, about belt height', ['Above your head','Behind the throne','On the floor'], 'Close and comfortable for both hands.'],
+    ['Which foot plays the kick pedal (right-handed set-up)?', 'Right foot', ['Left foot','Both feet','Neither'], 'The left foot plays the hi-hat pedal.'],
+    ['When should you wear earplugs on an acoustic kit?', 'Every time you play', ['Only at concerts','Only if it hurts','Never'], 'Hearing damage is permanent and builds up without pain.'],
+    ['A cymbal is out of reach. What do you do?', 'Move the cymbal', ['Stretch further','Stand up','Play it with your foot'], 'Fit the kit to your body, never the body to the kit.']],
+  val: [['In 4/4, how many beats is a half note?', '2', ['1','4','½'], 'Whole 4 · half 2 · quarter 1 · eighth ½.'],
+    ['How many eighth notes fit in one beat?', '2', ['1','4','3'], 'Counted “1 &”.'],
+    ['How many sixteenth notes fit in one beat?', '4', ['2','8','3'], 'Counted “1 e & a”.'],
+    ['How many beats does a whole rest last in 4/4?', '4', ['1','2','3'], 'A whole bar of silence.'],
+    ['How many beats does a dotted half note last?', '3', ['2','4','1½'], 'A dot adds half the value: 2 + 1.'],
+    ['What do you do during a rest?', 'Keep counting, stay silent', ['Stop counting','Play quietly','Play the crash'], 'Rests are part of the rhythm.']],
+  fill1: [['What does + above a hi-hat note mean?', 'Closed', ['Open','Accent','Crash'], '+ = closed; o = open.'],
+    ['What does o above a hi-hat note mean?', 'Open', ['Closed','Ghost note','Rest'], 'Lift the toes of the left foot.'],
+    ['How do you open the hi-hat?', 'Lift the toes of the left foot', ['Press harder with the left foot','Hit it harder','Use the right foot'], 'Close it again on the next note.'],
+    ['Where must every fill land?', 'On beat 1 of the next bar', ['On beat 3','Anywhere','On the last beat'], 'Usually with crash and kick together.'],
+    ['A two-beat fill starts on which beat?', '3', ['1','2','4'], 'It fills beats 3 and 4.'],
+    ['Where does a fill usually go?', 'At the end of a phrase', ['In every bar','At the start of the verse','In the middle of the chorus'], 'Bar 4 or bar 8.']],
+  dyn: [['What does > mean?', 'Accent: a louder note', ['Ghost note','Open hi-hat','Repeat'], 'Play it from a higher stick height.'],
+    ['A note in brackets ( ) is a…', 'Ghost note', ['Accent','Crash','Rest'], 'Very quiet, felt more than heard.'],
+    ['How do you play an accent?', 'Start the stick higher', ['Squeeze harder','Use the other hand','Play it twice'], 'Height, not force.'],
+    ['About how high does a ghost note start?', 'About 2 cm', ['About 30 cm','About 1 metre','Touching the head'], 'A tiny tap.'],
+    ['Which stroke prepares an accent?', 'Up stroke', ['Down stroke','Tap','Full stroke'], 'Start low, lift high.'],
+    ['Which stroke follows an accent with quiet notes?', 'Down stroke', ['Up stroke','Full stroke','Rimshot'], 'Start high, stop low.']],
+  coord: [['In the independence ladder, what stays the same?', 'The hands', ['The kick','Everything changes','The tempo only'], 'Hands keep the pattern; the kick climbs the ladder.'],
+    ['A pattern falls apart. What do you do?', 'Slow down and remove a limb, then add it back', ['Play faster','Stop the hands','Give up'], 'One new thing at a time.'],
+    ['Heel down is best for…', 'Quiet music and control', ['Maximum power','Fast doubles only','Jazz only'], 'Heel up gives more power.'],
+    ['Two-handed sixteenths on the hi-hat are played…', 'R L R L', ['R R R R','L L L L','R R L L'], 'The right hand moves to the snare on 2 and 4.'],
+    ['For a big chorus, where might you move the time?', 'To the ride', ['To the cross-stick','To the throne','Nowhere'], 'Ride, floor tom or open hi-hat lift the energy.'],
+    ['One-handed sixteenths are used for…', 'Medium tempos', ['Very fast tempos','Brush ballads','Only fills'], 'Up to about 100 bpm.']],
+  fills: [['Verse 1 → verse 2 (a small change). Which fill?', '1 beat', ['2 beats','1 bar','No fill ever'], 'A comma: a short fill on beat 4.'],
+    ['Verse → chorus. Which fill?', '2 beats', ['1 beat','1 bar','4 bars'], 'A full stop: beats 3 and 4.'],
+    ['Bridge → final chorus (a big change). Which fill?', '1 bar', ['1 beat','2 beats','No fill'], 'A new paragraph: the whole last bar.'],
+    ['A 1-beat fill starts on…', 'Beat 4', ['Beat 1','Beat 2','Beat 3'], 'And lands on the next beat 1.'],
+    ['Which direction is the classic fill around the kit?', 'High to low', ['Low to high','Left to right only','Cymbals only'], 'Snare → toms → floor tom.'],
+    ['What usually happens on beat 1 after a fill?', 'Crash and kick together', ['Silence','A ghost note','Open hi-hat'], 'It announces the new section.']],
+  chart: [['On a chart, / / / / means…', 'Play time (your groove)', ['Rest','Play four crashes','Stop'], 'One slash per beat.'],
+    ['A repeat sign (%) means…', 'Play the same as the bar before', ['Play twice as fast','End here','Fill'], 'Keep the groove going.'],
+    ['Accented notes with rests on a chart are…', 'Band hits', ['Ghost notes','Rests only','A solo'], 'Play them together with the band.'],
+    ['How long are most song sections?', '4 or 8 bars', ['3 or 5 bars','1 bar','20 bars'], 'Count bars to find the fill bar.'],
+    ['How do you count bars?', '1-2-3-4, 2-2-3-4, 3-2-3-4…', ['1, 2, 3, 4 only','Silently guess','By the clock'], 'The first number is the bar.'],
+    ['In an 8-bar verse, the fill goes in…', 'Bar 8', ['Bar 1','Bar 4','Every bar'], 'The last bar of the section.']],
+  worship: [['How is the cross-stick played?', 'Stick across the snare, the butt end clicks the rim', ['Hit the rim and head together','Play on the floor tom','Use brushes'], 'A soft, wooden click.'],
+    ['Where is the cross-stick most used?', 'In quiet verses', ['In the final chorus','In drum solos','Never'], 'It keeps the backbeat clear but quiet.'],
+    ['The singer cannot be heard. What do you change?', 'Play softer: lower heights, fewer crashes', ['Play louder','Play faster','Add more fills'], 'Serve the song and the singers.'],
+    ['Who is the focus in a worship band?', 'The singing congregation', ['The drummer','The guitarist','The sound engineer'], 'The drums support the singing.'],
+    ['What does a cymbal swell need?', 'Soft mallets and a growing roll', ['A single loud hit','Brushes only','The hi-hat foot'], 'It rises to a peak on beat 1.'],
+    ['In the praise groove, the kick plays on…', '1, the “&” of 2 and 3', ['1 and 3 only','Every eighth','2 and 4'], 'Matching the bass guitar.']],
+  build: [['Quiet first verse: what texture?', 'Cross-stick and soft kick', ['Crash on every beat','Open hi-hat','Floor-tom build'], 'Leave space for the singers.'],
+    ['Pre-chorus building energy: what texture?', 'Tom or floor-tom build', ['Nothing','Brush sweep','One crash'], 'Build into the chorus.'],
+    ['Final chorus: what texture?', 'Crash on 1, full kit', ['Cross-stick','Tacet','Mallets'], 'Maximum energy — kept for the end.'],
+    ['Why keep the first chorus smaller?', 'So the song can still build', ['To save energy for tomorrow','The rules say so','To confuse the band'], 'Keep something in reserve.'],
+    ['Intro with a quiet prayer: what texture?', 'Cymbal swells with mallets', ['Fast fills','Rimshots','Ride bell'], 'A rising shimmer.'],
+    ['How many elements do you add at each section?', 'One at a time', ['All at once','None','Five'], 'A clear, steady build.']],
+  cue: [['The leader’s hand circles. What does it mean?', 'Repeat the section', ['Stop','Quieter','Key change'], 'Keep the groove; small fill into the repeat.'],
+    ['Palm down. What do the drums do?', 'Play quieter', ['Play louder','Stop','Speed up'], 'Cross-stick, no crash.'],
+    ['Fist or a cutting hand. What do the drums do?', 'Stop together', ['Fill','Repeat','Crash and keep going'], 'Hold the silence.'],
+    ['Where should your eyes be in the last bar of a section?', 'On the leader', ['On your sticks','On the floor','On the crash'], 'Changes happen at section ends.'],
+    ['Who leads the band into each change?', 'The drummer, with a clear fill', ['The audience','Nobody','The sound engineer'], 'The band follows the drums.'],
+    ['12/8 has how many beats per bar?', '4', ['12','3','8'], 'Four beats, each divided in three.']],
+  swing: [['In swing, each beat is divided into…', 'Three (a triplet)', ['Two','Four','Six'], 'Swung eighths: first and third parts.'],
+    ['Swung eighth notes are played…', 'Long–short', ['Short–long','Even','Very short'], 'Long–short, like a triplet with the middle left out.'],
+    ['Where is the jazz ride pattern played?', 'On the ride cymbal', ['On the snare','On the kick','On the floor tom'], '“Ding, ding-ga ding”.'],
+    ['When does the hi-hat foot close in swing?', 'On 2 and 4', ['On 1 and 3','On every beat','Never'], 'The backbeats.'],
+    ['How do drummers say the ride pattern?', '“Ding, ding-ga ding”', ['“Boom, chick”','“Tick, tick”','“Shhh”'], 'Say it as you play it.'],
+    ['Swing grows from which feel in Module 5?', '12/8 triplets', ['Rock eighths','Funk sixteenths','Reggae one-drop'], 'Leave out the middle triplet.']],
+  jazz: [['“Comping” means…', 'Accompanying the soloist with short notes', ['Playing a long solo','Tuning the drums','Counting in'], 'Snare and kick answer the soloist.'],
+    ['“Feathering” the kick means…', 'Playing it very softly on every beat', ['Playing it very loudly','Never playing it','Using brushes'], 'Supports the walking bass.'],
+    ['The “head” of a jazz tune is…', 'The melody', ['The drum solo','The ending','The count-in'], 'Head – solos – head.'],
+    ['“Trading fours” means…', 'Taking turns to solo for four bars', ['Playing four drums','Four count-ins','Four crashes'], 'Keep the form while you solo.'],
+    ['Brushes: what does the left brush usually do?', 'Sweeps in circles', ['Hits the crash','Plays the kick','Taps the rim'], 'A soft “shhh” that keeps time.'],
+    ['What must be automatic before you comp?', 'The ride and hi-hat foot', ['Your solo','The crash','Tuning'], 'Time first, conversation second.']],
+  solo: [['A short idea used to build a solo is a…', 'Motif', ['Fill','Rudiment','Chart'], 'Say it, repeat it, change it.'],
+    ['How should a solo end?', 'Clearly, on beat 1', ['Anywhere','By slowing down','With a long silence'], 'So the band knows to come in.'],
+    ['What makes notes in a solo count?', 'Rests and space', ['More notes','Faster notes','Louder crashes'], 'Silence makes the notes stand out.'],
+    ['When writing a drum part, where do fills go?', 'At the ends of sections', ['In every bar','Only at the start','Nowhere'], 'Fills mark the changes.'],
+    ['Which instrument should your kick lock with?', 'The bass guitar', ['The singer','The crash','The keyboard right hand'], 'The rhythm-section partnership.'],
+    ['Your part sounds cluttered. What do you do?', 'Remove the last thing you added', ['Add more fills','Play louder','Speed up'], 'A part must serve the song.']],
+  dyn2: [['Which is the softest?', 'pp', ['p','mp','mf'], 'pp = very soft.'],
+    ['Which is the loudest?', 'ff', ['f','mf','mp'], 'ff = very loud.'],
+    ['mf means…', 'Medium loud', ['Medium soft','Very loud','Very soft'], 'mezzo forte.'],
+    ['p means…', 'Soft', ['Loud','Medium','Pause'], 'piano = soft.'],
+    ['When the volume changes, what happens to the kit balance?', 'Every limb changes together', ['Only the kick changes','Only the cymbals change','Nothing'], 'Balance before volume.'],
+    ['How do you play at pp?', 'Very low stick heights', ['Squeeze the sticks','Use the crash','Hit harder'], 'About 3 cm.']],
+  band: [['Who does the drummer listen to first?', 'The bass', ['The audience','Themselves','The crash'], 'Then the leader, then everyone else.'],
+    ['How should you count in?', '“1 … 2 … 1, 2, 3, 4” at the song’s tempo', ['As fast as possible','Silently','With the crash'], 'Hear the tempo first.'],
+    ['You make a mistake on stage. What do you do?', 'Keep the time and find beat 1', ['Stop','Start again','Play louder'], 'The band depends on you.'],
+    ['How do you end a song cleanly?', 'Watch the leader and stop the cymbals with your hand', ['Let the cymbals ring forever','Keep playing','Stop early'], 'Agree endings in rehearsal.'],
+    ['If you cannot hear the singer…', 'You are too loud', ['The singer is too quiet','Turn up the singer only','Nothing is wrong'], 'Play softer.'],
+    ['What is a “ritard”?', 'Slowing down', ['Speeding up','A loud crash','A drum key'], 'Often at the end of a song.']],
+  care: [['When should you replace a drumhead?', 'When dented or dull', ['Every day','Never','When it is clean'], 'Or when it will not stay in tune.'],
+    ['What protects cymbals on their stands?', 'Felts and sleeves', ['Tape','Nothing','Glue'], 'Never metal on metal.'],
+    ['How should you carry drums?', 'By the shell, in cases or covers', ['By the tension rods','Dragging them','By the pedal'], 'Protect the shells and edges.'],
+    ['Chipped or split sticks should be…', 'Replaced', ['Used until they break','Taped forever','Painted'], 'They damage heads and hands.'],
+    ['What protects your hearing?', 'Musician’s earplugs', ['Playing faster','Bigger sticks','Cotton in the ears'], 'Earplugs are part of the kit.'],
+    ['Before playing, you should…', 'Warm up for 5 minutes', ['Play as loud as possible','Skip warm-ups','Eat a big meal'], 'Look after your wrists and arms.']],
+};
+
+const DGRV = {
+  rock: {n:'Rock / pop', bpm:100, steps:8, rows:[['Hi-hat','hh','xxxxxxxx'],['Snare','snare','..x...x.'],['Kick','kick','x...x...']]},
+  praise: {n:'Praise groove', bpm:126, steps:8, rows:[['Hi-hat','hh','xxxxxxxx'],['Snare','snare','..x...x.'],['Kick','kick','x..xx...']]},
+  highlife: {n:'Highlife', bpm:120, steps:8, rows:[['Bell','bell','x.x.xx.x'],['Cross-stick','xstick','..x...x.'],['Kick','kick','x...xx..']]},
+  afrobeat: {n:'Afrobeat', bpm:104, steps:16, rows:[['Hi-hat','hh','xxxxxx.xxxx.xxox'],['Snare','snare','....x.g....gx...'],['Kick','kick','x......x..x.....']]},
+  funk: {n:'Funk', bpm:96, steps:16, rows:[['Hi-hat','hh','xxxxxx.xxx.xxxx.'],['Snare','snare','....x.g...g.x..g'],['Kick','kick','x.....x.x.......']]},
+  reggae: {n:'Reggae one-drop', bpm:76, steps:8, rows:[['Hi-hat','hh','xxxxxxxx'],['Cross-stick','xstick','....x...'],['Kick','kick','....x...']]},
+};
+const DKICKS = {A:'x...x...', B:'x...xx..', C:'xx..x...', D:'x..xx...'};
+const kickCounts = p => [...p].map((c, i) => c !== '.' ? (i % 2 ? `& of ${(i + 1) / 2}` : String(i / 2 + 1)) : null).filter(Boolean).join(', ');
+const gridColor = k => ({hh:GC.blue, snare:GC.good, kick:GC.root, bell:'#0F7B7B', xstick:GC.good, ride:GC.blue})[k] || GC.ink;
+function dGrooveGrid(g, hiRows){ return bGrid(g.rows.map(([n, k, p]) => [n, p, gridColor(k)]), {counts: g.steps === 16 ? C16 : C8, hi: hiRows}); }
+function dPlayGroove(g, bars = 2){ dPlay(g.rows.map(([, k, p]) => ({k, pat: p})), g.steps, g.bpm, bars); }
+
+function dMakeQ(lv){
+  const K = lv.kind, sv = () => solved();
+  if (K === 'dname') {
+    const k = pick1(lv.set), nm = DKIT[k][4];
+    return {key: k, prompt: 'Which part of the kit is glowing?', get html(){ return gWrap(dKitSVG(k, sv() ? true : null)); },
+      opts: gOpts(nm, lv.set.map(x => DKIT[x][4])), ans: nm, after: () => dHit(k),
+      explain: {kick:'The kick (bass drum): the biggest drum, played with the right foot.', snare:'The snare: wires underneath give the “crack” of the backbeat.', tom1:'Tom 1: the highest tom, for fills.', tom2:'Tom 2: a little lower than tom 1.', floor:'The floor tom: the lowest tom, on legs.', hh:'The hi-hat: two cymbals, opened and closed by the left foot.', crash:'The crash: for accents and new sections.', ride:'The ride: the large cymbal for a steady pattern.'}[k]};
+  }
+  if (K === 'dstaff') {
+    const k = pick1(lv.set), nm = DNAME[k];
+    const where = {crash:'a ledger line above the staff', hh:'the space above the top line', ride:'the top line', tom1:'the top space', tom2:'the fourth line', snare:'the third space', floor:'the second space', kick:'the first space (stem down)', hhp:'below the staff (stem down)'}[k];
+    return {key: k, prompt: 'Which drum or cymbal is written here?', get html(){ return gWrap(dStaffSVG(k, sv() ? GC.good : null)); },
+      opts: gOpts(nm, lv.set.map(x => DNAME[x])), ans: nm, after: () => dHit(k === 'hhp' ? 'hhp' : k),
+      explain: `${nm}: written on ${where}. ${['crash','hh','ride','hhp'].includes(k) ? 'Cymbals use × note-heads.' : 'Drums use round note-heads.'}`};
+  }
+  if (K === 'dstick' || K === 'dstick2') {
+    const R = K === 'dstick' ? [['Single stroke roll','R L R L R L R L'],['Double stroke roll','R R L L R R L L'],['Single paradiddle','R L R R L R L L']]
+      : [['Flam','lR rL lR rL'],['Drag','llR rrL llR rrL'],['Five-stroke roll','R R L L R'],['Single fours','R L R L R']];
+    const [n, s] = pick1(R);
+    if (Math.random() < 0.5) return {key: 'n' + n, prompt: `What is the sticking of the <b>${n.toLowerCase()}</b>?`, opts: gOpts(s, R.map(x => x[1]).concat(['R L L R L R R L'])), ans: s, wide: true,
+      explain: `${n}: ${s}. ${K === 'dstick2' ? 'Lower-case letters are quiet grace notes.' : 'R = right hand, L = left hand.'}`};
+    return {key: 's' + n, prompt: `Which rudiment is <b>${s}</b>?`, opts: R.map(x => x[0]), ans: n, wide: true, explain: `${s} is the ${n.toLowerCase()}.`};
+  }
+  if (K === 'dear') {
+    const k = pick1(lv.set), nm = DKIT[k][4], play = () => { dHit(k); dHit(k, 0.7); };
+    return {key: k, play, prompt: 'Listen. Which part of the kit is it?', get html(){ return sv() ? gWrap(dKitSVG(k, true)) : ''; }, opts: lv.set.map(x => DKIT[x][4]), ans: nm,
+      explain: {kick:'A low boom: the kick.', snare:'A sharp crack with a buzz: the snare.', hh:'A short tick: the closed hi-hat.', floor:'A low, round tone: the floor tom.', tom1:'A higher, round tone: tom 1.', crash:'A big splash that rings: the crash.', ride:'A ringing “ping” with a wash: the ride.'}[k]};
+  }
+  if (K === 'dwhich') {
+    const n = lv.steps, counts = n === 16 ? C16 : n === 12 ? C12 : C8, k = Math.floor(Math.random() * n), pat = [...Array(n)].map((_, i) => i === k ? 'o' : (Math.random() < 0.3 ? 'x' : '.')).join('');
+    const name = i => n === 12 ? (['beat ', '“trip” of ', '“let” of '][i % 3] + (Math.floor(i / 3) + 1)) : cntName(i, n);
+    const ans = name(k), pool = [...Array(n)].map((_, i) => name(i));
+    return {key: n + '-' + k, prompt: 'Which count is the <b>gold</b> note on?', get html(){ return gWrap(bGrid([['Snare', pat, GC.good]], {counts, hi: sv() ? [k] : []})); },
+      opts: gOpts(ans, pool), ans, wide: true, explain: `Count along: ${counts.join(' ')}. Step ${k + 1} is ${ans}.`, after: () => dPlay([{k:'snare', pat: pat.replace('o', 'x')}], n, n === 12 ? 60 : 80, 1)};
+  }
+  if (K === 'dkick' || K === 'dhear') {
+    const L = Object.keys(DKICKS), v = pick1(L), p = DKICKS[v];
+    const rows = [['Hi-hat', 'xxxxxxxx', GC.blue], ['Snare', '..x...x.', GC.good], ['Kick', K === 'dhear' && !sv() ? '........' : p, GC.root]];
+    const ans = kickCounts(p), play = () => dPlay([{k:'hh', pat:'xxxxxxxx'}, {k:'snare', pat:'..x...x.'}, {k:'kick', pat:p}], 8, 90, 2);
+    return {key: v, play: K === 'dhear' ? play : null, prompt: K === 'dhear' ? 'Listen to the groove. Where does the <b>kick</b> play?' : 'On which counts does the <b>kick</b> play?',
+      get html(){ return gWrap(bGrid(rows, {})); }, opts: L.map(x => kickCounts(DKICKS[x])), ans, wide: true, after: K === 'dhear' ? null : play,
+      explain: `Kick pattern ${v}: ${ans}. The hands stay the same: hi-hat eighths, snare on 2 and 4.`};
+  }
+  if (K === 'dlock') {
+    const KP = ['x...x...', 'x..x..x.', 'x..xx...', 'x...x.x.', 'xx..x...'], BP = ['x.xxx.xx', 'x..xx.xx', 'xx.xx.xx', 'x..x..x.', 'x...x.x.', 'x..xxx.x'];
+    let kp, bp, meet; do { kp = pick1(KP); bp = pick1(BP); meet = [...kp].map((c, i) => c === 'x' && bp[i] === 'x' ? i : -1).filter(i => i >= 0); } while (meet.length < 2);
+    const lab = a => a.map(i => i % 2 ? `& of ${(i + 1) / 2}` : String(i / 2 + 1)).join(', ');
+    const ans = lab(meet), kOnly = [...kp].map((c, i) => c === 'x' ? i : -1).filter(i => i >= 0), bOnly = [...bp].map((c, i) => c === 'x' ? i : -1).filter(i => i >= 0);
+    const pool = [lab(kOnly), lab(bOnly), lab([0, 4]), lab([0, 2, 4, 6]), lab([2, 6])].filter(x => x !== ans);
+    return {key: kp + bp, prompt: 'On which counts do the <b>kick</b> and the <b>bass</b> play together?', get html(){ return gWrap(bGrid([['Kick', kp, GC.root], ['Snare', '..x...x.', GC.good], ['Bass', bp, '#C9A84C']], {hi: sv() ? meet : []})); },
+      opts: gOpts(ans, [...new Set(pool)]), ans, wide: true, explain: `Kick: ${lab(kOnly)}. Bass: ${lab(bOnly)}. They meet on ${ans} — play those notes strongest.`};
+  }
+  if (K === 'dkick16') {
+    const P = ['x.....x.x.......', 'x..x....x.......', 'x.x...x.........', 'x......x..x.....', 'x.....x...x.....', 'x..x..x...x.....'];
+    const p = pick1(P), lab = q => [...q].map((c, i) => c !== '.' ? cntName(i, 16).replace('beat ', '') : null).filter(Boolean).join(', ');
+    const ans = lab(p);
+    return {key: p, prompt: 'On which counts does the <b>kick</b> play?', get html(){ return gWrap(bGrid([['Hi-hat', 'xxxxxxxxxxxxxxxx', GC.blue], ['Snare', '....x.......x...', GC.good], ['Kick', p, GC.root]], {counts: C16})); },
+      opts: gOpts(ans, P.map(lab)), ans, wide: true, explain: `Count “1 e & a 2 e & a…”: the kick plays on ${ans}.`,
+      after: () => dPlay([{k:'hh', pat:'xxxxxxxxxxxxxxxx', vol:0.7}, {k:'snare', pat:'....x.......x...'}, {k:'kick', pat:p}], 16, 80, 1)};
+  }
+  if (K === 'dghost') {
+    const P = ['......x...x....x', '.......x.x.....x', '..x...x.......x.', '......x.x.....x.', '.......x...x...x'];
+    const p = pick1(P), lab = q => [...q].map((c, i) => c !== '.' ? cntName(i, 16).replace('beat ', '') : null).filter(Boolean).join(', '), ans = lab(p);
+    return {key: p, prompt: 'Find the <b>ghost notes</b> (grey). On which counts are they?', get html(){ return gWrap(bGrid([['Snare', '....x.......x...', GC.good], ['Ghost', p, '#8A8FA3'], ['Kick', 'x.x...x.........', GC.root]], {counts: C16})); },
+      opts: gOpts(ans, P.map(lab)), ans, wide: true, explain: `The ghost notes are on ${ans}: very quiet taps from about 2 cm, between the loud backbeats on 2 and 4.`,
+      after: () => dPlay([{k:'snare', pat:'....x.......x...'}, {k:'ghost', pat:p}, {k:'kick', pat:'x.x...x.........'}, {k:'hh', pat:'x.x.x.x.x.x.x.x.', vol:0.6}], 16, 80, 1)};
+  }
+  if (K === 'dform') {
+    const len = pick1([4, 8, 8, 12, 16]), sec = pick1(['verse', 'chorus', 'bridge']);
+    if (Math.random() < 0.5) return {key: 'f' + len, prompt: `The ${sec} is <b>${len} bars</b> long. In which bar does the fill go?`, opts: gOpts('Bar ' + len, ['Bar 1', 'Bar ' + (len - 1), 'Bar ' + len / 2, 'Bar ' + (len + 1)]), ans: 'Bar ' + len,
+      explain: `The fill goes in the last bar of the section: bar ${len}. Then crash and kick on bar 1 of the next section.`};
+    const now = 1 + Math.floor(Math.random() * (len - 1)), left = len - now;
+    return {key: 'l' + len + now, prompt: `You are in bar <b>${now}</b> of ${len === 8 ? 'an' : 'a'} <b>${len}-bar</b> ${sec}. How many more bars until the fill bar?`, opts: gOpts(String(left), [left - 1, left + 1, left + 2, len].filter(x => x >= 0).map(String)), ans: String(left),
+      explain: `Bar ${now} now; the fill is in bar ${len}: ${left} more bar${left === 1 ? '' : 's'}. Count “${now}-2-3-4, ${now + 1}-2-3-4…”.`};
+  }
+  if (K === 'dfours') {
+    const ch = Math.random() < 0.5 ? 1 : 2, bar = 1 + Math.floor(Math.random() * 12), blk = Math.floor((bar - 1) / 4), drums = ch === 1 ? blk === 1 : blk !== 1;
+    const ans = drums ? 'The drums (solo)' : 'The soloist';
+    return {key: ch + '-' + bar, prompt: `Trading fours on a 12-bar blues. Chorus ${ch} starts with ${ch === 1 ? 'the soloist' : 'the drums'}. Who plays in bar <b>${bar}</b>?`, opts: ['The soloist', 'The drums (solo)'], ans, wide: true,
+      explain: `Four bars each: ${ch === 1 ? 'soloist (1–4), drums (5–8), soloist (9–12)' : 'drums (1–4), soloist (5–8), drums (9–12)'}. Bar ${bar} is ${drums ? 'a drum solo bar' : 'the soloist’s'}.`};
+  }
+  if (K === 'dswing') {
+    const sw = Math.random() < 0.5, play = () => dPlay([{k:'ride', pat:'xxxxxxxx', vol:0.9}, {k:'hhp', pat:'..x...x.'}], 8, 110, 2, sw ? 1 : 0);
+    return {key: 's' + sw + Math.random(), play, prompt: 'Listen to the cymbal eighth notes. Swing or straight?', opts: ['Swing (long–short)', 'Straight (even)'], ans: sw ? 'Swing (long–short)' : 'Straight (even)', wide: true,
+      explain: sw ? 'Swing: each pair is long–short, on the first and third parts of a triplet.' : 'Straight: every eighth note is the same length, as in rock and pop.'};
+  }
+  if (K === 'dstyle' || K === 'dstyleear') {
+    const keys = Object.keys(DGRV), k = pick1(keys), g = DGRV[k], play = () => dPlayGroove(g, 2);
+    const tip = {rock:'Hi-hat eighths, snare on 2 and 4, kick on 1 and 3.', praise:'Kick on 1, the “&” of 2 and 3 — locked with the bass.', highlife:'The bell leads; cross-stick on 2 and 4.', afrobeat:'Sixteenth hi-hats, ghost notes, a long repeating pattern.', funk:'A strong “one”, sixteenth hi-hats and ghost notes.', reggae:'Nothing on beat 1: kick and cross-stick together on 3.'}[k];
+    return {key: k, play: K === 'dstyleear' ? play : null, prompt: K === 'dstyleear' ? 'Listen. Which style of groove is it?' : 'Which style is this groove?',
+      get html(){ return K === 'dstyleear' && !sv() ? '' : gWrap(dGrooveGrid(g)); }, opts: gOpts(g.n, keys.map(x => DGRV[x].n)), ans: g.n, wide: true, explain: `${g.n}: ${tip}`, after: K === 'dstyle' ? play : null};
+  }
+  if (K === 'dbellq') {
+    const pat = 'x.x.xx.x', i = Math.floor(Math.random() * 8), lab = cntName(i, 8), on = pat[i] === 'x';
+    const ask = Math.random() < 0.5;
+    if (ask) return {key: 'b' + i, prompt: 'Does the highlife bell play on the gold step?', get html(){ return gWrap(bGrid([['Bell', pat, '#0F7B7B']], {hi:[i]})); }, opts: ['Yes', 'No'], ans: on ? 'Yes' : 'No',
+      explain: `The bell plays on 1, 2, 3, the “&” of 3 and the “&” of 4. ${on ? 'So it plays' : 'It rests'} on ${lab}.`, after: () => dPlay([{k:'bell', pat}], 8, 110, 2)};
+    const all = ['1, 2, 3, & of 3, & of 4', '1, 2, 3, 4', '1, & of 1, 3, & of 3', '& of 1, & of 2, & of 3, & of 4'];
+    return {key: 'all', prompt: 'On which counts does the highlife bell (Fig. 7.1) play?', get html(){ return gWrap(bGrid([['Bell', pat, '#0F7B7B']], {})); }, opts: all, ans: all[0], wide: true,
+      explain: 'Bell: x . x . x x . x — 1, 2, 3, the “&” of 3 and the “&” of 4.', after: () => dPlay([{k:'bell', pat}], 8, 110, 2)};
+  }
+  if (K === 'dtune') {
+    const opp = {1:2, 3:4, 5:6, 7:8}, a = pick1([1, 3, 5, 7]);
+    if (Math.random() < 0.5) return {key: 't' + a, prompt: `In the star pattern you have just turned rod <b>${a}</b>. Which rod comes next?`, opts: gOpts(String(a + 1), ['1','2','3','4','5','6','7','8'].filter(x => +x !== a)), ans: String(a + 1),
+      explain: `Rods are numbered so that each next rod is on the opposite side: ${a} → ${a + 1}. Tune opposite sides in turn so the head stays even.`};
+    const B = [['How much do you turn each rod at a time?', 'A little, the same amount each', ['As much as possible','One rod only','Random amounts']], ['How do you check the tuning?', 'Tap 3 cm in front of each rod', ['Hit the centre hard','Look at the head','Shake the drum']], ['What tool turns the tension rods?', 'A drum key', ['A stick','Pliers','A hammer']]];
+    const [p, ans, d] = pick1(B);
+    return {key: p, prompt: p, opts: shuffle([ans, ...d]), ans, wide: true, explain: 'Even, small turns in the star pattern; tap-test every rod for the same pitch.'};
+  }
+  if (K === 'dbank') {
+    const B = DBANKS[lv.bank], [p, a, d, e] = pick1(B);
+    return {key: p, prompt: p, opts: shuffle([a, ...d]), ans: a, explain: e, wide: a.length > 3 || d.some(x => x.length > 3)};
+  }
+  return {key: 'x', prompt: '?', opts: ['OK'], ans: 'OK', explain: ''};
+}
+
+// ---------------------------------------------------------------- home
+function drumWorldsHTML(){
+  return DWORLDS.map(w => { const ids = CLEVELS.filter(l => w.secs.some(([s]) => s === l.sec));
+    return `<button class="world ${S.world === w.k ? 'on' : ''}" data-world="${w.k}"><span class="wi">${w.ic}</span><span><b>${w.n}</b><small>Module ${w.mod} · ${ids.filter(l => S.levels[l.id]).length}/${ids.length} levels</small></span></button>`; }).join('');
+}
+function drumWorldHTML(){
+  const w = DWORLDS.find(x => x.k === S.world) || DWORLDS[0];
+  const card = lv => { const st = S.levels[lv.id] || 0, open = cUnlocked(lv); return `<button class="lv ${st ? 'done' : ''}" data-c="${lv.id}" ${open ? '' : 'disabled'}>
+     <div class="num">${lv.n}</div>${open ? (st ? '' : '<span class="tag">NEW</span>') : '<span class="lock">🔒</span>'}
+     <b>${lv.name}</b><small>${lv.desc}</small><div class="stars">${starsHTML(st)}</div></button>`; };
+  return w.secs.map(([sec, t, sub]) => `<div class="sec"><h3>${t}</h3><span>${sub}</span></div><div class="levels">${CLEVELS.filter(l => l.sec === sec).map(card).join('')}</div>`).join('');
+}
+function dWeakHTML(){
+  const low = CLEVELS.filter(l => l.sec[0] === 'd' && (S.levels[l.id] || 0) > 0 && S.levels[l.id] < 3).slice(0, 6);
+  return low.length ? `<div class="weak">${low.map(l => `<div class="w">${l.name} <small style="font-weight:500">(${S.levels[l.id]}★)</small></div>`).join('')}</div><p class="empty" style="margin-top:10px">Replay these levels to earn 3 stars.</p>`
+    : '<p class="empty">Nothing to replay yet. Play a few levels and any level under 3 stars will show here.</p>';
+}
+function isDrums(){ return S.instrument === 'drums'; }
+function dPadsHTML(){ return `<div class="dpads" aria-label="Drum pads">${[['kick','Kick'],['snare','Snare'],['hh','Hi-hat'],['tom1','Tom'],['floor','Floor'],['crash','Crash']].map(([k, n]) => `<button class="dpad" data-dp="${k}">${n}</button>`).join('')}</div>`; }
+function bindDPads(root){ root.querySelectorAll('[data-dp]').forEach(el => el.addEventListener('pointerdown', e => { e.preventDefault(); ac(); dHit(el.dataset.dp); el.classList.remove('pl'); void el.offsetWidth; el.classList.add('pl'); })); }
+
+BADGES.push(
+  {id:'dfirst', ic:'🥁', name:'First Beat', test:s => !!s.levels.dk1},
+  {id:'dkit', ic:'🗺️', name:'Know the Kit', test:s => CLEVELS.filter(l => l.sec === 'd1').every(l => (s.levels[l.id] || 0) >= 2)},
+  {id:'dlock', ic:'🔒', name:'Kick & Bass', test:s => (s.levels.dp5 || 0) >= 2},
+  {id:'dghost', ic:'👻', name:'Ghost Writer', test:s => (s.levels.dc4 || 0) >= 2},
+  {id:'dchurch', ic:'⛪', name:'Church Drummer', test:s => ['dw1','dw2','dw4'].every(i => (s.levels[i] || 0) >= 2)},
+  {id:'dswing', ic:'🎷', name:'Swing Feel', test:s => (s.levels.dje1 || 0) >= 2},
+  {id:'dworld', ic:'🌍', name:'World Grooves', test:s => ['ds1','dse1'].every(i => (s.levels[i] || 0) >= 2)},
+  {id:'ddrummer', ic:'🏅', name:'Drum Graduate', test:s => CLEVELS.filter(l => l.sec[0] === 'd').every(l => (s.levels[l.id] || 0) >= 1)},
+);
+
+// =====================================================================
 // ACCOUNTS, CLOUD SYNC AND TEACHER DASHBOARD
 // =====================================================================
 const SB_URL = 'https://wgnlmmmeiiumrajdbtup.supabase.co';
@@ -3414,6 +3820,7 @@ let SB = null, ME = null, IS_TEACHER = false, OFFLINE = false;
 
 const hasGuitar = st => !!st && Object.keys(st.levels || {}).some(k => k[0] === 'g');
 const hasBass = st => !!st && Object.keys(st.levels || {}).some(k => k[0] === 'v');
+const hasDrums = st => !!st && Object.keys(st.levels || {}).some(k => k[0] === 'd');
 const WORLDS = (st) => [
   {k:'notes', ic:'🎼', n:'Note Reading', ids: LEVELS.map(l => l.id)},
   {k:'rhythm', ic:'🥁', n:'Rhythm', ids: RLEVELS.concat(TLEVELS).map(l => l.id)},
@@ -3424,7 +3831,8 @@ const WORLDS = (st) => [
   {k:'create', ic:'🎨', n:'Create', ids: CLEVELS.filter(l => l.sec[0] === 'k').map(l => l.id).concat(['k7'])},
   {k:'perform', ic:'🎭', n:'Perform', ids: CLEVELS.filter(l => l.sec[0] === 'p').map(l => l.id)},
 ].concat(hasGuitar(st) ? [{k:'guitar', ic:'🎸', n:'Guitar', ids: CLEVELS.filter(l => l.sec[0] === 'g').map(l => l.id)}] : [])
- .concat(hasBass(st) ? [{k:'bass', ic:'🎸', n:'Bass', ids: CLEVELS.filter(l => l.sec[0] === 'v').map(l => l.id)}] : []);
+ .concat(hasBass(st) ? [{k:'bass', ic:'🎸', n:'Bass', ids: CLEVELS.filter(l => l.sec[0] === 'v').map(l => l.id)}] : [])
+ .concat(hasDrums(st) ? [{k:'drums', ic:'🥁', n:'Drums', ids: CLEVELS.filter(l => l.sec[0] === 'd').map(l => l.id)}] : []);
 const levelName = id => { const l = LEVELS.find(x => x.id === id) || RLEVELS.find(x => x.id === id) || TLEVELS.find(x => x.id === id) || CLEVELS.find(x => x.id === id); return id === 'k7' ? 'Melody Maker' : (l ? l.name : String(id)); };
 const passedCount = st => Object.values((st && st.levels) || {}).filter(v => v >= 1).length;
 const TOTAL_LEVELS = (st) => WORLDS(st).reduce((a, w) => a + w.ids.length, 0);
@@ -3520,7 +3928,7 @@ async function loadProgress(){
 function authScreen(mode = 'login', msg = '', err = false){
   $app.innerHTML = `
   <div class="authwrap">
-    <div class="authlogo"><div class="logo big">♪</div><h1>PianoBite</h1><small>O’Merlin Academy Piano Course</small></div>
+    <div class="authlogo"><div class="logo big">♪</div><h1>MusicBite</h1><small>by O’Merlin · keyboard, guitar, bass &amp; drums</small></div>
     <div class="card authcard">
       <div class="seg wide"><button data-mode="login" class="${mode === 'login' ? 'on' : ''}">Log in</button><button data-mode="signup" class="${mode === 'signup' ? 'on' : ''}">New student</button></div>
       <form id="af" autocomplete="on">
@@ -3557,7 +3965,7 @@ function authScreen(mode = 'login', msg = '', err = false){
 }
 async function onSignedIn(session){
   ME = {id: session.user.id, email: session.user.email};
-  $app.innerHTML = '<div class="authwrap"><div class="authlogo"><div class="logo big">♪</div><h1>PianoBite</h1><small>Loading your progress…</small></div></div>';
+  $app.innerHTML = '<div class="authwrap"><div class="authlogo"><div class="logo big">♪</div><h1>MusicBite</h1><small>Loading your progress…</small></div></div>';
   try { await loadProgress(); } catch (e) { OFFLINE = true; }
   home();
 }
@@ -3610,7 +4018,7 @@ function tdRender(){
   const avg = T.students.length ? Math.round(T.students.reduce((a, s) => a + s.passed, 0) / T.students.length) : 0;
   const th = (k, l) => `<th data-sort="${k}" class="${T.sort === k ? 'on' : ''}">${l}${T.sort === k ? (T.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`;
   $app.innerHTML = `
-  <div class="top"><div class="brand"><div class="logo">📊</div><div><h1>Teacher dashboard</h1><small>O’Merlin Academy · PianoBite</small></div></div>
+  <div class="top"><div class="brand"><div class="logo">📊</div><div><h1>Teacher dashboard</h1><small>MusicBite by O’Merlin</small></div></div>
     <div class="chips"><button class="chip" id="tback">← Back to the app</button></div></div>
   <div class="tstats">
     <div class="stat"><b>${T.students.length}</b><small>students</small></div>
@@ -3624,15 +4032,15 @@ function tdRender(){
     <tbody>${list.map(s => `<tr data-id="${s.id}"><td><b>${esc(s.name)}</b><small>${esc(s.email)}</small></td><td>${s.lvl}</td><td>${s.xp}</td><td>${s.streak ? '🔥 ' + s.streak : '—'}</td><td class="${s.last && (Date.now() - new Date(s.last)) > 7 * 86400000 ? 'warn' : ''}">${ago(s.last)}</td><td>${s.week}</td><td>${s.passed}/${TOTAL_LEVELS(s.st)}</td><td><span class="wbars">${worldBars(s.st)}</span></td></tr>`).join('')}</tbody></table></div>`
     : '<p class="empty" style="padding:20px;text-align:center">No students yet. Share the app link — students create their own accounts with “New student”.</p>'}
   </div>
-  <p class="foot">Tap a student to see their details. Bars show the share of levels passed in each world: Note Reading, Rhythm, Chords, Harmony, Worship, Jazz, Create, Perform — plus Guitar and Bass bars for students who play those instruments.</p>`;
+  <p class="foot">Tap a student to see their details. Bars show the share of levels passed in each world: Note Reading, Rhythm, Chords, Harmony, Worship, Jazz, Create, Perform — plus Guitar, Bass and Drums bars for students who play those instruments.</p>`;
   document.getElementById('tback').onclick = home;
   document.getElementById('trel').onclick = teacherDash;
   const q = document.getElementById('tq'); q.oninput = () => { T.q = q.value; const pos = q.selectionStart; tdRender(); const q2 = document.getElementById('tq'); q2.focus(); q2.setSelectionRange(pos, pos); };
   $app.querySelectorAll('[data-sort]').forEach(h => h.onclick = () => { const k = h.dataset.sort; T.dir = T.sort === k ? -T.dir : (k === 'name' ? 1 : -1); T.sort = k; tdRender(); });
   $app.querySelectorAll('tr[data-id]').forEach(r => r.onclick = () => { T.sel = r.dataset.id; tdRender(); });
   document.getElementById('csv').onclick = () => {
-    const rows = [['Name','Email','Player level','XP','Streak','Last active','Rounds (7 days)','Levels passed'].concat(WORLDS({levels:{gf1:1, vf1:1}}).map(w => w.n))];
-    T.students.forEach(s => rows.push([s.name, s.email, s.lvl, s.xp, s.streak, s.last ? s.last.slice(0, 10) : '', s.week, s.passed].concat(WORLDS({levels:{gf1:1, vf1:1}}).map(w => w.ids.filter(id => ((s.st.levels || {})[id] || 0) >= 1).length + '/' + w.ids.length))));
+    const rows = [['Name','Email','Player level','XP','Streak','Last active','Rounds (7 days)','Levels passed'].concat(WORLDS({levels:{gf1:1, vf1:1, dk1:1}}).map(w => w.n))];
+    T.students.forEach(s => rows.push([s.name, s.email, s.lvl, s.xp, s.streak, s.last ? s.last.slice(0, 10) : '', s.week, s.passed].concat(WORLDS({levels:{gf1:1, vf1:1, dk1:1}}).map(w => w.ids.filter(id => ((s.st.levels || {})[id] || 0) >= 1).length + '/' + w.ids.length))));
     const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = 'note-quest-students-' + today() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
   };
@@ -3689,10 +4097,10 @@ function tdStudent(id){
 
 // ---------- boot ----------
 async function boot(){
-  $app.innerHTML = '<div class="authwrap"><div class="authlogo"><div class="logo big">♪</div><h1>PianoBite</h1><small>Starting…</small></div></div>';
+  $app.innerHTML = '<div class="authwrap"><div class="authlogo"><div class="logo big">♪</div><h1>MusicBite</h1><small>Starting…</small></div></div>';
   const t0 = Date.now();
   while (!window.supabase && Date.now() - t0 < 8000) await new Promise(r => setTimeout(r, 100));
-  if (!window.supabase) { OFFLINE = true; return authScreen('login', 'Cannot reach the PianoBite server. Check your internet connection, or play offline — progress will stay on this device.', true); }
+  if (!window.supabase) { OFFLINE = true; return authScreen('login', 'Cannot reach the MusicBite server. Check your internet connection, or play offline — progress will stay on this device.', true); }
   SB = window.supabase.createClient(SB_URL, SB_KEY, {auth: {persistSession: true, autoRefreshToken: true}});
   SB.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_IN' && session && (!ME || ME.id !== session.user.id)) onSignedIn(session); });
   const {data} = await SB.auth.getSession();
@@ -3700,7 +4108,7 @@ async function boot(){
 }
 
 // ==================================================================
-// PianoBite FX layer: juice, level-ups, welcome tune, piano dock,
+// MusicBite FX layer: juice, level-ups, welcome tune, piano dock,
 // Bitey the mascot, Note Rush, weekly leaderboard and class challenge.
 // Hooks into the existing app by wrapping a few global functions, so
 // every world gets the effects without changing its own code.
@@ -3880,6 +4288,7 @@ function playWelcome(withSound){
     const k = document.querySelector(`.kstrip [data-k="${MIDI_TO_STRIP(m)}"]`);
     if (k) { k.classList.add('lit'); setTimeout(() => k.classList.remove('lit'), 300); }
   }, t * 1000));
+  if (withSound && isDrums()) { [['kick',0],['hh',0],['hh',.18],['snare',.36],['hh',.36],['tom1',.6],['tom2',.72],['floor',.84],['crash',1.02],['kick',1.02]].forEach(([k, t]) => dHit(k, t, 0.8)); return; }
   if (withSound && isBass()) { [28, 35, 40, 43].forEach((m, k) => bPluck(m, k * 0.28, 0.36)); return; }
   if (withSound && isGuitar()) { gStrum(FR('320003'), 0, 0.05, 0.2); return; }
   if (withSound) WELCOME.forEach(([m, t]) => tone(mtof(m), 0.5, 'triangle', 0.09, t));
@@ -3896,6 +4305,10 @@ function decorateHome(){
   $app.dataset.w = S.world;
   if (S.shownLevel == null) { S.shownLevel = playerLevel(S.xp); }
   const hero = $app.querySelector('.hero');
+  if (hero && isDrums() && !hero.querySelector('.dpads')) {
+    hero.insertAdjacentHTML('afterbegin', '<div class="blob b1"></div><div class="blob b2"></div>');
+    hero.insertAdjacentHTML('beforeend', dPadsHTML()); bindDPads(hero);
+  }
   if (hero && isBass() && !hero.querySelector('.gstrip')) {
     hero.insertAdjacentHTML('afterbegin', '<div class="blob b1"></div><div class="blob b2"></div>');
     hero.insertAdjacentHTML('beforeend', bStripHTML()); bindBStrip(hero);
@@ -3982,7 +4395,7 @@ function allLevelChoices(){
   out.push({world:'Note Rush', level:'60 seconds', w:'notes'});
   RLEVELS.forEach(l => out.push({world:'Rhythm', level:l.name, w:'rhythm'}));
   TLEVELS.forEach(l => out.push({world:'Theory', level:l.name, w:'rhythm'}));
-  const wOf = s => s[0] === 'g' ? GSEC_W[s] : s[0] === 'v' ? BSEC_W[s] : ({b:'chords', e:'chords', h:'harmony', w:'worship', j:'jazz', k:'create', p:'perform'})[s[0]] || 'chords';
+  const wOf = s => s[0] === 'g' ? GSEC_W[s] : s[0] === 'v' ? BSEC_W[s] : s[0] === 'd' ? DSEC_W[s] : ({b:'chords', e:'chords', h:'harmony', w:'worship', j:'jazz', k:'create', p:'perform'})[s[0]] || 'chords';
   CLEVELS.forEach(l => out.push({world:secLabel(l), level:l.name, w:wOf(l.sec)}));
   out.push({world:'Create', level:'Melody Maker', w:'create'});
   return out;
@@ -4179,7 +4592,7 @@ let installEvt = null;
 const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (document.getElementById('fxset')) home(); });
-window.addEventListener('appinstalled', () => { installEvt = null; toast('PianoBite is installed. Open it from your home screen.'); });
+window.addEventListener('appinstalled', () => { installEvt = null; toast('MusicBite is installed. Open it from your home screen.'); });
 async function doInstall(){
   if (installEvt) { installEvt.prompt(); const r = await installEvt.userChoice; installEvt = null; if (r.outcome === 'accepted') S.installed = true; save(); home(); return; }
   if (isIOS()) toast('On iPhone or iPad: tap the Share button <b>⬆︎</b>, then <b>Add to Home Screen</b>.', 9000);
@@ -4189,7 +4602,7 @@ let updating = false, reloaded = false;
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').then(reg => {
-      const ask = w => toast('A new version of PianoBite is ready.', 0, [['Update', () => { updating = true; w.postMessage('SKIP_WAITING'); }]]);
+      const ask = w => toast('A new version of MusicBite is ready.', 0, [['Update', () => { updating = true; w.postMessage('SKIP_WAITING'); }]]);
       if (reg.waiting && navigator.serviceWorker.controller) ask(reg.waiting);
       reg.addEventListener('updatefound', () => { const w = reg.installing; if (!w) return; w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) ask(w); }); });
       setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
@@ -4201,7 +4614,7 @@ window.addEventListener('offline', () => toast('You’re offline. Keep playing �
 
 // ---------- first-run welcome ----------
 const OB = [
-  ['👋', 'Welcome to PianoBite!', 'I’m Bitey. I’ll cheer you on while you practise what you learn in class.'],
+  ['👋', 'Welcome to MusicBite!', 'I’m Bitey. I’ll cheer you on while you practise what you learn in class.'],
   ['🌍', 'Eight worlds, one for each module', 'Pick a world, then a level. Earn stars to unlock the next level. Three stars means mastery!'],
   ['🎹', 'Your keyboard, any time', 'Tap the 🎹 button to open a keyboard. Use it to hear notes, or to answer in Note Reading and Note Rush.'],
   ['🔥', 'A little every day', 'Read 60 notes a day to hit your goal and grow your streak. Check the leaderboard and class challenge each week.']
@@ -4256,7 +4669,7 @@ decorateHome = function(){
   const nextTile = $app.querySelector('.lv:not(.done):not(:disabled)');
   if (hero && nextTile && !IS_TEACHER) {
     const nm = nextTile.querySelector('b') ? nextTile.querySelector('b').textContent : 'next level';
-    const strip = hero.querySelector('.kstrip, .gstrip');
+    const strip = hero.querySelector('.kstrip, .gstrip, .dpads');
     const b = document.createElement('button'); b.className = 'contbtn'; b.innerHTML = `<span class="pl" aria-hidden="true">▶</span><span><b>Continue: ${esc(nm)}</b><small>Your next level in this world</small></span>`;
     b.onclick = () => nextTile.click();
     hero.insertBefore(b, strip || null);
@@ -4270,7 +4683,7 @@ decorateHome = function(){
   // install
   const fxset = document.getElementById('fxset');
   if (fxset && !isStandalone() && !S.installed && (installEvt || isIOS() || /android/i.test(navigator.userAgent))) {
-    fxset.insertAdjacentHTML('afterend', `<div class="settings" style="margin-top:10px"><button class="btn ghost installbtn" id="instb">📲 Install PianoBite on this device</button></div>`);
+    fxset.insertAdjacentHTML('afterend', `<div class="settings" style="margin-top:10px"><button class="btn ghost installbtn" id="instb">📲 Install MusicBite on this device</button></div>`);
     document.getElementById('instb').onclick = doInstall;
   }
   if (!S.onboarded && ME && LOADED && !IS_TEACHER) setTimeout(() => { if (!document.getElementById('obm')) onboarding(0); }, 700);

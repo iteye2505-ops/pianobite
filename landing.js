@@ -1,4 +1,4 @@
-// PianoBite front door: play first, sign up second.
+// MusicBite front door: play first, sign up second.
 // A first-time visitor lands inside a 5-note game (no account needed). The XP they earn
 // is kept on the device and added to their new account when they sign up.
 (() => {
@@ -87,15 +87,15 @@
     const t = readTrial();
     $app.innerHTML = `
     <section class="lp" aria-labelledby="lph">
-      <div class="lpnav"><div class="brand"><div class="logo" aria-hidden="true">♪</div><b>PianoBite</b></div><button class="btn ghost" id="lplogin">Log in</button></div>
+      <div class="lpnav"><div class="brand"><div class="logo" aria-hidden="true">♪</div><b>MusicBite</b></div><button class="btn ghost" id="lplogin">Log in</button></div>
       <div class="lphero">
         <div class="lpbitey" aria-hidden="true">${BITEY_SVG}</div>
         <h2 class="lph" id="lph">Read music<br><span>like a game.</span></h2>
-        <p class="lpsub">Bite-sized piano, guitar and bass practice from O’Merlin Academy. Read your first 5 notes right now — it takes 30 seconds and no account.</p>
+        <p class="lpsub">Bite-sized piano, guitar, bass and drum practice from O’Merlin Academy. Read your first 5 notes right now — it takes 30 seconds and no account.</p>
       </div>
       <div class="card glass lpgame" id="lpgame" aria-live="polite"></div>
       <div class="lpfeat">
-        <div class="glass"><span class="fi" aria-hidden="true">🌍</span><b>Piano, guitar + bass</b>8 worlds each: notes, chords, jazz and more</div>
+        <div class="glass"><span class="fi" aria-hidden="true">🌍</span><b>Piano, guitar, bass + drums</b>8 worlds each: notes, chords, jazz and more</div>
         <div class="glass"><span class="fi" aria-hidden="true">🔥</span><b>Daily streaks</b>A few minutes a day adds up</div>
         <div class="glass"><span class="fi" aria-hidden="true">🏆</span><b>Class league</b>Weekly leaderboard and challenges</div>
       </div>
@@ -200,7 +200,7 @@
     Object.entries(t.stats || {}).forEach(([k, v]) => { const st = S.stats[k] || (S.stats[k] = {seen: 0, right: 0, ms: 2500}); st.seen += v.seen; st.right += v.right; st.ms = v.ms || st.ms; });
     touchDay(); S.todayCount += t.correct;
     ls.del(TRIAL); save();
-    setTimeout(() => { try { toast(`🎁 Your ${t.xp} XP from the warm-up is saved. Welcome to PianoBite!`, 6000); } catch (e) {} }, 1400);
+    setTimeout(() => { try { toast(`🎁 Your ${t.xp} XP from the warm-up is saved. Welcome to MusicBite!`, 6000); } catch (e) {} }, 1400);
   };
 
   // if the login form is already showing when this file arrives, swap it for the front door
