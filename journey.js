@@ -37,7 +37,7 @@
     min-height:0;padding:0;background:none!important;border:none!important;box-shadow:none!important;text-align:left;transform:translateX(var(--x,0%));border-radius:0}
   .levels.path > .lv:not(:disabled):hover{transform:translateX(var(--x,0%))}
   .levels.path .nd{position:relative;flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
-    background:#fff;border:4px solid #fff;box-shadow:0 6px 0 rgba(34,34,59,.14),0 10px 22px rgba(86,62,170,.16);transition:transform .15s}
+    background:#fff;border:4px solid #fff;box-shadow:0 6px 0 rgba(34,34,59,.14),0 10px 22px rgba(11,22,40,.16);transition:transform .15s}
   .levels.path .nd .num{width:auto;height:auto;background:none!important;box-shadow:none!important;font-family:Fredoka,sans-serif;font-size:24px;font-weight:600;color:var(--ink)}
   .levels.path .nd .lock{position:static;font-size:22px}
   .levels.path > .lv:active .nd{transform:translateY(4px);box-shadow:0 2px 0 rgba(34,34,59,.14)}

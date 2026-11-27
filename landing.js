@@ -22,10 +22,10 @@
   .lpnav .brand b{font-family:Fredoka,sans-serif;font-weight:600;font-size:22px}
   .lpnav .btn{padding:9px 16px;font-size:14px}
   .lphero{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:center;margin:14px 0 16px}
-  .lpbitey{width:88px;height:88px;animation:idle 3.2s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(86,62,170,.28))}
+  .lpbitey{width:88px;height:88px;animation:idle 3.2s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(11,22,40,.28))}
   .lpbitey.jump{animation:jump .5s cubic-bezier(.3,1.5,.5,1)} .lpbitey.wobble{animation:wob .5s}
   .lph{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(30px,8.5vw,44px);line-height:1.02;margin:0;color:var(--ink);letter-spacing:-.01em}
-  .lph span{color:#6A46C8}
+  .lph span{color:#A8862A}
   .lpsub{grid-column:1 / -1;margin:0;font-size:15.5px;line-height:1.5;color:var(--ink)}
   .lpgame{padding:14px;border-radius:26px;position:relative;overflow:hidden}
   .lpdots{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
@@ -37,7 +37,7 @@
   @keyframes lpslide{from{transform:translateX(40px);opacity:0}}
   .lpcoach{display:flex;gap:8px;align-items:flex-start;margin:10px 4px 2px;min-height:44px;font-size:14.5px;line-height:1.45;color:var(--ink)}
   .lpcoach .cb{flex:none;width:30px;height:30px}
-  .lpcoach p{margin:0;background:rgba(255,255,255,.9);border-radius:14px 14px 14px 4px;padding:8px 12px;box-shadow:0 3px 10px rgba(86,62,170,.1)}
+  .lpcoach p{margin:0;background:rgba(255,255,255,.9);border-radius:14px 14px 14px 4px;padding:8px 12px;box-shadow:0 3px 10px rgba(11,22,40,.1)}
   .lpcoach p.no{background:#FFE1E3}
   .lpkeys{display:flex;gap:4px;margin-top:12px;height:clamp(118px,30vw,150px);touch-action:manipulation}
   .lpkeys button{flex:1;min-width:0;border:1px solid rgba(34,34,59,.18);border-radius:0 0 16px 16px;background:#fff;
@@ -62,10 +62,10 @@
   .lpfeat .fi{display:block;font-size:24px;margin-bottom:4px}
   .lpfeat b{display:block;font-size:14px}
   .lpfoot{text-align:center;margin-top:18px;font-size:14px;color:var(--ink)}
-  .lpfoot button{background:none;border:none;color:#5B3DB8;font-weight:800;text-decoration:underline;font-size:14px;padding:4px}
+  .lpfoot button{background:none;border:none;color:#1B2E52;font-weight:800;text-decoration:underline;font-size:14px;padding:4px}
   .lpclaim{display:flex;gap:8px;align-items:center;background:linear-gradient(135deg,#FFF3C4,#FFE1EC);border:1px solid #FFD23F;border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:14px;color:#5C3A00}
   .lptry{text-align:center;margin-top:14px;font-size:14px;color:var(--ink)}
-  .lptry button{background:none;border:none;color:#5B3DB8;font-weight:800;text-decoration:underline;font-size:14px;padding:4px}
+  .lptry button{background:none;border:none;color:#1B2E52;font-weight:800;text-decoration:underline;font-size:14px;padding:4px}
   @media (max-width:380px){.lpfeat{grid-template-columns:1fr}.lphero{grid-template-columns:70px 1fr}.lpbitey{width:70px;height:70px}}
   `;
   document.head.appendChild(css);
@@ -87,7 +87,7 @@
     const t = readTrial();
     $app.innerHTML = `
     <section class="lp" aria-labelledby="lph">
-      <div class="lpnav"><div class="brand"><div class="logo" aria-hidden="true">♪</div><b>MusicBite</b></div><button class="btn ghost" id="lplogin">Log in</button></div>
+      <div class="lpnav"><div class="brand"><div class="logo" aria-hidden="true"><img src="/brand/omerlin-mark.svg" alt=""></div><b>MusicBite</b></div><button class="btn ghost" id="lplogin">Log in</button></div>
       <div class="lphero">
         <div class="lpbitey" aria-hidden="true">${BITEY_SVG}</div>
         <h2 class="lph" id="lph">Read music<br><span>like a game.</span></h2>
@@ -100,6 +100,8 @@
         <div class="glass"><span class="fi" aria-hidden="true">🏆</span><b>Class league</b>Weekly leaderboard and challenges</div>
       </div>
       <p class="lpfoot">Already a student? <button id="lplogin2">Log in to your account</button></p>
+      <p class="omsign"><img src="/brand/omerlin-logo-horizontal-light.svg" alt="O’Merlin"><span>An O’Merlin Academy app</span></p>
+      <p class="lpfoot" style="font-size:13px;opacity:.8"><a href="/privacy.html" style="color:#1B2E52;font-weight:800">Privacy</a> · <a href="/safeguarding.html" style="color:#1B2E52;font-weight:800">Safeguarding</a></p>
     </section>`;
     $app.querySelector('#lplogin').onclick = $app.querySelector('#lplogin2').onclick = () => toAuth('login');
     if (t && t.done) result(t, true); else drawQ(false);

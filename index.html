@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#9B7EDE">
+<meta name="theme-color" content="#0B1628">
 <link rel="icon" type="image/png" href="/icons/favicon-64.png">
 <title>MusicBite by O’Merlin</title>
 <meta name="description" content="MusicBite by O’Merlin: fun, game-style practice for keyboard, guitar, bass and drum students. Note reading, rhythm, chords, grooves and ear training, with streaks, stars and a class leaderboard.">
@@ -18,12 +18,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MusicBite">
 <script src="supabase.js" defer></script>
-<script src="/landing.js?v=5" defer></script>
-<script src="/journey.js?v=5" defer></script>
+<script src="/landing.js?v=7" defer></script>
+<script src="/journey.js?v=7" defer></script>
 <link rel="preload" href="/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--navy:#22223B;--navy2:#3A3A6A;--gold:#FFC93C;--gold-l:#FFF3C4;--blue:#2F9BD6;--blue-l:#DFF3FC;--green:#1A7F45;--green-l:#DDF6E3;--red:#C8283E;--red-l:#FFE1E3;--ink:#22223B;--muted:#5B5774;--bg:#F3F0FF;--card:rgba(255,255,255,.66);--line:rgba(34,34,59,.09);--coral:#FF6B6B;--orange:#FFA552;--sun:#FFD23F;--mint:#7BD389;--sky:#5BC0EB;--grape:#9B7EDE;--pink:#F78FB3;--teal:#3DC9B3;--wc:#FF6B6B;--glass:rgba(255,255,255,.55);--glass-b:rgba(255,255,255,.8);--glass-sh:0 10px 30px rgba(86,62,170,.12),inset 0 1px 0 rgba(255,255,255,.9)}
+:root{--navy:#0B1628;--navy2:#1B2E52;--gold:#D4AF37;--gold-l:#F6EBC8;--blue:#2F9BD6;--blue-l:#DFF3FC;--green:#1A7F45;--green-l:#DDF6E3;--red:#C8283E;--red-l:#FFE1E3;--ink:#13203A;--muted:#4A5568;--bg:#FBF8F1;--card:rgba(255,255,255,.66);--line:rgba(34,34,59,.09);--coral:#FF6B6B;--orange:#FFA552;--sun:#FFD23F;--mint:#7BD389;--sky:#5BC0EB;--grape:#9B7EDE;--pink:#F78FB3;--teal:#3DC9B3;--wc:#FF6B6B;--glass:rgba(255,255,255,.55);--glass-b:rgba(255,255,255,.8);--glass-sh:0 10px 30px rgba(11,22,40,.10),inset 0 1px 0 rgba(255,255,255,.9)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif}
 button{font-family:inherit;cursor:pointer}
@@ -530,6 +530,38 @@ body.dockopen .toast{bottom:170px}
 .gwrap .dkit,.gwrap .dstaff{background:#fff;border-radius:12px}
 @media (max-width:420px){.seg.instr button{padding:8px 8px;font-size:12px}.dpad{font-size:11px;padding:12px 0}}
 
+
+/* ================= O'Merlin brand layer (navy + gold) ================= */
+:root{--om-navy:#0B1628;--om-navy2:#1B2E52;--om-gold:#D4AF37;--om-gold-dk:#A8862A;--om-gold-l:#F6EBC8;--om-cream:#FBF8F1}
+html,body{background:var(--om-cream)}
+body::before{background:radial-gradient(42vmax 42vmax at 6% 8%,rgba(212,175,55,.22),transparent 60%),
+  radial-gradient(40vmax 40vmax at 94% 16%,rgba(27,46,82,.14),transparent 60%),
+  radial-gradient(44vmax 44vmax at 72% 94%,rgba(212,175,55,.16),transparent 60%),
+  radial-gradient(30vmax 30vmax at 12% 88%,rgba(91,192,235,.10),transparent 60%)}
+.logo{background:var(--om-navy);border-radius:50%;padding:5px;box-shadow:0 0 0 2px var(--om-gold),0 6px 14px rgba(11,22,40,.25)}
+.logo img{width:100%;height:100%;display:block}
+.logo.big{width:76px;height:76px;padding:9px;box-shadow:0 0 0 3px var(--om-gold),0 10px 24px rgba(11,22,40,.25)}
+.brand small{color:var(--om-gold-dk);letter-spacing:.12em}
+.chip.acct{background:var(--om-navy);color:var(--om-gold);box-shadow:0 3px 0 #000}
+.hero{background:linear-gradient(140deg,#0B1628 0%,#13223D 55%,#1B2E52 100%);border:1px solid rgba(212,175,55,.45);
+  box-shadow:0 18px 40px rgba(11,22,40,.30),inset 0 1px 0 rgba(255,255,255,.12)}
+.hero::after{content:"";position:absolute;right:-48px;bottom:-58px;width:220px;height:220px;background:url(/brand/omerlin-mark.svg) center/contain no-repeat;opacity:.13;pointer-events:none;z-index:0}
+.hero .blob.b1{background:radial-gradient(circle at 35% 35%,#F2DC8A,#D4AF37 70%);opacity:.22}
+.hero .blob.b2{background:radial-gradient(circle at 35% 35%,#6F8FCB,#2E5FA3 70%);opacity:.25}
+.ring{background:conic-gradient(var(--om-gold) calc(var(--p)*1%),rgba(255,255,255,.18) 0)}
+.ring span{background:rgba(11,22,40,.6)}
+.bar i{background:linear-gradient(90deg,#D4AF37,#F2DC8A)}
+.btn.primary{background:var(--om-gold);color:var(--om-navy);box-shadow:0 4px 0 var(--om-gold-dk),0 10px 20px rgba(212,175,55,.3)}
+.lv,.world,.letters button,.opts button,.palette button,.stat,.tstats .stat{box-shadow:0 6px 18px rgba(11,22,40,.07),inset 0 1px 0 #fff}
+.lv:not(:disabled):hover{box-shadow:0 12px 26px rgba(11,22,40,.14)}
+.letters button{box-shadow:0 6px 14px rgba(11,22,40,.08)}
+.lvlup{background:rgba(11,22,40,.45)}
+.mface{box-shadow:0 0 0 6px rgba(255,255,255,.8),0 0 0 9px var(--om-gold),0 14px 30px rgba(11,22,40,.35)}
+#bitey .bbody{filter:drop-shadow(0 6px 8px rgba(11,22,40,.25))}
+.authlogo .omword{display:block;height:34px;width:auto;margin:6px auto 4px}
+.omsign{display:flex;flex-direction:column;align-items:center;gap:4px;margin:22px 0 4px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.06em}
+.omsign img{height:30px;width:auto}
+
 </style>
 </head>
 <body>
@@ -723,7 +755,7 @@ function unlocked(id){ return id === 1 || (S.levels[id-1] || 0) >= 1; }
 function starsHTML(n){ return [1,2,3].map(i => `<span class="${i <= n ? 'on' : ''}">★</span>`).join(''); }
 function topBar(){
   touchDay();
-  return `<div class="top"><div class="brand"><div class="logo">♪</div><div><h1>MusicBite</h1><small>by O’Merlin</small></div></div>
+  return `<div class="top"><div class="brand"><div class="logo"><img src="/brand/omerlin-mark.svg" alt=""></div><div><h1>MusicBite</h1><small>by O’Merlin</small></div></div>
   <div class="chips"><div class="chip" title="Daily streak"><span class="i">🔥</span>${liveStreak()}</div><div class="chip" title="Experience points"><span class="i">⭐</span>${S.xp}</div>${ME ? `<button class="chip acct" id="acct" title="Account">${esc((ME.name || '?').trim()[0] || '?').toUpperCase()}</button>` : ''}</div></div>`;
 }
 
@@ -3928,7 +3960,7 @@ async function loadProgress(){
 function authScreen(mode = 'login', msg = '', err = false){
   $app.innerHTML = `
   <div class="authwrap">
-    <div class="authlogo"><div class="logo big">♪</div><h1>MusicBite</h1><small>by O’Merlin · keyboard, guitar, bass &amp; drums</small></div>
+    <div class="authlogo"><div class="logo big"><img src="/brand/omerlin-mark.svg" alt=""></div><h1>MusicBite</h1><img class="omword" src="/brand/omerlin-logo-horizontal-light.svg" alt="by O’Merlin"><small>Keyboard, guitar, bass &amp; drums</small></div>
     <div class="card authcard">
       <div class="seg wide"><button data-mode="login" class="${mode === 'login' ? 'on' : ''}">Log in</button><button data-mode="signup" class="${mode === 'signup' ? 'on' : ''}">New student</button></div>
       <form id="af" autocomplete="on">
@@ -3938,7 +3970,7 @@ function authScreen(mode = 'login', msg = '', err = false){
         <p class="amsg ${err ? 'err' : ''}" id="amsg">${msg}</p>
         <button class="btn primary full" id="asub" type="submit">${mode === 'signup' ? 'Create my account' : 'Log in'}</button>
       </form>
-      ${mode === 'login' ? '<p class="empty small">Forgot your password? Ask your teacher to reset it for you.</p>' : '<p class="empty small">Your name and progress are seen by your O’Merlin Academy teacher.</p>'}
+      ${mode === 'login' ? '<p class="empty small">Forgot your password? Ask your teacher to reset it for you.</p>' : '<p class="empty small">Your name and progress are seen by your O’Merlin teacher. Classmates see your name and weekly points on the leaderboard.</p>'}<p class="empty small"><a href="/privacy.html" style="color:#1B2E52;font-weight:800">Privacy</a> · <a href="/safeguarding.html" style="color:#1B2E52;font-weight:800">Safeguarding</a></p>
     </div>
     ${OFFLINE ? '<button class="btn ghost" id="offl" style="margin-top:12px">Play offline on this device</button>' : ''}
   </div>`;
@@ -3965,7 +3997,7 @@ function authScreen(mode = 'login', msg = '', err = false){
 }
 async function onSignedIn(session){
   ME = {id: session.user.id, email: session.user.email};
-  $app.innerHTML = '<div class="authwrap"><div class="authlogo"><div class="logo big">♪</div><h1>MusicBite</h1><small>Loading your progress…</small></div></div>';
+  $app.innerHTML = '<div class="authwrap"><div class="authlogo"><div class="logo big"><img src="/brand/omerlin-mark.svg" alt=""></div><h1>MusicBite</h1><small>Loading your progress…</small></div></div>';
   try { await loadProgress(); } catch (e) { OFFLINE = true; }
   home();
 }
@@ -3984,7 +4016,7 @@ function accountMenu(){
 // ---------- teacher dashboard ----------
 let TD = null;
 async function teacherDash(){
-  $app.innerHTML = '<div class="authwrap"><div class="authlogo"><div class="logo big">📊</div><h1>Teacher dashboard</h1><small>Loading students…</small></div></div>';
+  $app.innerHTML = '<div class="authwrap"><div class="authlogo"><div class="logo big"><img src="/brand/omerlin-mark.svg" alt=""></div><h1>Teacher dashboard</h1><small>Loading students…</small></div></div>';
   const since = new Date(Date.now() - 30 * 86400000).toISOString();
   const [p, g, r] = await Promise.all([
     SB.from('profiles').select('id,name,email,created_at'),
@@ -4018,7 +4050,7 @@ function tdRender(){
   const avg = T.students.length ? Math.round(T.students.reduce((a, s) => a + s.passed, 0) / T.students.length) : 0;
   const th = (k, l) => `<th data-sort="${k}" class="${T.sort === k ? 'on' : ''}">${l}${T.sort === k ? (T.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`;
   $app.innerHTML = `
-  <div class="top"><div class="brand"><div class="logo">📊</div><div><h1>Teacher dashboard</h1><small>MusicBite by O’Merlin</small></div></div>
+  <div class="top"><div class="brand"><div class="logo"><img src="/brand/omerlin-mark.svg" alt=""></div><div><h1>Teacher dashboard</h1><small>MusicBite by O’Merlin</small></div></div>
     <div class="chips"><button class="chip" id="tback">← Back to the app</button></div></div>
   <div class="tstats">
     <div class="stat"><b>${T.students.length}</b><small>students</small></div>
@@ -4097,7 +4129,7 @@ function tdStudent(id){
 
 // ---------- boot ----------
 async function boot(){
-  $app.innerHTML = '<div class="authwrap"><div class="authlogo"><div class="logo big">♪</div><h1>MusicBite</h1><small>Starting…</small></div></div>';
+  $app.innerHTML = '<div class="authwrap"><div class="authlogo"><div class="logo big"><img src="/brand/omerlin-mark.svg" alt=""></div><h1>MusicBite</h1><small>Starting…</small></div></div>';
   const t0 = Date.now();
   while (!window.supabase && Date.now() - t0 < 8000) await new Promise(r => setTimeout(r, 100));
   if (!window.supabase) { OFFLINE = true; return authScreen('login', 'Cannot reach the MusicBite server. Check your internet connection, or play offline — progress will stay on this device.', true); }
