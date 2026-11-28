@@ -1,7 +1,7 @@
 {
-  "name": "MusicBite by O’Merlin",
+  "name": "MusicBite by O’Merlin Academy",
   "short_name": "MusicBite",
-  "description": "Game-style practice for keyboard, guitar, bass and drums, from O’Merlin.",
+  "description": "Game-style practice for keyboard, guitar, bass and drums, from O’Merlin Academy.",
   "id": "/",
   "start_url": "/",
   "scope": "/",

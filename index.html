@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B1628">
 <link rel="icon" type="image/png" href="/icons/favicon-64.png">
-<title>MusicBite by O’Merlin</title>
-<meta name="description" content="MusicBite by O’Merlin: fun, game-style practice for keyboard, guitar, bass and drum students. Note reading, rhythm, chords, grooves and ear training, with streaks, stars and a class leaderboard.">
-<meta property="og:title" content="MusicBite by O’Merlin">
+<title>MusicBite by O’Merlin Academy</title>
+<meta name="description" content="MusicBite by O’Merlin Academy: fun, game-style practice for keyboard, guitar, bass and drum students. Note reading, rhythm, chords, grooves and ear training, with streaks, stars and a class leaderboard.">
+<meta property="og:title" content="MusicBite by O’Merlin Academy">
 <meta property="og:description" content="Game-style music practice for keyboard, guitar, bass and drums.">
 <meta property="og:image" content="/og.jpg">
 <meta property="og:type" content="website">
@@ -561,6 +561,8 @@ body::before{background:radial-gradient(42vmax 42vmax at 6% 8%,rgba(212,175,55,.
 .authlogo .omword{display:block;height:34px;width:auto;margin:6px auto 4px}
 .omsign{display:flex;flex-direction:column;align-items:center;gap:4px;margin:22px 0 4px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.06em}
 .omsign img{height:30px;width:auto}
+.brand small{white-space:nowrap;letter-spacing:.06em;font-size:10px}
+.authlogo .omword{height:48px}
 
 </style>
 </head>
@@ -755,7 +757,7 @@ function unlocked(id){ return id === 1 || (S.levels[id-1] || 0) >= 1; }
 function starsHTML(n){ return [1,2,3].map(i => `<span class="${i <= n ? 'on' : ''}">★</span>`).join(''); }
 function topBar(){
   touchDay();
-  return `<div class="top"><div class="brand"><div class="logo"><img src="/brand/omerlin-mark.svg" alt=""></div><div><h1>MusicBite</h1><small>by O’Merlin</small></div></div>
+  return `<div class="top"><div class="brand"><div class="logo"><img src="/brand/omerlin-mark.svg" alt=""></div><div><h1>MusicBite</h1><small>by O’Merlin Academy</small></div></div>
   <div class="chips"><div class="chip" title="Daily streak"><span class="i">🔥</span>${liveStreak()}</div><div class="chip" title="Experience points"><span class="i">⭐</span>${S.xp}</div>${ME ? `<button class="chip acct" id="acct" title="Account">${esc((ME.name || '?').trim()[0] || '?').toUpperCase()}</button>` : ''}</div></div>`;
 }
 
@@ -3960,7 +3962,7 @@ async function loadProgress(){
 function authScreen(mode = 'login', msg = '', err = false){
   $app.innerHTML = `
   <div class="authwrap">
-    <div class="authlogo"><div class="logo big"><img src="/brand/omerlin-mark.svg" alt=""></div><h1>MusicBite</h1><img class="omword" src="/brand/omerlin-logo-horizontal-light.svg" alt="by O’Merlin"><small>Keyboard, guitar, bass &amp; drums</small></div>
+    <div class="authlogo"><div class="logo big"><img src="/brand/omerlin-mark.svg" alt=""></div><h1>MusicBite</h1><img class="omword" src="/brand/omerlin-logo-horizontal-light.svg" alt="by O’Merlin Academy"><small>Keyboard, guitar, bass &amp; drums</small></div>
     <div class="card authcard">
       <div class="seg wide"><button data-mode="login" class="${mode === 'login' ? 'on' : ''}">Log in</button><button data-mode="signup" class="${mode === 'signup' ? 'on' : ''}">New student</button></div>
       <form id="af" autocomplete="on">
@@ -3970,7 +3972,7 @@ function authScreen(mode = 'login', msg = '', err = false){
         <p class="amsg ${err ? 'err' : ''}" id="amsg">${msg}</p>
         <button class="btn primary full" id="asub" type="submit">${mode === 'signup' ? 'Create my account' : 'Log in'}</button>
       </form>
-      ${mode === 'login' ? '<p class="empty small">Forgot your password? Ask your teacher to reset it for you.</p>' : '<p class="empty small">Your name and progress are seen by your O’Merlin teacher. Classmates see your name and weekly points on the leaderboard.</p>'}<p class="empty small"><a href="/privacy.html" style="color:#1B2E52;font-weight:800">Privacy</a> · <a href="/safeguarding.html" style="color:#1B2E52;font-weight:800">Safeguarding</a></p>
+      ${mode === 'login' ? '<p class="empty small">Forgot your password? Ask your teacher to reset it for you.</p>' : '<p class="empty small">Your name and progress are seen by your O’Merlin Academy teacher. Classmates see your name and weekly points on the leaderboard.</p>'}<p class="empty small"><a href="/privacy.html" style="color:#1B2E52;font-weight:800">Privacy</a> · <a href="/safeguarding.html" style="color:#1B2E52;font-weight:800">Safeguarding</a></p>
     </div>
     ${OFFLINE ? '<button class="btn ghost" id="offl" style="margin-top:12px">Play offline on this device</button>' : ''}
   </div>`;
@@ -4050,7 +4052,7 @@ function tdRender(){
   const avg = T.students.length ? Math.round(T.students.reduce((a, s) => a + s.passed, 0) / T.students.length) : 0;
   const th = (k, l) => `<th data-sort="${k}" class="${T.sort === k ? 'on' : ''}">${l}${T.sort === k ? (T.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`;
   $app.innerHTML = `
-  <div class="top"><div class="brand"><div class="logo"><img src="/brand/omerlin-mark.svg" alt=""></div><div><h1>Teacher dashboard</h1><small>MusicBite by O’Merlin</small></div></div>
+  <div class="top"><div class="brand"><div class="logo"><img src="/brand/omerlin-mark.svg" alt=""></div><div><h1>Teacher dashboard</h1><small>MusicBite by O’Merlin Academy</small></div></div>
     <div class="chips"><button class="chip" id="tback">← Back to the app</button></div></div>
   <div class="tstats">
     <div class="stat"><b>${T.students.length}</b><small>students</small></div>

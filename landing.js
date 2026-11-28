@@ -100,7 +100,7 @@
         <div class="glass"><span class="fi" aria-hidden="true">🏆</span><b>Class league</b>Weekly leaderboard and challenges</div>
       </div>
       <p class="lpfoot">Already a student? <button id="lplogin2">Log in to your account</button></p>
-      <p class="omsign"><img src="/brand/omerlin-logo-horizontal-light.svg" alt="O’Merlin"><span>An O’Merlin Academy app</span></p>
+      <p class="omsign"><img src="/brand/omerlin-logo-horizontal-light.svg" alt="O’Merlin Academy"><span>An O’Merlin Academy app</span></p>
       <p class="lpfoot" style="font-size:13px;opacity:.8"><a href="/privacy.html" style="color:#1B2E52;font-weight:800">Privacy</a> · <a href="/safeguarding.html" style="color:#1B2E52;font-weight:800">Safeguarding</a></p>
     </section>`;
     $app.querySelector('#lplogin').onclick = $app.querySelector('#lplogin2').onclick = () => toAuth('login');
