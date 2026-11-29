@@ -147,6 +147,7 @@ button{font-family:inherit;cursor:pointer}
 .chip.acct{width:34px;height:34px;justify-content:center;padding:0;background:var(--navy);color:var(--gold);border:none;font-weight:800;font-size:15px}
 .syncb{display:inline-block;font-size:11px;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.12);color:#C9D3EA;margin-top:2px}
 .syncb.offline{background:#7a3b1a;color:#fff}
+button.syncb{border:0;font-family:inherit;cursor:pointer;line-height:inherit}
 .tdbtn{margin-top:14px;padding:10px 14px;font-size:14px}
 .tstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 @media(max-width:600px){.tstats{grid-template-columns:1fr 1fr}}
@@ -770,7 +771,7 @@ function home(){
       .sort((x,y) => x[1].right/x[1].seen - y[1].right/y[1].seen).slice(0,6);
   $app.innerHTML = topBar() + `
   <div class="card hero">
-    <h2>Hello, ${ME ? esc((ME.name || '').split(' ')[0]) : `<input class="name-in" id="nm" placeholder="your name" maxlength="20" value="${esc(S.name)}">`}</h2>${ME ? `<span class="syncb ok" id="sync">☁️ Saved</span>` : OFFLINE ? '<span class="syncb offline">Offline — saved on this device</span>' : ''}
+    <h2>Hello, ${ME ? esc((ME.name || '').split(' ')[0]) : `<input class="name-in" id="nm" placeholder="your name" maxlength="20" value="${esc(S.name)}">`}</h2>${ME ? syncBadgeHTML() : OFFLINE ? '<span class="syncb offline">📶 No internet · playing on this phone</span>' : ''}
     <div class="seg instr" role="tablist" aria-label="Instrument"><button data-inst="piano" class="${!isStr() ? 'on' : ''}">🎹 Piano</button><button data-inst="guitar" class="${isGuitar() ? 'on' : ''}">🎸 Guitar</button><button data-inst="bass" class="${isBass() ? 'on' : ''}">🎸 Bass</button><button data-inst="drums" class="${isDrums() ? 'on' : ''}">🥁 Drums</button></div>
     <p>${isDrums() ? 'Learn the kit, grooves and fills to earn stars, XP and badges.' : isBass() ? 'Learn the fretboard, grooves and chord tones to earn stars, XP and badges.' : isGuitar() ? 'Learn the fretboard, chords and keys to earn stars, XP and badges.' : 'Read notes quickly and correctly to earn stars, XP and badges.'}</p>
     <div class="row">
@@ -3883,11 +3884,39 @@ async function pushProgress(){
   const row = {user_id: ME.id, state: S, xp: S.xp, streak: liveStreak(), last_day: S.lastDay, levels_passed: passedCount(S), updated_at: new Date().toISOString()};
   const {error} = await SB.from('progress').upsert(row);
   syncing = false;
-  setSyncBadge(error ? 'offline' : 'ok');
-  if (error) { dirty = true; setTimeout(pushProgress, 15000); }
-  else { flushRounds(); if (dirty) pushProgress(); }
+  if (error) { handleSaveError(error); dirty = true; setTimeout(pushProgress, 15000); }
+  else { setSyncBadge('ok'); flushRounds(); if (dirty) pushProgress(); }
 }
-function setSyncBadge(s){ const el = document.getElementById('sync'); if (el) { el.textContent = s === 'ok' ? '☁️ Saved' : '⚠️ Offline — will retry'; el.className = 'syncb ' + s; } }
+// v13: say what actually went wrong. A dropped connection, an expired sign-in and a save the server refused each get their own message.
+let SYNC_STATE = 'ok', LAST_ERR = '';
+const SYNC_TEXT = {ok: '☁️ Saved', nonet: '📶 No internet · saved on this phone', retry: '⚠️ Couldn’t save · trying again', signin: '🔑 Tap to sign in again'};
+function syncBadgeHTML(){ return `<button type="button" class="syncb ${SYNC_STATE === 'ok' ? 'ok' : 'offline'}" id="sync">${SYNC_TEXT[SYNC_STATE]}</button>`; }
+function setSyncBadge(s){ if (s === 'offline') s = navigator.onLine ? 'retry' : 'nonet'; SYNC_STATE = s; const el = document.getElementById('sync'); if (el) { el.textContent = SYNC_TEXT[s]; el.className = 'syncb ' + (s === 'ok' ? 'ok' : 'offline'); } }
+const isNetErr = e => !navigator.onLine || !e || (!e.code && /fetch|network|load failed|timed? ?out|abort/i.test(e.message || ''));
+const isAuthErr = e => !!e && (e.code === 'PGRST301' || e.code === 'PGRST303' || e.code === '42501' || /jwt|token/i.test(e.message || ''));
+const isDataErr = e => !!e && /^(22|23)/.test(String(e.code || ''));   // a row the database will never accept (bad value, broken rule)
+async function handleSaveError(e){
+  LAST_ERR = e ? ((e.code ? e.code + ': ' : '') + (e.message || '')).slice(0, 140) : '';
+  if (isNetErr(e)) return setSyncBadge('nonet');
+  if (isAuthErr(e)) {
+    try { const {error} = await SB.auth.refreshSession(); if (!error) return setSyncBadge('retry'); } catch (x) {}
+    return setSyncBadge('signin');
+  }
+  setSyncBadge('retry');
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest && ev.target.closest('#sync'); if (!b) return;
+  if (SYNC_STATE === 'signin') return relogin();
+  if (SYNC_STATE === 'nonet') return toast('No internet right now. Keep playing: your progress is saved on this phone and goes up when you’re back online.', 6000);
+  if (SYNC_STATE === 'retry') { dirty = true; pushProgress(); flushRounds(); return toast('Trying again… If this keeps showing, tell your teacher: ' + (LAST_ERR || 'save failed'), 7000); }
+  toast('Your progress is saved to your account.', 3000);
+});
+async function relogin(){
+  try { save(); } catch (e) {}
+  try { await SB.auth.signOut({scope: 'local'}); } catch (e) {}
+  LOADED = false; clearTimeout(loadRetry); ME = null; IS_TEACHER = false; SYNC_STATE = 'ok';
+  authScreen('login', 'Your sign-in ran out. Please sign in again. Your progress on this phone is kept.');
+}
 window.addEventListener('online', () => { if (ME && !LOADED) return loadProgress(); dirty = true; pushProgress(); flushRounds(); });
 // Rounds are queued on the device first, then sent; nothing is lost on a bad connection.
 const qKey = () => 'pb-rounds-' + (ME ? ME.id : 'x');
@@ -3901,14 +3930,16 @@ async function logRound(world, level, stars, xp, detail){
 let flushing = false;
 async function flushRounds(){
   if (!SB || !ME || flushing) return;
-  let q = readQ(); if (!q.length) return;
+  if (!readQ().length) return;
   flushing = true;
   try {
-    while (q.length) {
+    let q;
+    while ((q = readQ()).length) {   // re-read every time: a round finished during an upload must not be overwritten
       const r = q[0];
       const {error} = await SB.from('rounds').insert(r);
-      if (error) { setSyncBadge('offline'); setTimeout(flushRounds, 20000); break; }
-      q.shift(); writeQ(q);
+      if (error && isDataErr(error)) { LAST_ERR = (error.code + ': ' + (error.message || '')).slice(0, 140); console.warn('MusicBite: skipped a round the server will not accept', LAST_ERR, r); q = readQ(); q.shift(); writeQ(q); continue; }   // one bad round must not block every save after it
+      if (error) { handleSaveError(error); setTimeout(flushRounds, 20000); break; }
+      q = readQ(); q.shift(); writeQ(q);
     }
   } catch (e) { setTimeout(flushRounds, 20000); }
   flushing = false;
@@ -3946,7 +3977,7 @@ async function loadProgress(){
     S = (local && local.owner === ME.id) ? Object.assign(fresh(), local) : Object.assign(fresh(), {offlineStart: true});
     S.owner = ME.id; ME.name = ME.name || S.name || ''; save();
     loadRetry = setTimeout(async () => { await loadProgress(); if (typeof home === 'function' && !G && !R && !T && !CQ && (typeof RUSH === 'undefined' || !RUSH)) home(); }, 15000);
-    setTimeout(() => setSyncBadge('offline'), 50);
+    setTimeout(() => handleSaveError(e1 || e2), 50);
     return;
   }
   const remote = (prog && prog.state) || {};
@@ -4134,7 +4165,7 @@ async function boot(){
   $app.innerHTML = '<div class="authwrap"><div class="authlogo"><div class="logo big"><img src="/brand/omerlin-mark.svg" alt=""></div><h1>MusicBite</h1><small>Starting…</small></div></div>';
   const t0 = Date.now();
   while (!window.supabase && Date.now() - t0 < 8000) await new Promise(r => setTimeout(r, 100));
-  if (!window.supabase) { OFFLINE = true; return authScreen('login', 'Cannot reach the MusicBite server. Check your internet connection, or play offline — progress will stay on this device.', true); }
+  if (!window.supabase) { OFFLINE = true; return authScreen('login', 'Can’t connect right now. Check your Wi-Fi or mobile data, or play offline: your progress stays on this phone.', true); }
   SB = window.supabase.createClient(SB_URL, SB_KEY, {auth: {persistSession: true, autoRefreshToken: true}});
   SB.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_IN' && session && (!ME || ME.id !== session.user.id)) onSignedIn(session); });
   const {data} = await SB.auth.getSession();
@@ -4644,7 +4675,8 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (!updating || reloaded) return; reloaded = true; location.reload(); });
   });
 }
-window.addEventListener('offline', () => toast('You’re offline. Keep playing — your progress will sync when you’re back online.', 6000));
+window.addEventListener('offline', () => toast('No internet right now. Keep playing: your progress is saved on this phone and goes up when you’re back online.', 6000));
+window.addEventListener('online', () => { if (typeof ME !== 'undefined' && ME) toast('Back online. Saving your progress…', 3000); });
 
 // ---------- first-run welcome ----------
 const OB = [
